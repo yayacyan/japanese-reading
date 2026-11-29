@@ -19,15 +19,15 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://yayacyan.github.io/japanese-reading/assets/og-image.png" />
     <title>讀日文小工程</title>
-    <link rel="preload" href="assets/fonts/mplus-400.woff2?v=c55f4188cf" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="assets/fonts/mplus-800.woff2?v=9d3c43b994" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/mplus-400.woff2?v=91f32cd592" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/mplus-800.woff2?v=0529ae8881" as="font" type="font/woff2" crossorigin />
     <style>
       /* 自架字型：只含本站用到的字，改文字後請跑 tools/build-fonts.py 重新產生 */
-      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/mplus-400.woff2?v=c55f4188cf) format("woff2")}
-      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/mplus-700.woff2?v=5350fc9cfc) format("woff2")}
-      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/mplus-800.woff2?v=9d3c43b994) format("woff2")}
-      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:900;font-display:swap;src:url(assets/fonts/mplus-900.woff2?v=bb739cc8b5) format("woff2")}
-      @font-face{font-family:"Noto Sans TC";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/notosanstc.woff2?v=45af2bafbb) format("woff2")}
+      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/mplus-400.woff2?v=91f32cd592) format("woff2")}
+      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/mplus-700.woff2?v=1d7bd57c76) format("woff2")}
+      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/mplus-800.woff2?v=0529ae8881) format("woff2")}
+      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:900;font-display:swap;src:url(assets/fonts/mplus-900.woff2?v=f5e7abde3e) format("woff2")}
+      @font-face{font-family:"Noto Sans TC";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/notosanstc.woff2?v=7adaa22b13) format("woff2")}
       :root{
         /* Layout concept: a printed railway route map. Paper ground, white station plates, one coloured line per level. */
         --bg:#F4F5F0; --surface:#FFFFFF; --surface2:#ECEFE8; --ink:#1E2A32; --ink2:#55616A; --line:#D9DED5;
@@ -571,7 +571,7 @@
         ],
         levelsTitle:"升級路線", levelsSub:"入門五十音 ▶ 初級 ▶ N5 ▶ N4 ▶ N3 ▶ N2 ▶ N1，一級一級往上。先學五十音，再讀 N5 試作三篇。",
         soon:"準備中", live:"已開放", articlesUnit:"篇",
-        soonTitle:"這個級別還在準備中", soonBody:"這個級別的文章還在寫，先讀已經開放的初級、N5 和 N4 吧。", soonBack:"回到你現在的級別",
+        soonTitle:"這個級別還在準備中", soonBody:"這個級別的文章還在寫，先讀已經開放的初級到 N3 吧。", soonBack:"回到你現在的級別",
         startRead:"上車閱讀", readAgain:"再搭一次", doneBadge:"已完成",
         metaChars:"字", metaGrammar:"個文法點", metaQuiz:"題測驗", metaMin:"分鐘",
         modsTitle:"還在蓋的路線", modsSub:"架構先留好位置，這一版還沒開放。",
@@ -580,7 +580,7 @@
           ["單字加強","用間隔複習幫你記住單字本裡的詞：今天查的，明天、三天後、七天後再考你。","var(--blue-t)","var(--blue-ink)"],
           ["考前複習","照 JLPT 讀解的格式出限時測驗，考前集中衝刺。","var(--orange-t)","var(--orange-ink)"]
         ],
-        foot:"讀日文小工程 · 初級、N5、N4 共 13 篇 · 文章為原創內容",
+        foot:"讀日文小工程 · 初級到 N3 共 18 篇 · 文章為原創內容",
         back:"← 回清單",
         furi:"ふりがな 注音", furiOn:"開", furiOff:"關",
         legendV:"單字（點了查解釋）", legendG:"文法亮點（點了看說明）",
@@ -641,7 +641,7 @@
         ],
         levelsTitle:"The road up", levelsSub:"Intro Kana ▶ Beginner ▶ N5 ▶ N4 ▶ N3 ▶ N2 ▶ N1, one level at a time. Learn the kana first, then read the three N5 pilot articles.",
         soon:"Coming soon", live:"Open", articlesUnit:"articles",
-        soonTitle:"This level is still in the works", soonBody:"Articles for this level are still being written. Beginner, N5 and N4 are open in the meantime.", soonBack:"Back to your current level",
+        soonTitle:"This level is still in the works", soonBody:"Articles for this level are still being written. Beginner to N3 are open in the meantime.", soonBack:"Back to your current level",
         startRead:"Board", readAgain:"Ride again", doneBadge:"Finished",
         metaChars:"characters", metaGrammar:"grammar points", metaQuiz:"quiz questions", metaMin:"min",
         modsTitle:"Lines under construction", modsSub:"Their places are reserved in the design. Not open in this version yet.",
@@ -650,7 +650,7 @@
           ["Vocab Boost","Spaced review for your wordbook: today's words come back tomorrow, in 3 days, in 7 days.","var(--blue-t)","var(--blue-ink)"],
           ["Exam Prep","Timed quizzes in real JLPT reading format, for a final push before the test.","var(--orange-t)","var(--orange-ink)"]
         ],
-        foot:"Reading Japanese Project · 13 articles across Beginner, N5 and N4 · All passages are original",
+        foot:"Reading Japanese Project · 18 articles from Beginner to N3 · All passages are original",
         back:"← Back to list",
         furi:"Furigana", furiOn:"On", furiOff:"Off",
         legendV:"Word (tap for meaning)", legendG:"Grammar highlight (tap for note)",
@@ -699,6 +699,25 @@
     <script>
     /* ============ Grammar library (bilingual) ============ */
     var GRAMMAR = {
+      ukemi:{pattern:"〜られる（受身）",t_zh:"被動：被〜",t_en:"Passive",b_zh:"受身形表示主語「被」做了某事，或描述由誰做成的事：第一類 書く→書かれる；第二類 建てる→建てられる；する→される、来る→来られる。「〜に よって 〜られた」常用來說建築物、作品是誰做的：熊本城は 加藤清正に よって 建てられました。中文常省略「被」，日文的新聞、說明文卻很常用受身。",b_en:"The passive says the subject has something done to it, or who made something: 建てる → 建てられる, 書く → 書かれる, する → される, 来る → 来られる. 〜に よって 〜られた names the maker of a building or work: 熊本城は 加藤清正に よって 建てられました. Japanese news and explanations use the passive far more than English or Chinese.",exJp:"この 本は 多くの 人に 読まれて います。",ex_zh:"這本書有很多人讀。",ex_en:"This book is read by many people."},
+      souda_den:{pattern:"〜に よると 〜そうです",t_zh:"傳聞：聽說〜",t_en:"Hearsay: I hear that",b_zh:"「（消息來源）に よると、普通形＋そうです」表示轉述聽來或讀到的消息：ニュースに よると、明日は 雨が 降るそうです。這和看起來的「〜そうです」（おいしそう）不同：傳聞的「そうです」前面接完整的普通形。",b_en:"(Source) に よると + plain form + そうです reports something you heard or read: ニュースに よると、明日は 雨が 降るそうです. Unlike the 'looks like' そう (おいしそう), hearsay そうです follows a full plain-form sentence.",exJp:"天気予報に よると、明日は 晴れるそうです。",ex_zh:"根據天氣預報，明天會放晴。",ex_en:"According to the forecast, it will be sunny tomorrow."},
+      tameni:{pattern:"〜ために",t_zh:"目的：為了〜",t_en:"Purpose: in order to",b_zh:"「動詞辭書形／名詞＋の」＋ために表示目的：石を 戻す ために、番号を つけます＝為了把石頭放回原處而編號。前後的主語通常相同，前面是自己能控制的動作。",b_en:"Dictionary form, or noun + の, + ために states a purpose: 石を 戻す ために、番号を つけます = 'they number the stones in order to put them back'. Both clauses usually share a subject, and the first is something you can control.",exJp:"日本で 働く ために、日本語を 勉強して います。",ex_zh:"為了在日本工作，我在學日文。",ex_en:"I'm studying Japanese so that I can work in Japan."},
+      uchini:{pattern:"〜うちに",t_zh:"趁〜的時候",t_en:"While still",b_zh:"「〜うちに」表示趁某個狀態還沒改變之前做某事：熊本に いる うちに＝趁還在熊本的時候。也常用「〜ない うちに」：暗く ならない うちに 帰りましょう＝趁天還沒黑回去吧。",b_en:"〜うちに means doing something before a situation changes: 熊本に いる うちに = 'while I'm still in Kumamoto'. With a negative: 暗く ならない うちに 帰りましょう = 'let's go home before it gets dark'.",exJp:"若い うちに、いろいろな 国へ 行きたいです。",ex_zh:"我想趁年輕去很多國家。",ex_en:"I want to visit many countries while I'm young."},
+      saseru:{pattern:"〜させる（使役）",t_zh:"讓〜做；叫〜做",t_en:"Causative: make / let someone do",b_zh:"使役形表示讓別人做，或允許別人做：第一類 書く→書かせる；第二類 食べる→食べさせる；する→させる、来る→来させる。「〜させて もらいます」是「（請對方）讓我做」，帶有感謝的語氣。",b_en:"The causative means making or letting someone do something: 書く → 書かせる, 食べる → 食べさせる, する → させる, 来る → 来させる. 〜させて もらいます means 'I was allowed to', with a sense of thanks.",exJp:"先生は 学生に 作文を 書かせました。",ex_zh:"老師叫學生寫作文。",ex_en:"The teacher had the students write an essay."},
+      kotoninaru:{pattern:"〜ことに なりました",t_zh:"結果是〜（不是自己決定）",t_en:"It has been decided that",b_zh:"動詞辭書形＋「ことに なりました」，表示事情被安排、決定成某個結果，通常是公司、學校或周圍的情況決定的：来月から 東京で 働く ことに なりました。自己決定則用「〜ことに しました」。",b_en:"Dictionary form + ことに なりました says something has been arranged, usually by a company, school or circumstances: 来月から 東京で 働く ことに なりました. When you decide yourself, use 〜ことに しました.",exJp:"来週、会議で 発表する ことに なりました。",ex_zh:"下週要在會議上發表。",ex_en:"It's been decided that I'll present at the meeting next week."},
+      hazu:{pattern:"〜はずです",t_zh:"照理說應該〜",t_en:"Should be (expectation)",b_zh:"根據理由或資料推斷「照理說應該是這樣」：メモを 見れば、話せる はずです。否定「〜はずが ありません」是「不可能」。它和「〜べきです」（應該去做）不同：「はず」是推測，不是義務。",b_en:"Based on reasons or information, はずです means 'it should be so': メモを 見れば、話せる はずです. はずが ありません means 'it can't be'. Unlike べきです ('ought to'), はず is an expectation, not a duty.",exJp:"荷物は 明日 届く はずです。",ex_zh:"包裹照理說明天會到。",ex_en:"The parcel should arrive tomorrow."},
+      younisuru:{pattern:"〜ように して います",t_zh:"盡量〜；努力保持〜",t_en:"Make a point of",b_zh:"動詞辭書形或ない形＋「ように して います」，表示平常刻意努力保持某個習慣：毎日 日本語で 日記を 書くように して います；甘い 物を 食べない ように して います。",b_en:"Dictionary or ない form + ように して います means you make a point of keeping a habit: 毎日 日本語で 日記を 書くように して います; 甘い 物を 食べない ように して います.",exJp:"毎朝 野菜を 食べるように して います。",ex_zh:"我盡量每天早上吃蔬菜。",ex_en:"I make a point of eating vegetables every morning."},
+      bakari:{pattern:"〜ばかり",t_zh:"光是〜；淨是〜",t_en:"Nothing but",b_zh:"「名詞＋ばかり」表示只有、全是那個，常帶有「太多了」的語氣：ラーメンばかり 食べて います＝老是在吃拉麵。「動詞て形＋ばかり いる」也一樣：遊んで ばかり いる＝光是在玩。",b_en:"Noun + ばかり means nothing but that, often implying too much: ラーメンばかり 食べて います = 'I eat nothing but ramen'. て-form + ばかり いる works the same: 遊んで ばかり いる = 'does nothing but play'.",exJp:"弟は ゲームばかり して います。",ex_zh:"弟弟老是在打電動。",ex_en:"My younger brother does nothing but play games."},
+      bahodo:{pattern:"〜ば〜ほど",t_zh:"越〜越〜",t_en:"The more ..., the more ...",b_zh:"同一個詞用兩次：「〜ば、〜ほど」表示程度一起增加：食べれば 食べるほど、好きに なる＝越吃越喜歡。い形容詞是「〜ければ 〜いほど」：早ければ 早いほど いい。",b_en:"Repeat the same word: 〜ば 〜ほど means 'the more ..., the more': 食べれば 食べるほど、好きに なる = 'the more I eat it, the more I like it'. With i-adjectives: 早ければ 早いほど いい.",exJp:"練習すれば するほど、上手に なります。",ex_zh:"越練習越厲害。",ex_en:"The more you practise, the better you get."},
+      rashii:{pattern:"〜らしい",t_zh:"好像〜（聽說、推測）",t_en:"Apparently",b_zh:"根據聽到或讀到的資訊推測，語氣比傳聞的「〜そうです」更間接、不那麼確定：あの 店は 人気が ある らしい。另外「名詞＋らしい」是「很有〜的樣子」：熊本らしい 味（很有熊本特色的味道）。",b_en:"らしい is a guess based on what you've heard or read, vaguer than hearsay そうです: あの 店は 人気が ある らしい = 'that shop is apparently popular'. Noun + らしい also means 'typical of': 熊本らしい 味 = 'a very Kumamoto flavour'.",exJp:"あの 二人は 来月 結婚する らしいです。",ex_zh:"那兩個人好像下個月要結婚。",ex_en:"Apparently those two are getting married next month."},
+      temo:{pattern:"〜ても",t_zh:"即使〜也〜",t_en:"Even if",b_zh:"動詞て形＋「も」表示逆接：雨が 降っても、行きます＝就算下雨也去。い形容詞改成「〜くても」，名詞和な形容詞是「〜でも」：高くても 買います。「わかって いても」＝雖然明明知道。",b_en:"て-form + も means 'even if': 雨が 降っても、行きます = 'I'll go even if it rains'. i-adjectives become 〜くても, nouns and na-adjectives 〜でも: 高くても 買います. わかって いても = 'even though I know'.",exJp:"疲れて いても、毎日 走ります。",ex_zh:"就算累了，我也每天跑步。",ex_en:"Even when I'm tired, I run every day."},
+      okagede:{pattern:"〜おかげで",t_zh:"多虧〜（好結果）",t_en:"Thanks to",b_zh:"「普通形／名詞の＋おかげで」表示因為某個原因得到好結果，帶有感謝：先生の おかげで、合格しました。結果不好時改用「〜せいで」。",b_en:"Plain form, or noun + の, + おかげで gives the cause of a good result, with thanks: 先生の おかげで、合格しました. For a bad result, use 〜せいで.",exJp:"友だちが 手伝って くれた おかげで、早く 終わりました。",ex_zh:"多虧朋友幫忙，很快就做完了。",ex_en:"Thanks to my friend's help, I finished early."},
+      seide:{pattern:"〜せいで",t_zh:"都怪〜（壞結果）",t_en:"Because of (bad result)",b_zh:"「普通形／名詞の＋せいで」表示因為某個原因造成不好的結果，帶有責怪或遺憾：雨の せいで、試合が 中止に なりました。",b_en:"Plain form, or noun + の, + せいで gives the cause of a bad result, with blame or regret: 雨の せいで、試合が 中止に なりました = 'the match was cancelled because of the rain'.",exJp:"寝坊した せいで、電車に 乗り遅れました。",ex_zh:"都怪我睡過頭，沒趕上電車。",ex_en:"Because I overslept, I missed the train."},
+      zuni:{pattern:"〜ずに",t_zh:"不〜（就〜）",t_en:"Without doing",b_zh:"動詞ない形去掉「ない」，加「ずに」，意思和「〜ないで」一樣，但比較書面：朝ご飯を 食べずに 出かけました＝沒吃早餐就出門了。例外：する→せずに。",b_en:"Take the ない form, drop ない and add ずに; it means the same as 〜ないで but is more written: 朝ご飯を 食べずに 出かけました = 'I went out without breakfast'. Exception: する → せずに.",exJp:"辞書を 使わずに、この 文章を 読みました。",ex_zh:"沒查字典就讀完了這篇文章。",ex_en:"I read this text without a dictionary."},
+      youda:{pattern:"〜ようです",t_zh:"好像〜（根據觀察推測）",t_en:"It seems",b_zh:"根據自己看到、聽到的情況推測：普通形＋ようです（名詞要加「の」，な形容詞加「な」）：だれか 来た ようです。口語常說「〜みたいです」。比「〜らしい」更依靠自己的觀察。",b_en:"A guess from what you yourself observe: plain form + ようです (nouns take の, na-adjectives な): だれか 来た ようです = 'it seems someone has come'. In speech, 〜みたいです. It relies more on your own observation than らしい does.",exJp:"部屋の 電気が ついて います。だれか いる ようです。",ex_zh:"房間的燈亮著，好像有人在。",ex_en:"The light is on in the room. Someone seems to be there."},
+      kotonisuru:{pattern:"〜ことに しました",t_zh:"決定〜（自己決定）",t_en:"Decide to",b_zh:"動詞辭書形或ない形＋「ことに しました」，表示自己做的決定：熊本の 会社で 働く ことに しました。比較：「〜ことに なりました」是別人或情況決定的結果。",b_en:"Dictionary or ない form + ことに しました states your own decision: 熊本の 会社で 働く ことに しました. Compare 〜ことに なりました, which is decided by others or by circumstances.",exJp:"来年から 一人で 住む ことに しました。",ex_zh:"我決定明年開始一個人住。",ex_en:"I've decided to live on my own from next year."},
+      wakedewanai:{pattern:"〜わけでは ありません",t_zh:"並不是〜",t_en:"It's not that",b_zh:"用來部分否定，或修正對方可能的誤會：台湾が 嫌いな わけでは ありません＝並不是討厭台灣。接普通形；な形容詞要加「な」，名詞要加「な」或「という」。",b_en:"Used to deny part of something or correct a possible misunderstanding: 台湾が 嫌いな わけでは ありません = 'it's not that I dislike Taiwan'. It follows the plain form; na-adjectives take な, nouns な or という.",exJp:"料理が 嫌いな わけでは ありませんが、時間が ありません。",ex_zh:"並不是討厭做菜，只是沒時間。",ex_en:"It's not that I dislike cooking; I just don't have time."},
+      towakagiranai:{pattern:"〜とは 限りません",t_zh:"不一定〜",t_en:"Not necessarily",b_zh:"「普通形＋とは 限りません」表示並非總是如此，常和「いつも」「必ず」一起用：高い 物が いい 物とは 限りません＝貴的東西不一定好。",b_en:"Plain form + とは 限りません means 'not always so', often with いつも or 必ず: 高い 物が いい 物とは 限りません = 'expensive things aren't necessarily good'.",exJp:"有名な 店が いつも おいしいとは 限りません。",ex_zh:"有名的店不一定總是好吃。",ex_en:"Famous restaurants aren't always good."},
       desu:{pattern:"〜は 〜です",t_zh:"A 是 B",t_en:"A is B",b_zh:"最基本的句子：「A は B です」＝A 是 B。「は」在這裡是助詞，唸 wa；「です」放在句尾，讓句子變得有禮貌。",b_en:"The most basic sentence: A は B です = 'A is B'. Here は is a particle read 'wa', and です at the end makes the sentence polite.",exJp:"わたしは がくせいです。",ex_zh:"我是學生。",ex_en:"I am a student."},
       janai:{pattern:"〜じゃ ありません",t_zh:"否定：不是〜",t_en:"Negative: is not",b_zh:"把「です」換成「じゃ ありません」就是否定：「A は B じゃ ありません」＝A 不是 B。比較正式的書面說法是「では ありません」。",b_en:"Replace です with じゃ ありません to make it negative: A は B じゃ ありません = 'A is not B'. The more formal written form is では ありません.",exJp:"わたしは せんせいじゃ ありません。",ex_zh:"我不是老師。",ex_en:"I am not a teacher."},
       ka:{pattern:"〜か",t_zh:"問句：句尾加「か」",t_en:"Questions: add か",b_zh:"在句尾加上「か」就變成問句，語順不用改：「がくせいですか」＝是學生嗎？日文的問句通常用「。」結尾，不一定要寫「？」。",b_en:"Add か at the end of a sentence to make a question; the word order stays the same. がくせいですか = 'Are you a student?' Japanese questions usually end with 。, not necessarily ?.",exJp:"あなたは がくせいですか。",ex_zh:"你是學生嗎？",ex_en:"Are you a student?"},
@@ -759,7 +778,7 @@
       {id:"beginner", zh:"初級", en:"Beginner", live:true},
       {id:"n5", zh:"N5", en:"N5", live:true},
       {id:"n4", zh:"N4", en:"N4", live:true},
-      {id:"n3", zh:"N3", en:"N3", live:false},
+      {id:"n3", zh:"N3", en:"N3", live:true},
       {id:"n2", zh:"N2", en:"N2", live:false},
       {id:"n1", zh:"N1", en:"N1", live:false}
     ];
@@ -1204,6 +1223,178 @@
           {q:"友だちと はぐれた とき、この人は どう しましたか。",opts:["携帯で 電話しました", "家へ 帰りました", "屋台で 待ちました"],ans:0,why_zh:"第二段寫「携帯で 電話したら、友だちは すぐ 来て くれました」。",why_en:"The second paragraph says she phoned, and her friend came right away."},
           {q:"来年、この人は 何を したいですか。",opts:["自分の ゆかたを 着て、祭りに 行きたい", "友だちの ゆかたを また 借りたい", "祭りには もう 行きたくない"],ans:0,why_zh:"最後兩句：明年也打算穿浴衣去祭典，下次想買自己的浴衣。兩句合起來就是答案。",why_en:"The last two sentences: she plans to go in a yukata next year, and wants to buy her own next time. Put them together."}
         ]
+      },
+      {
+        id:"n3a", level:"n3", img:"assets/n3-1.webp", accent:"var(--plum-ink)", accentT:"var(--plum-t)",
+        titleJp:"熊本城の 今", t_zh:"熊本城的現在", t_en:"Kumamoto Castle Today",
+        theme_zh:"熊本日常 · 歷史", theme_en:"Kumamoto life · History",
+        intro_zh:"2016 年熊本地震之後，熊本城一步步修復。這篇學被動「〜られる」、傳聞「〜に よると〜そうです」，以及「為了〜」「趁〜」。",
+        intro_en:"Kumamoto Castle is being repaired, step by step, since the 2016 earthquakes. Learn the passive, hearsay そうです, 'in order to' and 'while still'.",
+        minutes:5, grammarIds:["ukemi", "souda_den", "tameni", "uchini"],
+        vocab:{
+          n3a_shiro:{w:"城",r:"しろ",pos:"名詞 noun",zh:"城",en:"castle",exJp:"この 町には 古い 城が あります。",ex_zh:"這座城市有古老的城。",ex_en:"There is an old castle in this town."},
+          n3a_tateru:{w:"建てます",r:"たてます",pos:"動詞 verb",zh:"建造",en:"to build",exJp:"父は 家を 建てました。",ex_zh:"我爸爸蓋了房子。",ex_en:"My father built a house."},
+          n3a_jishin:{w:"地震",r:"じしん",pos:"名詞 noun",zh:"地震",en:"earthquake",exJp:"昨日の 夜、地震が ありました。",ex_zh:"昨天晚上有地震。",ex_en:"There was an earthquake last night."},
+          n3a_ishigaki:{w:"石垣",r:"いしがき",pos:"名詞 noun",zh:"石牆（城的石砌牆）",en:"stone wall (of a castle)",exJp:"熊本城の 石垣は とても 高いです。",ex_zh:"熊本城的石牆非常高。",ex_en:"Kumamoto Castle's stone walls are very high."},
+          n3a_kuzureru:{w:"崩れます",r:"くずれます",pos:"動詞 verb",zh:"崩塌",en:"to collapse",exJp:"大雨で 山の 土が 崩れました。",ex_zh:"大雨讓山上的土崩塌了。",ex_en:"Heavy rain made the hillside collapse."},
+          n3a_kawara:{w:"瓦",r:"かわら",pos:"名詞 noun",zh:"瓦片",en:"roof tile",exJp:"古い 家の 屋根には 瓦が あります。",ex_zh:"老房子的屋頂上有瓦片。",ex_en:"Old houses have tiled roofs."},
+          n3a_higai:{w:"被害",r:"ひがい",pos:"名詞 noun",zh:"損害；災害",en:"damage",exJp:"台風の 被害は 大きかったです。",ex_zh:"颱風造成的損害很大。",ex_en:"The typhoon caused heavy damage."},
+          n3a_tenshukaku:{w:"天守閣",r:"てんしゅかく",pos:"名詞 noun",zh:"天守閣（城的主樓）",en:"castle keep (main tower)",exJp:"天守閣から 町が 見えます。",ex_zh:"從天守閣看得到城市。",ex_en:"You can see the town from the keep."},
+          n3a_shuuri:{w:"修理",r:"しゅうり",pos:"名詞 noun",zh:"修理",en:"repair",exJp:"自転車を 修理に 出しました。",ex_zh:"把腳踏車送去修理。",ex_en:"I took my bicycle in for repair."},
+          n3a_hakubutsukan:{w:"博物館",r:"はくぶつかん",pos:"名詞 noun",zh:"博物館",en:"museum",exJp:"週末に 博物館へ 行きました。",ex_zh:"週末去了博物館。",ex_en:"I went to a museum at the weekend."},
+          n3a_tsuzuku:{w:"続きます",r:"つづきます",pos:"動詞 verb",zh:"持續；繼續",en:"to continue",exJp:"雨が 三日も 続いて います。",ex_zh:"雨已經連續下了三天。",ex_en:"It has been raining for three days."},
+          n3a_yotei:{w:"予定",r:"よてい",pos:"名詞 noun",zh:"預定",en:"plan; schedule",exJp:"明日の 予定は ありますか。",ex_zh:"明天有什麼安排嗎？",ex_en:"Do you have plans for tomorrow?"},
+          n3a_bangou:{w:"番号",r:"ばんごう",pos:"名詞 noun",zh:"號碼",en:"number",exJp:"電話番号を 教えて ください。",ex_zh:"請告訴我電話號碼。",ex_en:"Please tell me your phone number."},
+          n3a_modosu:{w:"戻します",r:"もどします",pos:"動詞 verb",zh:"放回；恢復原狀",en:"to put back",exJp:"本を 本棚に 戻しました。",ex_zh:"把書放回書架。",ex_en:"I put the book back on the shelf."}
+        },
+        paragraphs:[
+          [T("熊本城","くまもとじょう","n3a_shiro"),T("は"),T("1607年","せんろっぴゃくななねん"),T("に"),T("加藤清正","かとうきよまさ"),T("に"),T("よって"),T("建てられた","たてられた","n3a_tateru","ukemi"),T("城","しろ"),T("で"),T("、"),T("熊本","くまもと"),T("の"),T("シンボル"),T("です"),T("。"),T("2016年","にせんじゅうろくねん"),T("の"),T("熊本地震","くまもとじしん","n3a_jishin"),T("で"),T("、"),T("石垣","いしがき","n3a_ishigaki"),T("が"),T("崩れたり","くずれたり","n3a_kuzureru"),T("、"),T("屋根","やね"),T("の"),T("瓦","かわら","n3a_kawara"),T("が"),T("落ちたり して","おちたり して"),T("、"),T("大きな","おおきな"),T("被害","ひがい","n3a_higai"),T("を"),T("受けました","うけました"),T("。")],
+          [T("先週","せんしゅう"),T("、"),T("ゼミ"),T("の"),T("友だち","ともだち"),T("と"),T("天守閣","てんしゅかく","n3a_tenshukaku"),T("に"),T("登りました","のぼりました"),T("。"),T("ガイドさんに よると","","","souda_den"),T("、"),T("天守閣","てんしゅかく"),T("の"),T("修理","しゅうり","n3a_shuuri"),T("は"),T("2021年","にせんにじゅういちねん"),T("に"),T("終わった そうです","おわった そうです","","souda_den"),T("。"),T("中","なか"),T("は"),T("博物館","はくぶつかん","n3a_hakubutsukan"),T("に"),T("なって いて"),T("、"),T("地震","じしん"),T("の"),T("写真","しゃしん"),T("や"),T("修理","しゅうり"),T("の"),T("様子","ようす"),T("が"),T("展示されて いました","てんじされて いました"),T("。")],
+          [T("でも、"),T("石垣","いしがき"),T("の"),T("修理","しゅうり"),T("は"),T("まだ"),T("続いて いて","つづいて いて","n3a_tsuzuku"),T("、"),T("全部","ぜんぶ"),T("終わる","おわる"),T("の"),T("は"),T("2052年度","にせんごじゅうにねんど"),T("の"),T("予定だ そうです","よていだ そうです","n3a_yotei"),T("。"),T("崩れた","くずれた"),T("石","いし"),T("を"),T("元","もと"),T("の"),T("場所","ばしょ"),T("に"),T("戻す","もどす","n3a_modosu"),T("ために","","","tameni"),T("、"),T("一つ一つ","ひとつひとつ"),T("に"),T("番号","ばんごう","n3a_bangou"),T("を"),T("つけて"),T("調べて いる そうです","しらべて いる そうです"),T("。")],
+          [T("修理","しゅうり"),T("が"),T("全部","ぜんぶ"),T("終わる","おわる"),T("頃","ころ"),T("、"),T("私","わたし"),T("は"),T("もう"),T("熊本","くまもと"),T("に"),T("いない"),T("かも しれません"),T("。"),T("だから、"),T("熊本","くまもと"),T("に"),T("いる"),T("うちに","","","uchini"),T("、"),T("何度も","なんども"),T("城","しろ"),T("を"),T("見","み"),T("に"),T("来たい","きたい"),T("と"),T("思います","おもいます"),T("。")]
+        ],
+        quiz:[
+          {q:"熊本城は いつ、だれに よって 建てられましたか。",opts:["1607年に 加藤清正に よって", "2016年に 熊本の 人たちに よって", "2021年に ガイドさんに よって"],ans:0,why_zh:"第一段寫「1607年に 加藤清正に よって 建てられた」。",why_en:"The first paragraph says it was built in 1607 by Katō Kiyomasa."},
+          {q:"天守閣の 中は 今 どう なって いますか。",opts:["博物館に なって いる", "まだ 入る ことが できない", "ホテルに なって いる"],ans:0,why_zh:"第二段寫「中は 博物館に なって いて」。",why_en:"The second paragraph says the inside has become a museum."},
+          {q:"石垣の 石に 番号を つけるのは 何の ためですか。",opts:["崩れた 石を 元の 場所に 戻す ため", "石を 売る ため", "観光客に 見せる ため"],ans:0,why_zh:"第三段寫「元の 場所に 戻す ために、一つ一つに 番号を つけて」。",why_en:"The third paragraph says each stone is numbered so it can go back to its original place."},
+          {q:"この人は どうして 何度も 城を 見に 来たいと 思って いますか。",opts:["修理が 全部 終わる 頃には、もう 熊本に いないかも しれないから", "天守閣が まだ 開いて いないから", "ガイドさんに 頼まれたから"],ans:0,why_zh:"全部修完要到 2052 年度，那時她可能已經不在熊本，所以想「熊本に いる うちに」多來看幾次。要把第三段和第四段連起來想。",why_en:"The full repair runs to 2052, when she may no longer be in Kumamoto — so she wants to visit while she still can. Connect the third and fourth paragraphs."}
+        ]
+      },
+      {
+        id:"n3b", level:"n3", img:"assets/n3-2.webp", accent:"var(--blue-ink)", accentT:"var(--blue-t)",
+        titleJp:"インターンシップ", t_zh:"實習", t_en:"My Internship",
+        theme_zh:"熊本日常 · 實習", theme_en:"Kumamoto life · Internship",
+        intro_zh:"大三暑假在熊本的旅行社實習兩週。這篇學使役「〜させる」、「〜ことに なりました」、「照理說〜はず」和「盡量〜ように して います」。",
+        intro_en:"A two-week summer internship at a travel agency in Kumamoto. Learn the causative, 〜ことに なりました, はず and 〜ように して います.",
+        minutes:5, grammarIds:["kotoninaru", "saseru", "hazu", "younisuru"],
+        vocab:{
+          n3b_shinai:{w:"市内",r:"しない",pos:"名詞 noun",zh:"市內",en:"within the city",exJp:"市内の バスは 便利です。",ex_zh:"市內公車很方便。",ex_en:"The city buses are convenient."},
+          n3b_ryokougaisha:{w:"旅行会社",r:"りょこうがいしゃ",pos:"名詞 noun",zh:"旅行社",en:"travel agency",exJp:"旅行会社で ホテルを 予約しました。",ex_zh:"在旅行社訂了飯店。",ex_en:"I booked a hotel through a travel agency."},
+          n3b_shoukai:{w:"紹介します",r:"しょうかいします",pos:"動詞 verb",zh:"介紹",en:"to introduce",exJp:"友だちに 先生を 紹介しました。",ex_zh:"把老師介紹給朋友。",ex_en:"I introduced my teacher to a friend."},
+          n3b_kachou:{w:"課長",r:"かちょう",pos:"名詞 noun",zh:"課長",en:"section manager",exJp:"課長は 会議に 出て います。",ex_zh:"課長在開會。",ex_en:"The section manager is in a meeting."},
+          n3b_chuugokugo:{w:"中国語",r:"ちゅうごくご",pos:"名詞 noun",zh:"中文",en:"Chinese (language)",exJp:"中国語を 少し 話せます。",ex_zh:"我會說一點中文。",ex_en:"I can speak a little Chinese."},
+          n3b_tasukaru:{w:"助かります",r:"たすかります",pos:"動詞 verb",zh:"幫了大忙",en:"to be a great help",exJp:"手伝って くれて、本当に 助かりました。",ex_zh:"你來幫忙，真是幫了大忙。",ex_en:"Thanks for helping — it was a real help."},
+          n3b_honyaku:{w:"翻訳します",r:"ほんやくします",pos:"動詞 verb",zh:"翻譯",en:"to translate",exJp:"この 文を 英語に 翻訳します。",ex_zh:"把這段話翻譯成英文。",ex_en:"I'll translate this into English."},
+          n3b_keigo:{w:"敬語",r:"けいご",pos:"名詞 noun",zh:"敬語",en:"honorific language",exJp:"敬語は 日本人にも 難しいです。",ex_zh:"敬語對日本人來說也很難。",ex_en:"Honorific language is hard even for Japanese people."},
+          n3b_machigaeru:{w:"間違えます",r:"まちがえます",pos:"動詞 verb",zh:"弄錯",en:"to make a mistake",exJp:"道を 間違えて しまいました。",ex_zh:"我走錯路了。",ex_en:"I took the wrong road."},
+          n3b_shuushokukatsudou:{w:"就職活動",r:"しゅうしょくかつどう",pos:"名詞 noun",zh:"求職活動",en:"job hunting",exJp:"来年から 就職活動を 始めます。",ex_zh:"明年開始找工作。",ex_en:"I'll start job hunting next year."}
+        },
+        paragraphs:[
+          [T("三年生","さんねんせい"),T("の"),T("夏","なつ"),T("、"),T("熊本市内","くまもとしない","n3b_shinai"),T("の"),T("旅行会社","りょこうがいしゃ","n3b_ryokougaisha"),T("で"),T("二週間","にしゅうかん"),T("インターンシップ"),T("を"),T("する ことに なりました","","","kotoninaru"),T("。"),T("大学","だいがく"),T("が"),T("紹介して くれた","しょうかいして くれた","n3b_shoukai"),T("会社","かいしゃ"),T("で"),T("、"),T("台湾","たいわん"),T("から"),T("来る","くる"),T("お客さん","おきゃくさん"),T("も"),T("多い","おおい"),T("そうです"),T("。")],
+          [T("最初","さいしょ"),T("の"),T("日","ひ"),T("、"),T("課長","かちょう","n3b_kachou"),T("は"),T("「中国語","ちゅうごくご","n3b_chuugokugo"),T("が"),T("できる"),T("人","ひと"),T("が"),T("いる"),T("と"),T("助かります","たすかります","n3b_tasukaru"),T("」"),T("と"),T("言って","いって"),T("、"),T("私","わたし"),T("に"),T("台湾","たいわん"),T("の"),T("お客さん向け","おきゃくさんむけ"),T("の"),T("パンフレット"),T("を"),T("翻訳させました","ほんやくさせました","n3b_honyaku","saseru"),T("。")],
+          [T("二日目","ふつかめ"),T("から"),T("は"),T("、"),T("電話","でんわ"),T("に"),T("も"),T("出させて もらいました","ださせて もらいました","","saseru"),T("。"),T("敬語","けいご","n3b_keigo"),T("が"),T("難しくて","むずかしくて"),T("、"),T("何度も","なんども"),T("間違えました","まちがえました","n3b_machigaeru"),T("が"),T("、"),T("課長","かちょう"),T("は"),T("「よく"),T("使う","つかう"),T("言い方","いいかた"),T("を"),T("メモして"),T("おけば"),T("、"),T("大丈夫な はずですよ","だいじょうぶな はずですよ","","hazu"),T("」"),T("と"),T("教えて くれました","おしえて くれました"),T("。")],
+          [T("インターンシップ"),T("が"),T("終わって","おわって"),T("から"),T("も"),T("、"),T("アルバイト先","アルバイトさき"),T("で"),T("できるだけ"),T("敬語","けいご"),T("で"),T("話す","はなす"),T("ように して います","","","younisuru"),T("。"),T("来年","らいねん"),T("の"),T("就職活動","しゅうしょくかつどう","n3b_shuushokukatsudou"),T("の"),T("ため"),T("に"),T("、"),T("もっと"),T("練習したい","れんしゅうしたい"),T("です"),T("。")]
+        ],
+        quiz:[
+          {q:"この人は どこで インターンシップを しましたか。",opts:["熊本市内の 旅行会社", "台湾の 大学", "東京の 銀行"],ans:0,why_zh:"第一段寫「熊本市内の 旅行会社で」。",why_en:"The first paragraph says a travel agency in Kumamoto city."},
+          {q:"最初の 日、課長は この人に 何を させましたか。",opts:["パンフレットを 翻訳させました", "電話に 出させました", "会議で 話させました"],ans:0,why_zh:"第二段寫課長讓她翻譯給台灣客人的手冊。接電話是第二天開始的。",why_en:"The second paragraph: the manager had her translate a brochure for Taiwanese customers. Phones came from day two."},
+          {q:"課長は 敬語に ついて、どう 言いましたか。",opts:["よく 使う 言い方を メモして おけば 大丈夫な はずだ", "敬語は 使わなくても いい", "毎日 本を 読まなければ ならない"],ans:0,why_zh:"課長說「よく 使う 言い方を メモして おけば、大丈夫な はずですよ」。",why_en:"The manager said that if she notes down common phrases, she should be fine."},
+          {q:"課長は どうして この人に 台湾の お客さん向けの 仕事を させたと 思いますか。",opts:["中国語が できるから", "敬語が 上手だから", "二週間しか いないから"],ans:0,why_zh:"課長說「中国語が できる 人が いると 助かります」，接著就讓她翻譯給台灣客人的手冊。可以推想是因為她會中文。",why_en:"The manager said someone who speaks Chinese would be a great help, then gave her the Taiwanese brochure — so it's because she speaks Chinese."}
+        ]
+      },
+      {
+        id:"n3c", level:"n3", img:"assets/n3-3.webp", accent:"var(--orange-ink)", accentT:"var(--orange-t)",
+        titleJp:"熊本ラーメン", t_zh:"熊本拉麵", t_en:"Kumamoto Ramen",
+        theme_zh:"熊本日常 · 美食", theme_en:"Kumamoto life · Food",
+        intro_zh:"黑色的焦蒜油「マー油」是熊本拉麵的招牌。這篇學「光是〜ばかり」「越〜越〜」「好像〜らしい」和「即使〜也〜」。",
+        intro_en:"Black garlic oil, マー油, is the signature of Kumamoto ramen. Learn ばかり, 〜ば〜ほど, らしい and 〜ても.",
+        minutes:5, grammarIds:["bakari", "bahodo", "rashii", "temo"],
+        vocab:{
+          n3c_tonkotsu:{w:"豚骨",r:"とんこつ",pos:"名詞 noun",zh:"豬骨（湯頭）",en:"pork bone (broth)",exJp:"豚骨の スープは 白いです。",ex_zh:"豬骨湯是白色的。",ex_en:"Pork-bone broth is white."},
+          n3c_kogasu:{w:"焦がします",r:"こがします",pos:"動詞 verb",zh:"燒焦；煎焦",en:"to scorch; to brown",exJp:"パンを 焦がして しまいました。",ex_zh:"不小心把麵包烤焦了。",ex_en:"I burnt the toast."},
+          n3c_ninniku:{w:"にんにく",r:"にんにく",pos:"名詞 noun",zh:"大蒜",en:"garlic",exJp:"にんにくは 体に いいです。",ex_zh:"大蒜對身體好。",ex_en:"Garlic is good for you."},
+          n3c_abura:{w:"油",r:"あぶら",pos:"名詞 noun",zh:"油",en:"oil",exJp:"フライパンに 油を 入れます。",ex_zh:"在平底鍋裡倒油。",ex_en:"Put oil in the frying pan."},
+          n3c_tokuchou:{w:"特徴",r:"とくちょう",pos:"名詞 noun",zh:"特色；特徵",en:"feature; characteristic",exJp:"この 町の 特徴は 温泉です。",ex_zh:"這座城市的特色是溫泉。",ex_en:"This town is known for its hot springs."},
+          n3c_odoroku:{w:"驚きます",r:"おどろきます",pos:"動詞 verb",zh:"吃驚",en:"to be surprised",exJp:"大きな 音に 驚きました。",ex_zh:"被很大的聲音嚇了一跳。",ex_en:"I was startled by a loud noise."},
+          n3c_men:{w:"麺",r:"めん",pos:"名詞 noun",zh:"麵",en:"noodles",exJp:"この 店の 麺は 手作りです。",ex_zh:"這家店的麵是手工做的。",ex_en:"This shop's noodles are handmade."},
+          n3c_futoi:{w:"太い",r:"ふとい",pos:"い形容詞 i-adjective",zh:"粗",en:"thick",exJp:"うどんは 太いです。",ex_zh:"烏龍麵很粗。",ex_en:"Udon noodles are thick."},
+          n3c_kenkou:{w:"健康",r:"けんこう",pos:"名詞 noun",zh:"健康",en:"health",exJp:"健康の ために 毎日 歩きます。",ex_zh:"為了健康每天走路。",ex_en:"I walk every day for my health."},
+          n3c_herasu:{w:"減らします",r:"へらします",pos:"動詞 verb",zh:"減少",en:"to reduce",exJp:"お菓子を 食べる 回数を 減らしました。",ex_zh:"減少了吃零食的次數。",ex_en:"I've cut down on snacks."},
+          n3c_tooru:{w:"通ります",r:"とおります",pos:"動詞 verb",zh:"經過",en:"to pass (by / through)",exJp:"毎日 この 道を 通ります。",ex_zh:"我每天經過這條路。",ex_en:"I take this road every day."},
+          n3c_tsui:{w:"つい",r:"つい",pos:"副詞 adverb",zh:"不知不覺就；忍不住",en:"without meaning to",exJp:"つい 食べすぎて しまいました。",ex_zh:"忍不住吃太多了。",ex_en:"I ended up eating too much."}
+        },
+        paragraphs:[
+          [T("熊本","くまもと"),T("に"),T("来て","きて"),T("から"),T("、"),T("私","わたし"),T("は"),T("ラーメン"),T("ばかり","","","bakari"),T("食べて います","たべて います"),T("。"),T("熊本ラーメン","くまもとラーメン"),T("は"),T("、"),T("豚骨","とんこつ","n3c_tonkotsu"),T("の"),T("スープ"),T("に"),T("、"),T("焦がした","こがした","n3c_kogasu"),T("にんにく","","n3c_ninniku"),T("の"),T("油","あぶら","n3c_abura"),T("「マー油","マーゆ"),T("」"),T("を"),T("入れる","いれる"),T("の"),T("が"),T("特徴","とくちょう","n3c_tokuchou"),T("です"),T("。")],
+          [T("最初","さいしょ"),T("は"),T("黒い","くろい"),T("油","あぶら"),T("を"),T("見て","みて"),T("少し","すこし"),T("驚きました","おどろきました","n3c_odoroku"),T("が"),T("、"),T("食べれば 食べるほど","たべれば たべるほど","","bahodo"),T("好き","すき"),T("に"),T("なりました"),T("。"),T("今","いま"),T("で"),T("は"),T("、"),T("週","しゅう"),T("に"),T("三回","さんかい"),T("食べる","たべる"),T("こと"),T("も"),T("あります"),T("。")],
+          [T("友だちに よると","ともだちに よると"),T("、"),T("熊本ラーメン","くまもとラーメン"),T("は"),T("福岡","ふくおか"),T("の"),T("豚骨ラーメン","とんこつラーメン"),T("より"),T("麺","めん","n3c_men"),T("が"),T("太い","ふとい","n3c_futoi"),T("らしいです","","","rashii"),T("。"),T("今度","こんど"),T("、"),T("福岡","ふくおか"),T("へ"),T("行って","いって"),T("食べ比べて","たべくらべて"),T("みる"),T("つもりです"),T("。")],
+          [T("健康","けんこう","n3c_kenkou"),T("の"),T("ため"),T("に"),T("少し","すこし"),T("減らした","へらした","n3c_herasu"),T("ほう"),T("が"),T("いい"),T("と"),T("わかって いても","","","temo"),T("、"),T("ラーメン屋","ラーメンや"),T("の"),T("前","まえ"),T("を"),T("通る","とおる","n3c_tooru"),T("と"),T("、"),T("つい","","n3c_tsui"),T("入って しまいます","はいって しまいます"),T("。")]
+        ],
+        quiz:[
+          {q:"熊本ラーメンの 特徴は 何ですか。",opts:["焦がした にんにくの 油を 入れる こと", "魚の スープを 使う こと", "麺が とても 細い こと"],ans:0,why_zh:"第一段寫加入焦蒜油「マー油」是熊本拉麵的特色。",why_en:"The first paragraph says the hallmark is マー油, oil made from scorched garlic."},
+          {q:"この人は 最初 マー油を 見て、どう 思いましたか。",opts:["少し 驚きました", "すぐ 好きに なりました", "食べたく ないと 思いました"],ans:0,why_zh:"第二段寫「黒い 油を 見て 少し 驚きました」。",why_en:"The second paragraph says she was a little surprised by the black oil."},
+          {q:"友だちに よると、熊本ラーメンの 麺は 福岡の 豚骨ラーメンと 比べて どうですか。",opts:["太い", "細い", "同じぐらい"],ans:0,why_zh:"第三段寫熊本拉麵的麵「福岡の 豚骨ラーメンより 太い らしい」。",why_en:"The third paragraph says Kumamoto ramen noodles are apparently thicker than Fukuoka's."},
+          {q:"この人は ラーメンを 食べる 回数に ついて、どう 思って いますか。",opts:["減らした ほうが いいと わかって いるが、やめられない", "もっと 食べなければ ならないと 思って いる", "ほとんど 食べて いない"],ans:0,why_zh:"她知道為了健康最好少吃，但經過拉麵店還是忍不住進去。要把「わかって いても」和「つい 入って しまいます」連起來看。",why_en:"She knows she should cut down for her health, but still can't help going in. Read わかって いても together with つい 入って しまいます."}
+        ]
+      },
+      {
+        id:"n3d", level:"n3", img:"assets/n3-4.webp", accent:"var(--teal-ink)", accentT:"var(--teal-t)",
+        titleJp:"防災訓練", t_zh:"防災演習", t_en:"The Disaster Drill",
+        theme_zh:"熊本日常 · 防災", theme_en:"Kumamoto life · Disaster preparedness",
+        intro_zh:"熊本地震和大雨多，地區每年都辦防災演習。這篇學「好像〜ようです」「沒〜就〜ずに」「都怪〜せいで」和「多虧〜おかげで」。",
+        intro_en:"With earthquakes and heavy rain, the neighbourhood holds a disaster drill every year. Learn ようです, ずに, せいで and おかげで.",
+        minutes:5, grammarIds:["youda", "zuni", "seide", "okagede"],
+        vocab:{
+          n3d_chiiki:{w:"地域",r:"ちいき",pos:"名詞 noun",zh:"地區；社區",en:"local area; community",exJp:"地域の お祭りに 参加しました。",ex_zh:"參加了社區的祭典。",ex_en:"I joined a local festival."},
+          n3d_bousaikunren:{w:"防災訓練",r:"ぼうさいくんれん",pos:"名詞 noun",zh:"防災演習",en:"disaster drill",exJp:"学校で 防災訓練が あります。",ex_zh:"學校有防災演習。",ex_en:"There's a disaster drill at school."},
+          n3d_ooame:{w:"大雨",r:"おおあめ",pos:"名詞 noun",zh:"大雨",en:"heavy rain",exJp:"大雨で 電車が 止まりました。",ex_zh:"電車因為大雨停駛了。",ex_en:"The trains stopped because of heavy rain."},
+          n3d_okonau:{w:"行われます",r:"おこなわれます",pos:"動詞 verb",zh:"舉行（被動）",en:"to be held",exJp:"試験は 体育館で 行われます。",ex_zh:"考試在體育館舉行。",ex_en:"The exam will be held in the gym."},
+          n3d_asanebou:{w:"朝寝坊",r:"あさねぼう",pos:"名詞 noun",zh:"早上睡過頭",en:"oversleeping",exJp:"今日は 朝寝坊して しまいました。",ex_zh:"今天早上睡過頭了。",ex_en:"I overslept this morning."},
+          n3d_kaijou:{w:"会場",r:"かいじょう",pos:"名詞 noun",zh:"會場",en:"venue",exJp:"会場は 駅の 近くです。",ex_zh:"會場在車站附近。",ex_en:"The venue is near the station."},
+          n3d_isogu:{w:"急ぎます",r:"いそぎます",pos:"動詞 verb",zh:"趕；急忙",en:"to hurry",exJp:"時間が ないので、急ぎましょう。",ex_zh:"沒時間了，快一點吧。",ex_en:"We're short of time — let's hurry."},
+          n3d_shouboushou:{w:"消防署",r:"しょうぼうしょ",pos:"名詞 noun",zh:"消防局",en:"fire station",exJp:"家の 近くに 消防署が あります。",ex_zh:"家附近有消防局。",ex_en:"There's a fire station near my home."},
+          n3d_shoukaki:{w:"消火器",r:"しょうかき",pos:"名詞 noun",zh:"滅火器",en:"fire extinguisher",exJp:"消火器は 入り口に あります。",ex_zh:"滅火器在入口處。",ex_en:"The extinguisher is by the entrance."},
+          n3d_hinanjo:{w:"避難所",r:"ひなんじょ",pos:"名詞 noun",zh:"避難所",en:"evacuation shelter",exJp:"地震の とき、学校が 避難所に なります。",ex_zh:"地震時學校會成為避難所。",ex_en:"Schools become shelters after an earthquake."},
+          n3d_taiikukan:{w:"体育館",r:"たいいくかん",pos:"名詞 noun",zh:"體育館",en:"gym",exJp:"雨の 日は 体育館で 運動します。",ex_zh:"下雨天在體育館運動。",ex_en:"On rainy days we exercise in the gym."},
+          n3d_danbooru:{w:"段ボール",r:"だんボール",pos:"名詞 noun",zh:"紙箱；瓦楞紙",en:"cardboard",exJp:"段ボールに 本を 入れました。",ex_zh:"把書裝進紙箱。",ex_en:"I packed the books in cardboard boxes."},
+          n3d_taiken:{w:"体験",r:"たいけん",pos:"名詞 noun",zh:"體驗",en:"experience (hands-on)",exJp:"日本の 生活を 体験したいです。",ex_zh:"想體驗日本的生活。",ex_en:"I want to experience life in Japan."},
+          n3d_nigeru:{w:"逃げます",r:"にげます",pos:"動詞 verb",zh:"逃；避難",en:"to escape; to flee",exJp:"火事の とき、すぐ 外へ 逃げて ください。",ex_zh:"火災時請馬上逃到外面。",ex_en:"In a fire, get outside at once."}
+        },
+        paragraphs:[
+          [T("先月","せんげつ"),T("、"),T("アパート"),T("の"),T("近く","ちかく"),T("の"),T("小学校","しょうがっこう"),T("で"),T("、"),T("地域","ちいき","n3d_chiiki"),T("の"),T("防災訓練","ぼうさいくんれん","n3d_bousaikunren"),T("が"),T("ありました"),T("。"),T("熊本","くまもと"),T("は"),T("地震","じしん"),T("や"),T("大雨","おおあめ","n3d_ooame"),T("が"),T("多い","おおい"),T("ので"),T("、"),T("毎年","まいとし"),T("行われて いる","おこなわれて いる","n3d_okonau"),T("ようです","","","youda"),T("。")],
+          [T("当日","とうじつ"),T("は"),T("朝寝坊して しまい","あさねぼうして しまい","n3d_asanebou"),T("、"),T("朝ご飯","あさごはん"),T("を"),T("食べずに","たべずに","","zuni"),T("会場","かいじょう","n3d_kaijou"),T("へ"),T("急ぎました","いそぎました","n3d_isogu"),T("。"),T("前","まえ"),T("の"),T("晩","ばん"),T("、"),T("遅く","おそく"),T("まで"),T("レポート"),T("を"),T("書いて いた","かいて いた"),T("せいで","","","seide"),T("、"),T("起きられなかった","おきられなかった"),T("の"),T("です"),T("。")],
+          [T("訓練","くんれん"),T("で"),T("は"),T("、"),T("消防署","しょうぼうしょ","n3d_shouboushou"),T("の"),T("人","ひと"),T("が"),T("消火器","しょうかき","n3d_shoukaki"),T("の"),T("使い方","つかいかた"),T("を"),T("教えて くれました","おしえて くれました"),T("。"),T("避難所","ひなんじょ","n3d_hinanjo"),T("に"),T("なる"),T("体育館","たいいくかん","n3d_taiikukan"),T("で"),T("、"),T("段ボール","だんボール","n3d_danbooru"),T("の"),T("ベッド"),T("を"),T("作る","つくる"),T("体験","たいけん","n3d_taiken"),T("も"),T("しました"),T("。")],
+          [T("近所","きんじょ"),T("の"),T("人たち","ひとたち"),T("と"),T("話す","はなす"),T("こと"),T("が"),T("できた"),T("おかげで","","","okagede"),T("、"),T("地震","じしん"),T("の"),T("とき"),T("どこ"),T("へ"),T("逃げれば","にげれば","n3d_nigeru"),T("いい"),T("か"),T("、"),T("よく"),T("わかりました"),T("。")]
+        ],
+        quiz:[
+          {q:"防災訓練は どこで ありましたか。",opts:["アパートの 近くの 小学校", "大学の 体育館", "熊本城"],ans:0,why_zh:"第一段寫在公寓附近的小學。",why_en:"The first paragraph says it was at the primary school near her flat."},
+          {q:"この人は どうして 朝ご飯を 食べませんでしたか。",opts:["朝寝坊して、急いで いたから", "おなかが 痛かったから", "会場で 食べる 予定だったから"],ans:0,why_zh:"第二段寫她睡過頭，沒吃早餐就趕去會場。",why_en:"The second paragraph says she overslept and hurried to the venue without breakfast."},
+          {q:"訓練で、この人は 何を 体験しましたか。",opts:["段ボールの ベッドを 作る こと", "消防車を 運転する こと", "料理を 作る こと"],ans:0,why_zh:"第三段寫在體育館體驗做紙箱床。",why_en:"The third paragraph says she tried making a cardboard bed in the gym."},
+          {q:"訓練に 参加して、この人に とって 一番 よかった ことは 何ですか。",opts:["地震の とき どこへ 逃げれば いいか わかった こと", "消防署で 働ける ように なった こと", "朝ご飯を 食べなくても 平気だと わかった こと"],ans:0,why_zh:"最後一段用「おかげで」說明好的結果：和鄰居聊過之後，知道地震時該逃去哪裡。這是她參加演習最大的收穫。",why_en:"The last paragraph uses おかげで for the good result: after talking to her neighbours, she knows where to go in an earthquake — the main thing she gained."}
+        ]
+      },
+      {
+        id:"n3e", level:"n3", img:"assets/n3-5.webp", accent:"var(--coral-ink)", accentT:"var(--coral-t)",
+        titleJp:"卒業の あとで", t_zh:"畢業之後", t_en:"After Graduation",
+        theme_zh:"熊本日常 · 未來", theme_en:"Kumamoto life · The future",
+        intro_zh:"要畢業了，琳決定留在熊本工作。這篇學「決定〜ことに しました」「並不是〜わけでは ありません」和「不一定〜とは 限りません」。",
+        intro_en:"With graduation near, Lin decides to stay and work in Kumamoto. Learn 〜ことに しました, 〜わけでは ありません and 〜とは 限りません.",
+        minutes:5, grammarIds:["kotonisuru", "wakedewanai", "towakagiranai"],
+        vocab:{
+          n3e_sotsugyou:{w:"卒業します",r:"そつぎょうします",pos:"動詞 verb",zh:"畢業",en:"to graduate",exJp:"兄は 去年 大学を 卒業しました。",ex_zh:"我哥哥去年大學畢業。",ex_en:"My brother graduated from university last year."},
+          n3e_kaisha:{w:"会社",r:"かいしゃ",pos:"名詞 noun",zh:"公司",en:"company",exJp:"父の 会社は 東京に あります。",ex_zh:"我爸爸的公司在東京。",ex_en:"My father's company is in Tokyo."},
+          n3e_kirai:{w:"嫌い",r:"きらい",pos:"な形容詞 na-adjective",zh:"討厭",en:"dislike",exJp:"私は 雨の 日が 嫌いです。",ex_zh:"我討厭下雨天。",ex_en:"I don't like rainy days."},
+          n3e_koishii:{w:"恋しい",r:"こいしい",pos:"い形容詞 i-adjective",zh:"想念；懷念",en:"to miss; longed for",exJp:"国の 料理が 恋しいです。",ex_zh:"很想念家鄉菜。",ex_en:"I miss the food from home."},
+          n3e_keiken:{w:"経験",r:"けいけん",pos:"名詞 noun",zh:"經驗",en:"experience",exJp:"外国で 働いた 経験が あります。",ex_zh:"我有在國外工作的經驗。",ex_en:"I have experience working abroad."},
+          n3e_shinpai:{w:"心配",r:"しんぱい",pos:"名詞 noun",zh:"擔心",en:"worry",exJp:"母は いつも 私の 心配を して います。",ex_zh:"媽媽總是在擔心我。",ex_en:"My mother always worries about me."},
+          n3e_gaikoku:{w:"外国",r:"がいこく",pos:"名詞 noun",zh:"外國",en:"foreign country",exJp:"外国の 映画が 好きです。",ex_zh:"我喜歡外國電影。",ex_en:"I like foreign films."},
+          n3e_taihen:{w:"大変",r:"たいへん",pos:"な形容詞 na-adjective",zh:"辛苦；不容易",en:"hard; tough",exJp:"毎日 残業で 大変です。",ex_zh:"每天加班很辛苦。",ex_en:"Overtime every day is tough."},
+          n3e_tashika:{w:"確か",r:"たしか",pos:"な形容詞 na-adjective",zh:"確實",en:"certain; sure",exJp:"その 話は 確かですか。",ex_zh:"那件事確定嗎？",ex_en:"Is that definitely true?"},
+          n3e_deau:{w:"出会います",r:"であいます",pos:"動詞 verb",zh:"相遇；結識",en:"to meet (by chance)",exJp:"大学で いい 友だちに 出会いました。",ex_zh:"在大學認識了好朋友。",ex_en:"I met good friends at university."},
+          n3e_sugosu:{w:"過ごします",r:"すごします",pos:"動詞 verb",zh:"度過",en:"to spend (time)",exJp:"週末は 家族と 過ごします。",ex_zh:"週末和家人一起過。",ex_en:"I spend weekends with my family."},
+          n3e_yakusoku:{w:"約束",r:"やくそく",pos:"名詞 noun",zh:"約定；承諾",en:"promise",exJp:"友だちとの 約束を 守ります。",ex_zh:"遵守和朋友的約定。",ex_en:"I keep my promises to friends."}
+        },
+        paragraphs:[
+          [T("来年","らいねん"),T("の"),T("春","はる"),T("、"),T("私","わたし"),T("は"),T("大学","だいがく"),T("を"),T("卒業します","そつぎょうします","n3e_sotsugyou"),T("。"),T("台湾","たいわん"),T("の"),T("家族","かぞく"),T("は"),T("私","わたし"),T("が"),T("台湾","たいわん"),T("に"),T("帰って くる","かえって くる"),T("と"),T("思って いる","おもって いる"),T("ようです"),T("が"),T("、"),T("私","わたし"),T("は"),T("熊本","くまもと"),T("の"),T("会社","かいしゃ","n3e_kaisha"),T("で"),T("働く ことに しました","はたらく ことに しました","","kotonisuru"),T("。")],
+          [T("台湾","たいわん"),T("が"),T("嫌いな わけでは ありません","きらいな わけでは ありません","n3e_kirai","wakedewanai"),T("。"),T("家族","かぞく"),T("に"),T("も"),T("会いたいし","あいたいし"),T("、"),T("台湾","たいわん"),T("の"),T("料理","りょうり"),T("も"),T("恋しい","こいしい","n3e_koishii"),T("です"),T("。"),T("ただ、"),T("日本","にほん"),T("で"),T("働いて みる","はたらいて みる"),T("経験","けいけん","n3e_keiken"),T("は"),T("、"),T("今しか","いましか"),T("できない"),T("と"),T("思った","おもった"),T("の"),T("です"),T("。")],
+          [T("母","はは"),T("に"),T("電話","でんわ"),T("で"),T("話す","はなす"),T("と"),T("、"),T("最初","さいしょ"),T("は"),T("心配そうでした","しんぱいそうでした","n3e_shinpai"),T("が"),T("、"),T("「外国","がいこく","n3e_gaikoku"),T("で"),T("働く","はたらく"),T("の"),T("が"),T("大変な","たいへんな","n3e_taihen"),T("こと"),T("は"),T("、"),T("わかって いるでしょう？"),T("」"),T("と"),T("だけ"),T("言いました","いいました"),T("。"),T("確か","たしか","n3e_tashika"),T("に"),T("、"),T("日本","にほん"),T("で"),T("働く","はたらく"),T("こと"),T("が"),T("いつも"),T("楽しいとは 限りません","たのしいとは かぎりません","","towakagiranai"),T("。")],
+          [T("それでも、"),T("熊本","くまもと"),T("で"),T("出会った","であった","n3e_deau"),T("人たち","ひとたち"),T("と"),T("、"),T("もう"),T("少し","すこし"),T("いっしょ"),T("に"),T("時間","じかん"),T("を"),T("過ごしたい","すごしたい","n3e_sugosu"),T("です"),T("。"),T("お正月","おしょうがつ"),T("に"),T("は"),T("必ず","かならず"),T("台湾","たいわん"),T("へ"),T("帰る","かえる"),T("と"),T("、"),T("母","はは"),T("と"),T("約束しました","やくそくしました","n3e_yakusoku"),T("。")]
+        ],
+        quiz:[
+          {q:"この人は 卒業した 後、どう する ことに しましたか。",opts:["熊本の 会社で 働く", "台湾へ 帰る", "大学院に 進む"],ans:0,why_zh:"第一段寫「熊本の 会社で 働く ことに しました」。",why_en:"The first paragraph says she has decided to work for a company in Kumamoto."},
+          {q:"この人は 台湾が 嫌いなのですか。",opts:["いいえ、嫌いな わけでは ありません", "はい、嫌いです", "文章からは わかりません"],ans:0,why_zh:"第二段一開始就說「台湾が 嫌いな わけでは ありません」，還說想念家人和台灣菜。",why_en:"The second paragraph opens with 台湾が 嫌いな わけでは ありません, and she misses her family and Taiwanese food."},
+          {q:"お母さんは 最初、どんな 様子でしたか。",opts:["心配そうでした", "とても 喜んで いました", "怒って いました"],ans:0,why_zh:"第三段寫「最初は 心配そうでした」。",why_en:"The third paragraph says she seemed worried at first."},
+          {q:"お母さんの「大変な ことは、わかって いるでしょう？」は、どんな 気持ちから 出た 言葉ですか。",opts:["心配だが、娘の 決定を 受け入れる 気持ち", "熊本の 会社を 紹介したい 気持ち", "早く 台湾へ 帰って ほしくて 怒る 気持ち"],ans:0,why_zh:"媽媽一開始很擔心，最後卻「只說了」這一句，沒有反對。可以推想她雖然擔心，還是接受女兒的決定。要從語氣和「と だけ 言いました」去推想。",why_en:"She was worried at first but 'only said' this and didn't object — so, though worried, she accepts her daughter's decision. Infer it from the tone and と だけ 言いました."}
+        ]
       }
     ];
     </script>
@@ -1284,12 +1475,19 @@
       "出かけます":"でかけます","出さなければ":"ださなければ","出て":"でて","台湾":"たいわん","姉":"あね","子ども":"こども","富士山":"ふじさん","熊本城":"くまもとじょう","川":"かわ","店":"みせ",
       "掃除":"そうじ","手":"て","新幹線":"しんかんせん","旅行":"りょこう","木":"き","机":"つくえ","正月":"しょうがつ","毎晩":"まいばん","毎日":"まいにち","海":"うみ","温泉":"おんせん","火山":"かざん",
       "無理":"むり","父":"ちち","留学":"りゅうがく","祖母":"そぼ","福岡":"ふくおか","空いて":"あいて","練習":"れんしゅう","自転車":"じてんしゃ","船":"ふね","言葉":"ことば","金":"かね","電話":"でんわ",
-      "馬":"うま","風呂":"ふろ","食堂":"しょくどう","相談":"そうだん","単語":"たんご","勉強":"べんきょう","着た":"きた","着きました":"つきました","入らなければ":"はいらなければ","子":"こ","下がりました":"さがりました","傘":"かさ","何と":"なんと","何の":"なんの","熱い":"あつい","日本":"にほん","週末":"しゅうまつ","泳いで":"およいで","話します":"はなします","話して":"はなして","起きます":"おきます","笑って":"わらって","食べて":"たべて","食べ":"たべ","土曜日":"どようび","友だち":"ともだち","三人":"さんにん","魚":"さかな"};
+      "馬":"うま","風呂":"ふろ","食堂":"しょくどう","相談":"そうだん","単語":"たんご","勉強":"べんきょう","着た":"きた","着きました":"つきました","入らなければ":"はいらなければ","子":"こ","下がりました":"さがりました","傘":"かさ","何と":"なんと","何の":"なんの","熱い":"あつい","日本":"にほん","週末":"しゅうまつ",
+      "一番":"いちばん","予約":"よやく","会議":"かいぎ","手伝って":"てつだって","手伝う":"てつだう","手作り":"てづくり","作文":"さくぶん","便利":"べんり","兄":"あに","入って":"はいって","入る":"はいる","入り口":"いりぐち",
+      "出かけました":"でかけました","出させました":"ださせました","出しました":"だしました","出た":"でた","出会い":"であい","卒業":"そつぎょう","去年":"きょねん","参加":"さんか","受け入れる":"うけいれる",
+      "台風":"たいふう","合格":"ごうかく","同じ":"おなじ","味":"あじ","回数":"かいすう","国":"くに","土":"つち","天気予報":"てんきよほう","娘":"むすめ","寝坊":"ねぼう","平気":"へいき",
+      "1607年":"せんろっぴゃくななねん","2016年":"にせんじゅうろくねん","2021年":"にせんにじゅういちねん","2052年度":"にせんごじゅうにねんど","弟":"おとうと","本当に":"ほんとうに","文":"ぶん","文章":"ぶんしょう",
+      "来月":"らいげつ","本棚":"ほんだな","中止":"ちゅうし","残業":"ざんぎょう","人気":"にんき","決定":"けってい","消防車":"しょうぼうしゃ","火事":"かじ","物":"もの","生活":"せいかつ","町":"まち","発表":"はっぴょう",
+      "紹介":"しょうかい","結婚":"けっこん","英語":"えいご","荷物":"にもつ","菓子":"かし","観光客":"かんこうきゃく","日記":"にっき","試合":"しあい","試験":"しけん","辞書":"じしょ","運動":"うんどう","運転":"うんてん",
+      "道":"みち","部屋":"へや","野菜":"やさい","銀行":"ぎんこう","開いて":"あいて","間違え":"まちがえ","大学院":"だいがくいん","電気":"でんき","音":"おと","気":"き","泳いで":"およいで","話します":"はなします","話して":"はなして","起きます":"おきます","笑って":"わらって","食べて":"たべて","食べ":"たべ","土曜日":"どようび","友だち":"ともだち","三人":"さんにん","魚":"さかな"};
     /* single kanji verb / adjective stems, used only when a kanji is followed by hiragana (書きやすい, 降ったら, 楽しかった…).
        Kanji with more than one common reading (着, 出, 入, 空, 行く/行う…) stay out of this table and get full-word entries above. */
     var FURI_STEM = {"行":"い","思":"おも","飲":"の","書":"か","食":"た","帰":"かえ","降":"ふ","寝":"ね","使":"つか","聞":"き","待":"ま","読":"よ","話":"はな","終":"お","始":"はじ","覚":"おぼ",
       "貸":"か","借":"か","忘":"わす","残":"のこ","登":"のぼ","走":"はし","洗":"あら","撮":"と","取":"と","晴":"は","冷":"つめ","暑":"あつ","寒":"さむ","厳":"きび","難":"むずか","楽":"たの",
-      "助":"たす","寄":"よ","払":"はら","教":"おし","多":"おお","会":"あ","休":"やす","乗":"の","見":"み","来":"き","言":"い","買":"か","作":"つく","住":"す","遊":"あそ","歩":"ある","笑":"わら","痛":"いた","苦":"にが","広":"ひろ","速":"はや","早":"はや","優":"やさ","甘":"あま","新":"あたら","小":"ちい","大":"おお","高":"たか","安":"やす","近":"ちか","遠":"とお","重":"おも","白":"しろ","赤":"あか","青":"あお","並":"なら","働":"はたら","泳":"およ"};
+      "助":"たす","寄":"よ","払":"はら","教":"おし","多":"おお","会":"あ","休":"やす","乗":"の","見":"み","来":"き","言":"い","買":"か","作":"つく","住":"す","遊":"あそ","歩":"ある","笑":"わら","痛":"いた","苦":"にが","広":"ひろ","速":"はや","早":"はや","優":"やさ","甘":"あま","新":"あたら","小":"ちい","大":"おお","高":"たか","安":"やす","近":"ちか","遠":"とお","重":"おも","白":"しろ","赤":"あか","青":"あお","並":"なら","働":"はたら","泳":"およ","崩":"くず","建":"た","怒":"おこ","急":"いそ","戻":"もど","暗":"くら","止":"と","比":"くら","減":"へ","焦":"こ","疲":"つか","細":"ほそ","続":"つづ","若":"わか","逃":"に","進":"すす","限":"かぎ","頼":"たの","届":"とど","喜":"よろこ","守":"まも","売":"う","古":"ふる","驚":"おどろ","太":"ふと","通":"とお","過":"す","恋":"こい","調":"しら","落":"お","受":"う"};
     var FURI_DICT = null, FURI_KEYS = null;
     function furiDict(){
       if(FURI_DICT) return;
@@ -1388,7 +1586,7 @@
     function nextArticle(){ for(var i = 0; i < ARTICLES.length; i++) if(!isDone(ARTICLES[i].id)) return ARTICLES[i]; return null; }
     function levelArticles(lid){ return ARTICLES.filter(function(a){ return a.level === lid; }); }
     function homeLevel(){ var n = nextArticle(); return n ? n.level : ARTICLES[ARTICLES.length - 1].level; }
-    var LEVEL_CODE = {beginner:{zh:"初級", en:"BEG"}, n5:{zh:"N5", en:"N5"}, n4:{zh:"N4", en:"N4"}};
+    var LEVEL_CODE = {beginner:{zh:"初級", en:"BEG"}, n5:{zh:"N5", en:"N5"}, n4:{zh:"N4", en:"N4"}, n3:{zh:"N3", en:"N3"}};
     function levelCode(lid){ var c = LEVEL_CODE[lid]; return c ? c[lang] : lid.toUpperCase(); }
     function stationNo(a){ var i = levelArticles(a.level).indexOf(a) + 1; return (i < 10 ? "0" : "") + i; }
     function chars(str){ return Array.from ? Array.from(str) : str.split(""); }
@@ -1553,7 +1751,7 @@
     }
     /* 分かち書き: a space between phrases, the way N5 readers and the JLPT write beginner texts.
        Particles, です and punctuation attach to the word before them. */
-    var ATTACH = {"は":1,"が":1,"を":1,"に":1,"へ":1,"で":1,"と":1,"も":1,"の":1,"には":1,"から、":1,"で、":1,"に、":1,"じゃ":1,"か":1,"から":1,"まで":1,"よ":1,"ね":1,"ぐらい":1,"ので":1,"さんは":1,"です":1,"だよ":1,"よ」":1,"」":1};
+    var ATTACH = {"は":1,"が":1,"を":1,"に":1,"へ":1,"で":1,"と":1,"も":1,"の":1,"には":1,"から、":1,"で、":1,"に、":1,"じゃ":1,"か":1,"や":1,"ばかり":1,"より":1,"から":1,"まで":1,"よ":1,"ね":1,"ぐらい":1,"ので":1,"さんは":1,"です":1,"だよ":1,"よ」":1,"」":1};
     function spaceBefore(prev, t){
       if(ATTACH[t.s]) return false;
       if(/^[、。」「]/.test(t.s)) return false;
