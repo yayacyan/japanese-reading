@@ -19,27 +19,30 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://yayacyan.github.io/japanese-reading/assets/og-image.png" />
     <title>讀日文小工程</title>
-    <link rel="preload" href="assets/fonts/mplus-400.woff2?v=3ac0254f95" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="assets/fonts/mplus-800.woff2?v=2456896b0d" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/mplus-400.woff2?v=bb7dc4b8c1" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/mplus-800.woff2?v=e9f68a1bfe" as="font" type="font/woff2" crossorigin />
     <style>
       /* 自架字型：只含本站用到的字，改文字後請跑 tools/build-fonts.py 重新產生 */
-      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/mplus-400.woff2?v=3ac0254f95) format("woff2")}
-      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/mplus-700.woff2?v=822258bb3a) format("woff2")}
-      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/mplus-800.woff2?v=2456896b0d) format("woff2")}
-      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:900;font-display:swap;src:url(assets/fonts/mplus-900.woff2?v=3361fc3fc9) format("woff2")}
-      @font-face{font-family:"Noto Sans TC";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/notosanstc.woff2?v=111ba6dc3a) format("woff2")}
+      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/mplus-400.woff2?v=bb7dc4b8c1) format("woff2")}
+      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/mplus-700.woff2?v=244892993d) format("woff2")}
+      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/mplus-800.woff2?v=e9f68a1bfe) format("woff2")}
+      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:900;font-display:swap;src:url(assets/fonts/mplus-900.woff2?v=cddb0d8f6c) format("woff2")}
+      @font-face{font-family:"Noto Sans TC";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/notosanstc.woff2?v=c4e7f2157d) format("woff2")}
       :root{
-        --bg:#FFFAFC; --surface:#FFFFFF; --surface2:#F6F2FF; --ink:#3B3A4A; --ink2:#6B6780; --line:#EFE6F2;
+        /* Layout concept: a printed railway route map. Paper ground, white station plates, one coloured line per level. */
+        --bg:#F4F5F0; --surface:#FFFFFF; --surface2:#ECEFE8; --ink:#1E2A32; --ink2:#55616A; --line:#D9DED5;
+        --board:#1B242E; --board-2:#26313C; --board-ink:#F3F0E6; --board-amber:#FFC24B; --night:#1B242E;
         --coral:#EE6A86; --blue:#4F8FE3; --orange:#EF8F3C; --plum:#9070DA; --teal:#2FA78C;
         --coral-t:#FFE9EF; --blue-t:#E7F1FF; --orange-t:#FFF0E3; --plum-t:#F2ECFF; --teal-t:#E1F6EF;
-        --gram-bg:#F2ECFF; --shadow:0 8px 24px rgba(120,90,140,.10); --shadow-lg:0 14px 34px rgba(120,90,140,.16);
+        --gram-bg:#F2ECFF; --shadow:0 1px 2px rgba(30,42,50,.06),0 6px 18px rgba(30,42,50,.07); --shadow-lg:0 2px 4px rgba(30,42,50,.08),0 14px 34px rgba(30,42,50,.12);
         --radius:24px; --top-h:66px;
         /* text and filled-button colors that pass WCAG AA contrast */
         --coral-ink:#C42E52; --teal-ink:#1D7562; --orange-ink:#A4520C; --blue-ink:#2463BD; --plum-ink:#6F4CC4; --on-accent:#FFFFFF;
       }
       @media (prefers-color-scheme: dark){
         :root{
-          --bg:#1D1B26; --surface:#282533; --surface2:#322E40; --ink:#F4F0FA; --ink2:#B7B0C8; --line:#3D3850;
+          --bg:#11161C; --surface:#1A222B; --surface2:#222C36; --ink:#EEF2F4; --ink2:#AEB8C0; --line:#2E3A45;
+          --board:#0A0F14; --board-2:#151C24; --board-ink:#F3F0E6; --board-amber:#FFC24B; --night:#203043;
           --coral:#FF9AB0; --blue:#8DBBFF; --orange:#FFB878; --plum:#C7AEFF; --teal:#7FDCC4;
           --coral-t:#4A2C36; --blue-t:#25344D; --orange-t:#4A3526; --plum-t:#372D52; --teal-t:#1F4239;
           --gram-bg:#372D52; --shadow:0 10px 30px rgba(0,0,0,.4); --shadow-lg:0 14px 34px rgba(0,0,0,.5);
@@ -48,23 +51,23 @@
       }
       *{box-sizing:border-box}
       html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-      body{margin:0;background:var(--bg);color:var(--ink);font-family:"M PLUS Rounded 1c","Noto Sans TC","Noto Sans JP",system-ui,sans-serif;line-height:1.7;
-        background-image:radial-gradient(circle at 1px 1px, color-mix(in srgb,var(--coral) 14%,transparent) 1.4px, transparent 0);background-size:26px 26px}
+      body{margin:0;background:var(--bg);color:var(--ink);font-family:"M PLUS Rounded 1c","Noto Sans TC","Noto Sans JP",system-ui,sans-serif;line-height:1.7}
       body.sheet-open{overflow:hidden}
       .jp{font-family:"M PLUS Rounded 1c","Noto Sans JP","Noto Sans TC",sans-serif}
       .maru{font-family:"M PLUS Rounded 1c","Noto Sans TC",sans-serif}
       button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
       button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
       img{display:block;max-width:100%}
-      .wrap{max-width:900px;margin:0 auto;padding:0 16px 96px}
+      .wrap{max-width:1080px;margin:0 auto;padding:0 16px 96px}
+      #view-reader,#view-book,#view-gojuon{max-width:900px;margin:0 auto}
       @keyframes pop{0%{transform:scale(.96);opacity:0}100%{transform:none;opacity:1}}
       @keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
       @keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
-      main:not([hidden]){animation:pop .35s ease}
+      main:not([hidden]){animation:pop .24s cubic-bezier(.2,.8,.2,1)}
 
       /* top bar */
-      .topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:2px dashed var(--line)}
-      .topbar-in{max-width:900px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+      .topbar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+      .topbar-in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
       .brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:1.05rem;margin-right:6px;white-space:nowrap;min-height:44px;padding:0 4px;border-radius:14px}
       .brand img{width:38px;height:38px;object-fit:contain;transition:transform .3s}
       .brand:hover img{animation:wiggle .5s ease}
@@ -182,7 +185,7 @@
       .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.86rem;color:var(--ink2);align-items:center}
       .legend .sw-v{border-bottom:2.5px dotted var(--blue);font-weight:700;color:var(--ink)}
       .legend .sw-g{background:var(--gram-bg);border-bottom:2.5px solid var(--plum);font-weight:700;color:var(--ink);padding:0 4px;border-radius:4px}
-      .progress-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+      .progress-strip{display:flex;margin-top:16px}
       .reader-legend{margin-top:10px}
       .pstep{font-size:.84rem;font-weight:800;border:2px solid var(--line);color:var(--ink2);border-radius:999px;padding:5px 12px;background:var(--surface);transition:all .25s}
       .pstep.on{border-color:var(--teal);color:var(--teal-ink);background:var(--teal-t)}
@@ -243,8 +246,8 @@
       @keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.9}}
 
       /* wordbook */
-      .book-item{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:10px;display:flex;gap:14px;align-items:flex-start;transition:transform .2s,box-shadow .2s;border-left:8px solid var(--blue-t)}
-      .book-item:nth-child(3n+1){border-left-color:var(--coral-t)} .book-item:nth-child(3n+2){border-left-color:var(--teal-t)} .book-item:nth-child(3n){border-left-color:var(--plum-t)}
+      .book-item{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:10px;display:flex;gap:14px;align-items:flex-start;transition:transform .2s,box-shadow .2s;border-left:2px solid var(--line)}
+      
       .book-item:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
       .book-item .w{font-size:1.32rem;font-weight:800;line-height:1.5}
       .book-item .m{font-weight:800;margin-top:1px}
@@ -340,6 +343,185 @@
       .kofi-foot{display:inline-flex;align-items:center;gap:6px;margin-top:2px;padding:7px 16px;border-radius:999px;background:#FFF0E8;border:2px dashed #FFD2C2;color:#A8402B;font-weight:800;text-decoration:none;transition:transform .15s,background .2s}
       .kofi-foot:hover{background:#FFE3D6;transform:translateY(-1px)}
       @media (prefers-color-scheme: dark){.kofi-foot{background:#4A3229;border-color:#6B4536;color:#FFC2AE}}
+
+      /* ===== home: the route map ===== */
+      .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+      .hero2{position:relative;padding:30px 0 4px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:22px 32px;align-items:start}
+      .board{grid-column:1/-1;position:relative;background:var(--board);color:var(--board-ink);border-radius:18px;padding:18px 24px 28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 22px 44px rgba(20,30,40,.18)}
+      .board-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;font-weight:800;font-size:.95rem;padding-right:150px}
+      .board-k{color:var(--board-amber);letter-spacing:.06em}
+      .board-dest{color:var(--board-ink)}
+      .flap-h{margin:16px 0 0;font-weight:900;line-height:1.12;font-size:clamp(2rem,7.2vw,5.4rem);font-feature-settings:"halt" 1}
+      .fl-line{display:block}
+      .fl-word{display:inline-block;white-space:nowrap;margin-right:.28em}
+      .fl{display:inline-block;min-width:1em;text-align:center;margin:0 .04em .08em 0;padding:.02em .03em;border-radius:.08em;color:var(--board-ink);
+        background:linear-gradient(var(--board-2) 0 49.2%, rgba(0,0,0,.55) 49.2% 50.8%, var(--board-2) 50.8%)}
+      .fl.flipping{color:var(--board-amber)}
+      :lang(en) .fl{min-width:.62em}
+      :lang(en) .flap-h{font-size:clamp(1.8rem,5.4vw,4.2rem)}
+      .mascot2{position:absolute;right:22px;top:-10px;width:150px;height:auto;z-index:2;filter:drop-shadow(0 12px 12px rgba(0,0,0,.28))}
+      .hero-sub{margin:0;color:var(--ink2);font-size:1.02rem;max-width:30em;text-wrap:pretty}
+      .hero-cta{display:flex;flex-direction:column;gap:10px}
+      .ticket-btn{position:relative;min-height:56px;padding:10px 26px;border-radius:10px;font-weight:900;font-size:1rem;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:12px;
+        background:var(--surface);color:var(--ink);border:2px solid var(--teal-ink);transition:transform .12s cubic-bezier(.2,.8,.2,1),background .18s;
+        -webkit-mask:radial-gradient(circle 8px at 0 50%,transparent 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 8px at 100% 50%,transparent 97%,#000) right/51% 100% no-repeat;
+        mask:radial-gradient(circle 8px at 0 50%,transparent 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 8px at 100% 50%,transparent 97%,#000) right/51% 100% no-repeat}
+      .ticket-btn.primary{background:var(--coral-ink);border-color:var(--coral-ink);color:var(--on-accent)}
+      .ticket-btn:hover{background:var(--teal-t)} .ticket-btn.primary:hover{background:var(--coral-ink);filter:brightness(1.06)}
+      .ticket-btn:active{transform:scale(.98)}
+      .ticket-btn .arr{font-size:1.1rem}
+      @media (max-width:760px){
+        .hero2{grid-template-columns:1fr;padding-top:22px}
+        .board{padding:14px 16px 20px;border-radius:14px}
+        .board-row{padding-right:92px;font-size:.85rem}
+        .mascot2{width:96px;right:6px;top:-14px}
+        .flap-h{font-size:clamp(1.9rem,11.8vw,3.1rem);margin-top:12px}
+        :lang(en) .flap-h{font-size:clamp(1.8rem,10vw,2.8rem)}
+      }
+
+      .route{margin-top:64px}
+      .route-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+      .route-head h2{margin:0;font-size:clamp(1.7rem,3.6vw,2.6rem);font-weight:900;line-height:1.2}
+      .ride{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;font-weight:800;font-size:.88rem;color:var(--ink2);background:var(--surface);border:1.5px dashed var(--line);border-radius:10px;padding:8px 14px}
+      .ride-k{color:var(--ink)}
+      .punches{display:inline-flex;gap:6px}
+      .punches i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);display:inline-block}
+      .punches i.on{background:var(--ink);border-color:var(--ink)}
+      .strip{position:sticky;top:var(--top-h);z-index:6;background:var(--bg);margin:14px -16px 0;padding:0 16px;border-bottom:1px solid var(--line)}
+      .stops-sc{overflow-x:auto;scrollbar-width:none}
+      .stops-sc::-webkit-scrollbar{display:none}
+      .stops2{list-style:none;margin:0;padding:34px 0 10px;display:grid;grid-template-columns:repeat(7,minmax(96px,1fr));position:relative;min-width:680px}
+      .stops2 li{position:relative;display:flex;justify-content:center}
+      .stops2 li::before{content:"";position:absolute;top:10px;left:50%;width:100%;height:8px;background:var(--seg)}
+      .stops2 li:last-child::before,.stops2 li.cursor-li::before{display:none}
+      .stops2 li.plan::before{background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink2) 45%,transparent) 0 12px,transparent 12px 22px)}
+      .stop{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;padding:0 4px 2px;border-radius:12px}
+      .stop .dot{width:28px;height:28px;border-radius:50%;background:var(--surface);border:5px solid var(--c);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+      .stop .nm{font-weight:800;font-size:.88rem;white-space:nowrap;margin-top:4px}
+      .stop small{font-size:.72rem;font-weight:700;color:var(--ink2)}
+      .stop.soon .dot{border-style:dashed;border-color:color-mix(in srgb,var(--ink2) 60%,transparent)}
+      .stop.soon .nm{color:var(--ink2)}
+      .stop[aria-pressed="true"] .dot{background:var(--c);transform:scale(1.25)}
+      .stop[aria-pressed="true"] .nm{color:var(--c)}
+      .stop:hover .dot{transform:scale(1.12)} .stop[aria-pressed="true"]:hover .dot{transform:scale(1.25)}
+      @media (max-width:640px){
+        .strip{margin-top:10px}
+        .stops2{padding:28px 0 6px;grid-template-columns:repeat(7,84px);min-width:0}
+        .stop .dot{width:22px;height:22px;border-width:4px}
+        .stops2 li::before{top:7px;height:7px}
+        .stop small{font-size:.66rem}
+        .stop .nm{font-size:.8rem;margin-top:2px}
+      }
+      .cursor{position:absolute;top:4px;left:0;width:30px;height:30px;color:var(--ink);z-index:2;pointer-events:none}
+      .cursor svg,.branch-train svg{width:100%;height:100%;display:block}
+      @media (max-width:640px){ .cursor{width:24px;height:24px;top:2px} }
+
+      .branch{list-style:none;margin:26px 0 0;padding:0;position:relative}
+      .branch-rail{position:absolute;left:22px;top:0;bottom:0;width:8px;margin-left:-4px;border-radius:4px;background:color-mix(in srgb,var(--teal-ink) 20%,var(--bg))}
+      .branch-fill{position:absolute;left:0;top:0;width:100%;height:var(--fill,0px);border-radius:4px;background:var(--teal-ink)}
+      .branch-train{position:absolute;left:22px;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;color:var(--ink);z-index:3;transform:translateY(var(--train,0px))}
+      .stn{position:relative;padding:0 0 28px 62px}
+      .sdot{position:absolute;left:22px;top:24px;width:32px;height:32px;margin-left:-16px;border-radius:50%;background:var(--surface);border:5px solid var(--teal-ink);color:var(--teal-ink);
+        font-size:.7rem;font-weight:900;display:grid;place-items:center;z-index:2;font-variant-numeric:tabular-nums}
+      .stn.done .sdot{background:var(--teal-ink);color:var(--on-accent)}
+      .stn.cur .sdot{width:42px;height:42px;margin-left:-21px;top:19px;font-size:.8rem;box-shadow:0 0 0 7px color-mix(in srgb,var(--teal-ink) 18%,transparent)}
+      .plate{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;align-items:center;background:var(--surface);border-radius:14px;padding:12px 16px 12px 12px;box-shadow:var(--shadow)}
+      .plate img{width:100%;height:auto;aspect-ratio:1077/758;object-fit:contain;border-radius:8px;background:var(--surface2)}
+      .plate h3{margin:0;font-size:1.25rem;font-weight:900;line-height:1.5}
+      .plate .zh{font-weight:800;color:var(--ink2);font-size:.92rem}
+      .plate p{margin:6px 0 0;color:var(--ink2);font-size:.95rem;text-wrap:pretty}
+      .plate .meta{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--ink2);font-size:.82rem;font-weight:700;margin-top:8px}
+      .plate .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+      .here{font-size:.76rem;font-weight:900;padding:3px 10px;border-radius:999px;background:var(--ink);color:var(--bg)}
+      .plate .go{margin-top:12px;min-height:46px;padding:8px 18px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:900;display:inline-flex;align-items:center;gap:10px;transition:transform .12s cubic-bezier(.2,.8,.2,1)}
+      .plate .go:hover{background:var(--teal-ink);color:var(--on-accent)}
+      .plate .go:active{transform:scale(.98)}
+      .stn:not(.cur) .plate .go{background:none;color:var(--ink);border:2px solid var(--line);min-height:44px}
+      .stn:not(.cur) .plate .go:hover{border-color:var(--teal-ink);color:var(--teal-ink)}
+      .stn.cur .plate{grid-template-columns:minmax(0,6fr) minmax(0,5fr);padding:18px;box-shadow:var(--shadow-lg);gap:24px}
+      .stn.cur .plate h3{font-size:clamp(1.5rem,2.6vw,2rem)}
+      @media (max-width:640px){
+        .stn{padding-left:52px} .branch-rail,.branch-train,.sdot{left:18px}
+        .plate,.stn.cur .plate{grid-template-columns:1fr;gap:10px;padding:12px}
+        .stn:not(.cur) .plate{grid-template-columns:84px minmax(0,1fr);align-items:start}
+        .stn:not(.cur) .plate p{display:none}
+      }
+
+      .night{margin:80px -16px 0;background:var(--night);color:var(--board-ink);padding:72px 16px 84px}
+      .night-in{max-width:1048px;margin:0 auto}
+      .night h2{font-size:clamp(1.9rem,4.8vw,3.6rem);margin:0 0 44px;font-weight:900;line-height:1.15}
+      .ride-stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+      .ride-stops li{position:relative;padding:54px 18px 0 0}
+      .ride-stops li::before{content:"";position:absolute;top:15px;left:0;right:0;height:8px;background:var(--c)}
+      .ride-stops li:last-child::before{right:auto;width:20px}
+      .ride-stops .no{position:absolute;top:0;left:0;width:38px;height:38px;border-radius:50%;background:var(--board);border:5px solid var(--c);display:grid;place-items:center;font-weight:900;font-size:.95rem;font-variant-numeric:tabular-nums}
+      .ride-stops h3{font-size:1.05rem;margin:0 0 6px;font-weight:900}
+      .ride-stops p{margin:0;color:#C5CCD2;font-size:.88rem;line-height:1.65}
+      @media (max-width:760px){
+        .ride-stops{grid-template-columns:1fr}
+        .ride-stops li{padding:4px 0 26px 58px}
+        .ride-stops li::before{top:0;bottom:0;left:15px;right:auto;width:8px;height:auto}
+        .ride-stops li:last-child::before{bottom:auto;height:20px;width:8px}
+      }
+
+      .planned{margin-top:72px}
+      .planned h2{font-size:clamp(1.5rem,3vw,2.1rem);margin:0;font-weight:900}
+      .plines{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:26px}
+      .plines li{display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,3fr);gap:20px;align-items:center}
+      .pline{position:relative;height:8px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--c) 0 16px,transparent 16px 28px)}
+      .pline::before,.pline::after{content:"";position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--bg);border:4px dashed var(--c)}
+      .pline::before{left:-4px} .pline::after{right:-4px}
+      .plines h3{margin:0;font-size:1.05rem;font-weight:900;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+      .plines p{margin:2px 0 0;color:var(--ink2);font-size:.92rem}
+      .plines .soon-badge{margin-left:0}
+      @media (max-width:560px){ .plines li{grid-template-columns:1fr;gap:10px} .pline{max-width:180px} }
+      /* the night cut: plays on a clock once the section arrives, so it never rests half-wiped */
+      .night.armed{clip-path:inset(0 100% 0 0)}
+      .night.armed.in{clip-path:inset(0 0 0 0);transition:clip-path .7s cubic-bezier(.6,0,.2,1)}
+      @media (prefers-reduced-motion: reduce){ .night,.night.armed{clip-path:none!important;transition:none!important} }
+      .ride5 li.on .t,.ride5 .t{word-break:keep-all}
+      .board-zh{color:#C9CED3;font-weight:700;font-size:.85rem}
+      .sign-nb{display:flex;flex-direction:column;align-items:flex-start;line-height:1.35;text-align:left}
+      .sign-nb.nx{align-items:flex-end;text-align:right}
+      .sign-nb small{font-weight:700;font-size:.76rem;opacity:.9}
+      .sign h1{margin:0;font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.45;font-weight:900}
+      .passage .ph{white-space:nowrap}
+      .opt > span:last-child,.qq{word-break:keep-all;overflow-wrap:anywhere}
+      .ticket-note{display:block;margin-top:8px;font-size:.92rem;color:var(--teal-ink)}
+      .ticket.unpunched{background:var(--surface2);border-color:var(--line)}
+      .ticket.unpunched .ticket-note{color:var(--ink2)}
+      .branch-fill{transition:height .9s cubic-bezier(.2,.8,.2,1)}
+      @media (prefers-reduced-motion: reduce){ .branch-fill{transition:none} }
+
+      /* ===== reader: station sign, ride stops, ticket ===== */
+      .sign{margin-top:8px;background:var(--surface);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+      .sign-main{display:flex;align-items:center;gap:18px;padding:18px 22px 14px}
+      .sign-code{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:12px;border:4px solid var(--c);color:var(--c);font-weight:900;font-size:.78rem;line-height:1.05;text-align:center;font-variant-numeric:tabular-nums}
+      .sign-code b{display:block;font-size:1.35rem}
+      .sign h2{margin:0;font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.45;font-weight:900}
+      .sign .zh{font-weight:800;color:var(--ink2)}
+      .sign-bar{display:flex;justify-content:space-between;gap:10px;background:var(--c);color:var(--on-accent);padding:4px 8px}
+      .sign-nb{min-height:44px;padding:6px 10px;border-radius:8px;font-weight:800;font-size:.9rem;color:var(--on-accent)}
+      .sign-nb:hover{background:rgba(255,255,255,.14)}
+      .sign-nb:focus-visible{outline-color:var(--on-accent)}
+      .reader-head p{margin:12px 0 0}
+      .ride5{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%}
+      .ride5 li{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+      .ride5 li::before{content:"";position:absolute;top:12px;left:50%;width:100%;height:5px;margin-top:-2.5px;background:var(--line)}
+      .ride5 li:last-child::before{display:none}
+      .ride5 li.on::before{background:var(--teal-ink)}
+      .ride5 .d{position:relative;z-index:1;width:24px;height:24px;border-radius:50%;background:var(--surface);border:3px solid var(--line);display:grid;place-items:center;font-size:.72rem;font-weight:900;color:var(--ink2);transition:background .18s,border-color .18s}
+      .ride5 li.on .d{background:var(--teal-ink);border-color:var(--teal-ink);color:var(--on-accent)}
+      .ride5 .t{font-size:.78rem;font-weight:800;color:var(--ink2);line-height:1.3}
+      .ride5 li.on .t{color:var(--teal-ink)}
+      .quiz-result.ticket{background:var(--teal-t);border:2px dashed color-mix(in srgb,var(--teal-ink) 45%,transparent);border-radius:12px;
+        -webkit-mask:radial-gradient(circle 10px at 0 50%,transparent 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 50%,transparent 97%,#000) right/51% 100% no-repeat;
+        mask:radial-gradient(circle 10px at 0 50%,transparent 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 50%,transparent 97%,#000) right/51% 100% no-repeat}
+      .ticket .hole{position:absolute;top:14px;right:18px;width:22px;height:22px;border-radius:50%;background:var(--surface);box-shadow:inset 0 2px 4px rgba(0,0,0,.35)}
+      .ticket.punch-now .hole{animation:punch .22s cubic-bezier(.2,.8,.2,1)}
+      @keyframes punch{0%{transform:scale(0)}100%{transform:scale(1)}}
+      .quiz-result .res-mascot{animation:none}
+      @media (max-width:560px){ .sign-main{padding:14px 14px 10px;gap:12px} .sign-code{width:50px;height:50px} .ride5 .t{font-size:.7rem} .sign-nb{font-size:.8rem} }
     </style>
   </head>
   <body>
@@ -373,11 +555,12 @@
     var UI = {
       zh: {
         tabHome:"閱讀清單", tabBook:"我的單字本",
-        heroTitle:'一篇一篇，<span style="white-space:nowrap"><span class="hl">慢慢讀</span>上去。</span>',
-        heroSub:"從五十音開始、一級一級往上的日文閱讀。一篇文章走完一整套流程：讀短文、點字查意思、看懂文法、做測驗，生詞還會自動收進你的單字本。",
+        heroTitle:'一篇一篇，<span style="white-space:nowrap"><span class="hl">慢慢讀</span>上去。</span>', heroLines:["一站一站，","慢慢讀上去。"],
+        boardNext:"下一站", boardDone:"全線讀完", routeTitle:"選一站上車", ticketLabel:"乘車記錄", ticketDone:"讀完 {d}／{t} 站", ticketWords:"單字本 {n} 個", ticketWords1:"單字本 1 個", here:"你在這一站", heroContinue:"繼續：第 {n} 站 {t}", heroAgain:"全線讀完：從第 01 站再搭一次", qRightN:"答對 {n}/{t}", qDoneN:"已答 {n}/{t}", punched:"已剪票：這一站讀完了", notPunched:"答對一半以上才會剪票。再讀一次短文，然後重做測驗。", bookCode:"單字",
+        heroSub:"從五十音出發，一級一級往上讀。每一篇都是熊本日常的小故事：點字查意思、看文法、做測驗，生詞自動收進你的單字本。",
         heroKana:"還不會假名？從五十音開始 →", heroRead:"已經會假名：讀第一篇 N5",
         statDone:"篇已完成", statWords:"個生詞在單字本",
-        stepsTitle:"一篇文章，六個步驟", stepsSub:"每篇都照這個節奏走，讀完就是真的讀懂。",
+        stepsTitle:"每一篇的搭乘方式", stepsSub:"每篇都照這個節奏走，讀完就是真的讀懂。",
         steps:[
           ["讀短文","熊本日常生活的原創短文，長度照級別控制。","var(--coral-ink)"],
           ["ふりがな開關","漢字注音預設開啟，覺得太簡單就自己關掉。","var(--blue-ink)"],
@@ -389,9 +572,9 @@
         levelsTitle:"升級路線", levelsSub:"入門五十音 ▶ 初級 ▶ N5 ▶ N4 ▶ N3 ▶ N2 ▶ N1，一級一級往上。先學五十音，再讀 N5 試作三篇。",
         soon:"準備中", live:"已開放", articlesUnit:"篇",
         soonTitle:"這個級別還在準備中", soonBody:"這個級別的文章還在寫，先讀已經開放的 N5 三篇吧。", soonBack:"回到 N5 文章",
-        startRead:"開始閱讀", readAgain:"再讀一次", doneBadge:"已完成",
+        startRead:"上車閱讀", readAgain:"再搭一次", doneBadge:"已完成",
         metaChars:"字", metaGrammar:"個文法點", metaQuiz:"題測驗", metaMin:"分鐘",
-        modsTitle:"之後會長出來的模組", modsSub:"架構先留好位置，這一版還沒開放。",
+        modsTitle:"還在蓋的路線", modsSub:"架構先留好位置，這一版還沒開放。",
         mods:[
           ["文法加強","把文章裡的文法點抽出來做專項練習，再連回去看上下文。","var(--plum-t)","var(--plum-ink)"],
           ["單字加強","用間隔複習幫你記住單字本裡的詞：今天查的，明天、三天後、七天後再考你。","var(--blue-t)","var(--blue-ink)"],
@@ -442,11 +625,12 @@
       },
       en: {
         tabHome:"Articles", tabBook:"My Wordbook",
-        heroTitle:'Read your way up, <span class="hl">one article</span> at a time.',
+        heroTitle:'Read your way up, <span class="hl">one article</span> at a time.', heroLines:["One stop","at a time."],
+        boardNext:"Next stop", boardDone:"Line complete", routeTitle:"Pick a stop and board", ticketLabel:"Your ride", ticketDone:"{d} of {t} stops read", ticketWords:"{n} words saved", ticketWords1:"1 word saved", here:"You are here", heroContinue:"Continue: stop {n}, {t}", heroAgain:"Line complete: ride again from stop 01", qRightN:"{n}/{t} correct", qDoneN:"{n}/{t} answered", punched:"Ticket punched: stop complete", notPunched:"Get at least half right to punch the ticket. Read the passage again, then retake the quiz.", bookCode:"Words",
         heroKana:"New to kana? Start with the kana charts →", heroRead:"I know kana: read the first N5 article",
-        heroSub:"Graded Japanese reading, from the kana up through N5 and beyond. Every article follows the same flow: read the passage, tap words for meanings, unlock the grammar, take the quiz — and new words are saved to your wordbook automatically.",
+        heroSub:"Start from the kana and ride up one level at a time. Every stop is a short story about daily life in Kumamoto: tap words, read the grammar, take the quiz, and new words land in your wordbook.",
         statDone:"articles finished", statWords:"words in your wordbook", statWords1:"word in your wordbook",
-        stepsTitle:"One article, six steps", stepsSub:"Every article follows this rhythm. Finish it, and you truly understood it.",
+        stepsTitle:"How every ride works", stepsSub:"Every article follows this rhythm. Finish it, and you truly understood it.",
         steps:[
           ["Read the passage","Original short stories about daily life in Kumamoto, sized by level.","var(--coral-ink)"],
           ["Furigana switch","Readings over kanji are on by default. Turn them off when you feel ready.","var(--blue-ink)"],
@@ -458,9 +642,9 @@
         levelsTitle:"The road up", levelsSub:"Intro Kana ▶ Beginner ▶ N5 ▶ N4 ▶ N3 ▶ N2 ▶ N1, one level at a time. Learn the kana first, then read the three N5 pilot articles.",
         soon:"Coming soon", live:"Open", articlesUnit:"articles",
         soonTitle:"This level is still in the works", soonBody:"Articles for this level are still being written. Start with the three N5 articles in the meantime.", soonBack:"Back to the N5 articles",
-        startRead:"Start reading", readAgain:"Read again", doneBadge:"Finished",
+        startRead:"Board", readAgain:"Ride again", doneBadge:"Finished",
         metaChars:"characters", metaGrammar:"grammar points", metaQuiz:"quiz questions", metaMin:"min",
-        modsTitle:"Modules coming later", modsSub:"Their places are reserved in the design. Not open in this version yet.",
+        modsTitle:"Lines under construction", modsSub:"Their places are reserved in the design. Not open in this version yet.",
         mods:[
           ["Grammar Boost","Pull the grammar points out of the articles for focused practice, then jump back to the context.","var(--plum-t)","var(--plum-ink)"],
           ["Vocab Boost","Spaced review for your wordbook: today's words come back tomorrow, in 3 days, in 7 days.","var(--blue-t)","var(--blue-ink)"],
@@ -520,7 +704,7 @@
       dePlace:{pattern:"〜で（地點）",t_zh:"在哪裡做事",t_en:"Where an action happens: で",b_zh:"「で」放在地點後面，表示動作在那裡發生：ここで 買います＝在這裡買。注意：只是說「某處有某物」要用「に」：駅の 近くに コンビニが あります。",b_en:"で after a place marks where an action happens: ここで 買います = 'buy (it) here'. To say where something simply is, use に instead: 駅の 近くに コンビニが あります.",exJp:"コンビニで おにぎりを 買います。",ex_zh:"在便利商店買飯糰。",ex_en:"I buy rice balls at the convenience store."},
       mo:{pattern:"〜も",t_zh:"也",t_en:"Also: も",b_zh:"「も」是「也」。它直接取代「は」「が」「を」：トマトを 買いました → トマトも 買いました（番茄也買了）。和「に」「へ」「で」一起用時則接在它們後面：土曜日にも、駅へも、ここでも。",b_en:"も means 'also'. It replaces は, が or を: トマトを 買いました → トマトも 買いました ('bought tomatoes too'). With に, へ or で it is added after them: 土曜日にも, 駅へも, ここでも.",exJp:"トマトも 買いました。",ex_zh:"番茄也買了。",ex_en:"I bought tomatoes too."},
       niTime:{pattern:"〜に（時間）",t_zh:"在某個時間點",t_en:"At a point in time: に",b_zh:"具體的時間點（星期幾、幾點、日期）後面加「に」：土曜日に 行きます。但「今日、明日」這種相對的時間，和「毎週、毎朝」這種表示頻率的詞，本身不加「に」。課文的「毎週 土曜日に」，「に」是跟著「土曜日」。",b_en:"Put に after a specific time (a weekday, a clock time, a date): 土曜日に 行きます. Relative times (今日, 明日) and frequency words (毎週, 毎朝) take no に by themselves — in 毎週 土曜日に, the に belongs to 土曜日.",exJp:"土曜日に 友だちの 家へ 行きます。",ex_zh:"星期六去朋友家。",ex_en:"I go to my friend's house on Saturday."},
-      teForm:{pattern:"て形的變化",t_zh:"動詞怎麼變成て形",t_en:"How to make the て-form",b_zh:"從ます形來看：\n・第一類：〜います／〜ちます／〜ります → って（言います→言って、待ちます→待って、帰ります→帰って）；〜みます／〜びます／〜にます → んで（住みます→住んで、遊びます→遊んで）；〜きます → いて（歩きます→歩いて，例外：行きます→行って）；〜ぎます → いで（泳ぎます→泳いで）；〜します → して（話します→話して）。\n・第二類：去掉ます，加て（見ます→見て、入れます→入れて）。第二類多半是「〜えます」，還有一部分「〜います」（見ます、起きます、います），不要套用第一類的規則。\n・第三類：します→して、来ます→来て。",b_en:"Start from the ます-form:\n• Group 1: 〜います / 〜ちます / 〜ります → って (言います→言って, 待ちます→待って, 帰ります→帰って); 〜みます / 〜びます / 〜にます → んで (住みます→住んで, 遊びます→遊んで); 〜きます → いて (歩きます→歩いて; exception 行きます→行って); 〜ぎます → いで (泳ぎます→泳いで); 〜します → して (話します→話して).\n• Group 2: drop ます, add て (見ます→見て, 入れます→入れて). Most group-2 verbs end in 〜えます, plus some 〜います verbs (見ます, 起きます, います) — don't apply the group-1 rules to them.\n• Group 3: します→して, 来ます→来て.",exJp:"「大丈夫だよ」と 言って、笑いました。",ex_zh:"他說「沒關係喔」，然後笑了。",ex_en:"He said 'It's fine!' and smiled."},
+      teForm:{pattern:"て形的變化",pattern_en:"て-form",t_zh:"動詞怎麼變成て形",t_en:"How to make the て-form",b_zh:"從ます形來看：\n・第一類：〜います／〜ちます／〜ります → って（言います→言って、待ちます→待って、帰ります→帰って）；〜みます／〜びます／〜にます → んで（住みます→住んで、遊びます→遊んで）；〜きます → いて（歩きます→歩いて，例外：行きます→行って）；〜ぎます → いで（泳ぎます→泳いで）；〜します → して（話します→話して）。\n・第二類：去掉ます，加て（見ます→見て、入れます→入れて）。第二類多半是「〜えます」，還有一部分「〜います」（見ます、起きます、います），不要套用第一類的規則。\n・第三類：します→して、来ます→来て。",b_en:"Start from the ます-form:\n• Group 1: 〜います / 〜ちます / 〜ります → って (言います→言って, 待ちます→待って, 帰ります→帰って); 〜みます / 〜びます / 〜にます → んで (住みます→住んで, 遊びます→遊んで); 〜きます → いて (歩きます→歩いて; exception 行きます→行って); 〜ぎます → いで (泳ぎます→泳いで); 〜します → して (話します→話して).\n• Group 2: drop ます, add て (見ます→見て, 入れます→入れて). Most group-2 verbs end in 〜えます, plus some 〜います verbs (見ます, 起きます, います) — don't apply the group-1 rules to them.\n• Group 3: します→して, 来ます→来て.",exJp:"「大丈夫だよ」と 言って、笑いました。",ex_zh:"他說「沒關係喔」，然後笑了。",ex_en:"He said 'It's fine!' and smiled."},
       casual:{pattern:"〜だよ",t_zh:"朋友之間的說法（普通體）",t_en:"Casual speech between friends",b_zh:"「大丈夫だよ」是「大丈夫ですよ」的普通體，用在朋友、家人之間。「だ」是「です」的普通形，句尾的「よ」是「我跟你說喔」的語氣。對長輩或不熟的人要用「です」。",b_en:"大丈夫だよ is the casual version of 大丈夫ですよ, used with friends and family. だ is the plain form of です, and よ adds 'I'm telling you'. Use です with people you don't know well or who are older.",exJp:"「大丈夫ですよ。」→「大丈夫だよ。」",ex_zh:"「沒關係喔。」（禮貌）→「沒關係啦。」（朋友之間）",ex_en:"'It's all right.' (polite) → 'It's fine!' (casual)"},
       he:{pattern:"〜へ 行きます",t_zh:"往某個地方去",t_en:"Going to a place",b_zh:"「へ」唸作「え」，放在地點後面，標示移動的方向。中文的「去某地」，日文會說「地點＋へ＋行きます」。",b_en:"へ is read 'e'. Put it after a place to show the direction of movement: place + へ + 行きます means 'go to (a place)'.",exJp:"私は 毎朝、駅の 近くの コンビニへ 行きます。",ex_zh:"我每天早上都去車站附近的便利商店。",ex_en:"Every morning I go to the convenience store near the station."},
       toList:{pattern:"〜と〜",t_zh:"把東西全部列出來：和、跟",t_en:"Listing things completely: 'and'",b_zh:"名詞和名詞之間放「と」，表示「就是這幾樣」，相當於中文的「和」。如果只是舉幾個例子、還有別的，要改用「や」：さけや うめ（鮭魚啦、梅子啦…等等）。列三樣以上時，每兩個名詞之間都放一個「と」：じゃがいもと にんじんと 玉ねぎ。",b_en:"Put と between nouns when the list is complete — 'A and B (and that's all)'. When you only give examples and there are more, use や instead: さけや うめ ('salmon, plum and so on').",exJp:"おにぎりと お茶を 買いました。",ex_zh:"我買了飯糰和茶。",ex_en:"I bought a rice ball and tea."},
@@ -682,23 +866,25 @@
     var progress = load("drw_progress", {});
     var furiOn = load("drw_furi", true);
     var view = "home", selLevel = "n5", curArticle = null;
-    var looked = {}, viewedG = {}, quizAns = {};
+    var looked = {}, viewedG = {}, quizAns = {}, readEnd = {};
     var saved = load("drw_state", {});
     ARTICLES.forEach(function(a){
       var st = saved[a.id] && typeof saved[a.id] === "object" ? saved[a.id] : {};
       function obj(x){ return x && typeof x === "object" && !Array.isArray(x) ? x : {}; }
-      looked[a.id] = obj(st.looked); viewedG[a.id] = obj(st.viewedG); quizAns[a.id] = obj(st.quizAns);
+      looked[a.id] = obj(st.looked); viewedG[a.id] = obj(st.viewedG); quizAns[a.id] = obj(st.quizAns); readEnd[a.id] = !!st.read;
       a.chars = a.paragraphs.reduce(function(n, p){ return n + p.reduce(function(m, t){ return m + t.s.replace(/\s/g, "").length; }, 0); }, 0);
     });
     function saveState(){
       var o = {};
-      ARTICLES.forEach(function(a){ o[a.id] = {looked:looked[a.id], viewedG:viewedG[a.id], quizAns:quizAns[a.id]}; });
+      ARTICLES.forEach(function(a){ o[a.id] = {looked:looked[a.id], viewedG:viewedG[a.id], quizAns:quizAns[a.id], read:!!readEnd[a.id]}; });
       save("drw_state", o);
     }
 
     function S(){ return UI[lang]; }
     function pick(o, base){ return o[base + "_" + lang]; }
     function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
+    /* grammar heading: in English, use pattern_en if given, otherwise drop the Chinese hint in （） */
+    function patternText(g){ return lang === "en" ? (g.pattern_en || g.pattern.replace(/（[^）]*）/g, "")) : g.pattern; }
     function posText(p){ if(lang === "en"){ var i = p.indexOf(" "); if(i > 0) return p.slice(i + 1); } return p; }
 
     /* ---------- Furigana: put readings on the kanji only, not on the okurigana ---------- */
@@ -807,6 +993,7 @@
       document.getElementById("tab-home").removeAttribute("aria-current"); document.getElementById("tab-book").removeAttribute("aria-current");
       document.getElementById(v === "book" ? "tab-book" : "tab-home").setAttribute("aria-current", "page");
       window.scrollTo(0,0);
+      if(typeof setScrollPad === "function") setScrollPad();
     }
     function renderTabs(){
       var s = S();
@@ -825,61 +1012,159 @@
       document.title = s.pageTitle;
     }
 
-    /* ---------- Home ---------- */
-    function renderHome(){
-      var s = S(), done = ARTICLES.filter(function(a){ return isDone(a.id); }).length;
-      var h = '<section class="hero"><div class="hero-grid"><div><h1 class="maru">' + s.heroTitle + '</h1><p>' + esc(s.heroSub) + '</p><div class="hero-cta"><button type="button" class="cta primary" id="cta-kana">' + esc(s.heroKana) + '</button><button type="button" class="cta ghost" id="cta-read">' + esc(s.heroRead) + '</button></div></div><img class="mascot" src="assets/mascot.webp" alt="" width="170" height="134" fetchpriority="high"></div>';
-      h += '<div class="stats"><div class="stat"><b>' + done + " / " + ARTICLES.length + '</b><span>' + esc(s.statDone) + '</span></div>';
-      h += '<div class="stat"><b>' + wordbook.length + '</b><span>' + esc(wordbook.length === 1 && s.statWords1 ? s.statWords1 : s.statWords) + "</span></div></div></section>";
-
-      h += '<h2 class="sec-title maru">' + esc(s.stepsTitle) + '</h2><p class="sec-sub">' + esc(s.stepsSub) + '</p><div class="steps">';
-      s.steps.forEach(function(st, i){
-        h += '<div class="step"><div class="n" style="background:' + st[2] + '">' + (i+1) + '</div><div><h3>' + esc(st[0]) + '</h3><p>' + esc(st[1]) + "</p></div></div>";
-      });
-      h += "</div>";
-
-      h += '<h2 class="sec-title maru">' + esc(s.levelsTitle) + '</h2><p class="sec-sub">' + esc(s.levelsSub) + '</p><div class="levels">';
-      LEVELS.forEach(function(lv, i){
-        if(i) h += '<span class="lv-arrow">▶</span>';
-        h += '<button class="lv' + (lv.live ? "" : " soon") + '" data-level="' + lv.id + '" aria-pressed="' + (selLevel===lv.id) + '"><span class="dot"></span>' + esc(pick(lv,"") || (lang==="zh"?lv.zh:lv.en)) + " <small>" + (lv.live ? esc(s.live) : esc(s.soon)) + "</small></button>";
-      });
-      h += "</div><div id='level-body'>";
-      if(selLevel === "n5"){
-        h += '<div class="cards">';
-        ARTICLES.forEach(function(a, idx){
-          h += '<article class="card"><div class="imgbox"><img src="' + a.img.replace(".webp","-600.webp") + '" srcset="' + a.img.replace(".webp","-600.webp") + ' 600w, ' + a.img + ' 1077w" sizes="(max-width:600px) calc(100vw - 56px), 300px" alt="' + esc(pick(a,"t")) + '" width="1077" height="758" loading="lazy" decoding="async"></div><div class="card-body">';
-          h += '<div class="kicker"><span class="chip" style="background:' + a.accentT + ';color:' + a.accent + '">N5 · ' + (idx+1) + '</span><span class="chip" style="background:var(--surface2);color:var(--ink2)">' + esc(pick(a,"theme")) + "</span>" + (isDone(a.id) ? '<span class="chip done">✓ ' + esc(s.doneBadge) + "</span>" : "") + "</div>";
-          h += '<h3 class="jp">' + esc(a.titleJp) + '</h3><div class="zh">' + esc(pick(a,"t")) + '</div><p>' + esc(pick(a,"intro")) + "</p>";
-          h += '<div class="meta"><span>' + a.chars + " " + esc(s.metaChars) + "</span><span>" + a.grammarIds.length + " " + esc(s.metaGrammar) + "</span><span>" + a.quiz.length + " " + esc(s.metaQuiz) + "</span><span>" + a.minutes + " " + esc(s.metaMin) + "</span></div>";
-          h += '<button class="go" data-open="' + a.id + '">' + esc(isDone(a.id) ? s.readAgain : s.startRead) + "</button>";
-          h += "</div></article>";
-        });
-        h += "</div>";
-      } else {
-        var lvObj = LEVELS.filter(function(l){ return l.id===selLevel; })[0];
-        h += '<div class="soon-panel"><img src="assets/mascot-sleep.webp" alt=""><div class="big">' + esc(lang==="zh"?lvObj.zh:lvObj.en) + " · " + esc(s.soonTitle) + '</div><p>' + esc(s.soonBody) + '</p><button class="nextbtn" id="soon-back" style="max-width:320px;margin:16px auto 0">' + esc(s.soonBack) + "</button></div>";
+    /* ---------- Home: the route map ---------- */
+    var reducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var TRAIN = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="2" width="22" height="23" rx="7" fill="currentColor"/><rect x="9" y="6" width="14" height="8" rx="2.5" fill="var(--bg)"/><circle cx="11" cy="19.5" r="2.2" fill="var(--board-amber)"/><circle cx="21" cy="19.5" r="2.2" fill="var(--board-amber)"/><path d="M10 30l3-4.5M22 30l-3-4.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
+    var LINE_COLOR = {gojuon:"var(--coral-ink)", beginner:"var(--orange-ink)", n5:"var(--teal-ink)", n4:"var(--blue-ink)", n3:"var(--plum-ink)", n2:"var(--ink2)", n1:"var(--ink)"};
+    var flapPlayed = false, branchTarget = 0, branchEnd = 0;
+    function nextArticle(){ for(var i = 0; i < ARTICLES.length; i++) if(!isDone(ARTICLES[i].id)) return ARTICLES[i]; return null; }
+    function chars(str){ return Array.from ? Array.from(str) : str.split(""); }
+    function flapLine(line){
+      // CJK: every character is a tile; Latin: tiles grouped by word so lines only break between words
+      var words = lang === "zh" ? [line] : line.split(" ");
+      return '<span class="fl-line">' + words.map(function(w){
+        return '<span class="fl-word">' + chars(w).map(function(c){ return '<span class="fl">' + esc(c) + "</span>"; }).join("") + "</span>";
+      }).join("") + "</span>";
+    }
+    function levelName(lv){ return lang === "zh" ? lv.zh : lv.en; }
+    function levelBodyHtml(){
+      var s = S();
+      if(selLevel !== "n5"){
+        var lvObj = LEVELS.filter(function(l){ return l.id === selLevel; })[0] || LEVELS[2];
+        return '<div class="soon-panel"><img src="assets/mascot-sleep.webp" alt="" width="92" height="92"><div class="big">' + esc(levelName(lvObj)) + " · " + esc(s.soonTitle) + '</div><p>' + esc(s.soonBody) + '</p><button class="nextbtn" id="soon-back" style="max-width:320px;margin:16px auto 0">' + esc(s.soonBack) + "</button></div>";
       }
-      h += "</div>";
+      var lead = nextArticle() || ARTICLES[ARTICLES.length - 1];
+      var h = '<ol class="branch" id="branch"><span class="branch-rail" aria-hidden="true"><span class="branch-fill"></span></span>';
+      ARTICLES.forEach(function(a, i){
+        var cur = a === lead, dn = isDone(a.id), small = a.img.replace(".webp", "-600.webp");
+        h += '<li class="stn' + (cur ? " cur" : "") + (dn ? " done" : "") + '" style="--c:' + a.accent + '"><span class="sdot" aria-hidden="true">' + (dn && !cur ? "✓" : "0" + (i + 1)) + '</span><div class="plate">';
+        h += '<img src="' + small + '"' + (cur ? ' srcset="' + small + " 600w, " + a.img + ' 1077w" sizes="(max-width:640px) calc(100vw - 90px), 520px"' : "") + ' alt="' + esc(pick(a, "t")) + '" width="1077" height="758" loading="lazy" decoding="async">';
+        h += '<div><div class="tags">' + (cur ? '<span class="here">' + esc(s.here) + "</span>" : "") + (dn ? '<span class="chip done">✓ ' + esc(s.doneBadge) + "</span>" : "") + "</div>";
+        h += '<h3 class="jp">' + furify(a.titleJp) + '</h3><div class="zh">' + esc(pick(a, "t")) + "</div>";
+        h += "<p>" + esc(pick(a, "intro")) + "</p>";
+        h += '<div class="meta"><span>' + a.chars + " " + esc(s.metaChars) + "</span><span>" + a.grammarIds.length + " " + esc(s.metaGrammar) + "</span><span>" + a.quiz.length + " " + esc(s.metaQuiz) + "</span><span>" + a.minutes + " " + esc(s.metaMin) + "</span></div>";
+        h += '<button class="go" data-open="' + a.id + '">' + esc(dn ? s.readAgain : s.startRead) + ' <span aria-hidden="true">→</span></button></div></div></li>';
+      });
+      return h + "</ol>";
+    }
+    function renderHome(){
+      var s = S(), done = ARTICLES.filter(function(a){ return isDone(a.id); }).length, nxt = nextArticle();
+      var h = '<section class="hero2"><div class="board"><div class="board-row"><span class="board-k">' + esc(nxt ? s.boardNext : s.boardDone) + "</span>" + (nxt ? '<span class="board-dest jp">' + esc(nxt.titleJp) + '</span><span class="board-zh">' + esc(pick(nxt, "t")) + "</span>" : "") + "</div>";
+      h += '<h1 class="flap-h maru"><span class="sr">' + esc(s.heroLines.join(lang === "zh" ? "" : " ")) + '</span><span aria-hidden="true">' + s.heroLines.map(flapLine).join("") + "</span></h1></div>";
+      h += '<img class="mascot2" src="assets/mascot.webp" alt="" width="170" height="134" fetchpriority="high">';
+      h += '<p class="hero-sub">' + esc(s.heroSub) + "</p>";
+      h += '<div class="hero-cta"><button type="button" class="ticket-btn primary" id="cta-kana">' + esc(s.heroKana.replace(/\s*→$/, "")) + ' <span class="arr" aria-hidden="true">→</span></button><button type="button" class="ticket-btn" id="cta-read">' + esc(done === 0 ? s.heroRead : (nxt ? s.heroContinue.replace("{n}", "0" + (ARTICLES.indexOf(nxt) + 1)).replace("{t}", nxt.titleJp) : s.heroAgain)) + ' <span class="arr" aria-hidden="true">→</span></button></div></section>';
 
-      h += '<h2 class="sec-title maru">' + esc(s.modsTitle) + '</h2><p class="sec-sub">' + esc(s.modsSub) + '</p><div class="mods">';
-      var icons = ['<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20 L20 4 M4 4 h6 M14 20 h6"/></svg>',
-                   '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 5 a2 2 0 0 1 2-2 h13 v16 H6 a2 2 0 0 0-2 2 z"/><path d="M4 19 a2 2 0 0 1 2-2 h13"/></svg>',
-                   '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9 v4 l3 2 M9 2 h6"/></svg>'];
-      s.mods.forEach(function(m, i){
-        h += '<div class="mod"><h3><span class="ic" style="background:' + m[2] + ';color:' + m[3] + '">' + icons[i] + "</span>" + esc(m[0]) + '<span class="soon-badge">' + esc(s.soon) + '</span></h3><p>' + esc(m[1]) + "</p></div>";
+      var words = wordbook.length === 1 ? s.ticketWords1 : s.ticketWords.replace("{n}", wordbook.length);
+      h += '<section class="route" aria-labelledby="route-h"><div class="route-head"><h2 class="maru" id="route-h">' + esc(s.routeTitle) + "</h2>";
+      h += '<div class="ride"><span class="ride-k">' + esc(s.ticketLabel) + '</span><span class="punches" aria-hidden="true">' + ARTICLES.map(function(a){ return '<i class="' + (isDone(a.id) ? "on" : "") + '"></i>'; }).join("") + "</span><span>" + esc(s.ticketDone.replace("{d}", done).replace("{t}", ARTICLES.length)) + "</span><span>" + esc(words) + "</span></div></div>";
+      h += '<div class="strip"><div class="stops-sc"><ol class="stops2">';
+      LEVELS.forEach(function(lv, i){
+        var nextLv = LEVELS[i + 1];
+        h += '<li class="' + (nextLv && (!nextLv.live || !lv.live) ? "plan" : "") + '" style="--c:' + LINE_COLOR[lv.id] + ";--seg:" + (nextLv ? LINE_COLOR[nextLv.id] : "transparent") + '"><button type="button" class="stop' + (lv.live ? "" : " soon") + '" data-level="' + lv.id + '" aria-pressed="' + (selLevel === lv.id) + '"><span class="dot" aria-hidden="true"></span><span class="nm">' + esc(levelName(lv)) + "</span><small>" + esc(lv.live ? s.live : s.soon) + "</small></button></li>";
       });
-      h += "</div>";
+      h += '<li class="cursor-li" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"><span class="cursor" id="cursor">' + TRAIN + "</span></li></ol></div></div>";
+      h += '<div id="level-body">' + levelBodyHtml() + "</div></section>";
+
+      h += '<section class="night" id="night" aria-labelledby="night-h"><div class="night-in"><h2 class="maru" id="night-h">' + esc(s.stepsTitle) + '</h2><ol class="ride-stops">';
+      s.steps.forEach(function(st, i){
+        h += '<li style="--c:' + st[2].replace("-ink", "") + '"><span class="no" aria-hidden="true">' + (i + 1) + "</span><h3>" + esc(st[0]) + "</h3><p>" + esc(st[1]) + "</p></li>";
+      });
+      h += "</ol></div></section>";
+
+      h += '<section class="planned" aria-labelledby="planned-h"><h2 class="maru" id="planned-h">' + esc(s.modsTitle) + '</h2><ul class="plines">';
+      s.mods.forEach(function(m){
+        h += '<li style="--c:' + m[3] + '"><span class="pline" aria-hidden="true"></span><div><h3>' + esc(m[0]) + '<span class="soon-badge">' + esc(s.soon) + "</span></h3><p>" + esc(m[1]) + "</p></div></li>";
+      });
+      h += "</ul></section>";
       document.getElementById("view-home").innerHTML = h;
-      Array.prototype.forEach.call(document.querySelectorAll("[data-level]"), function(b){
-        b.addEventListener("click", function(){ var lid = b.getAttribute("data-level"); if(lid === "gojuon"){ openGojuon(); return; } selLevel = lid; renderHome(); var f = document.querySelector('[data-level="' + lid + '"]'); if(f) f.focus(); });
+
+      document.getElementById("cta-kana").addEventListener("click", openGojuon);
+      document.getElementById("cta-read").addEventListener("click", function(){ openArticle((nextArticle() || ARTICLES[0]).id); });
+      Array.prototype.forEach.call(document.querySelectorAll("#view-home [data-level]"), function(b){
+        b.addEventListener("click", function(){ chooseLevel(b.getAttribute("data-level")); });
       });
-      Array.prototype.forEach.call(document.querySelectorAll("[data-open]"), function(b){
+      wireLevelBody();
+      requestAnimationFrame(function(){ moveCursor(true); layoutBranch(); homeScroll(); setScrollPad(); playFlaps(); });
+    }
+    function wireLevelBody(){
+      Array.prototype.forEach.call(document.querySelectorAll("#level-body [data-open]"), function(b){
         b.addEventListener("click", function(){ openArticle(b.getAttribute("data-open")); });
       });
-      document.getElementById("cta-kana").addEventListener("click", openGojuon);
-      document.getElementById("cta-read").addEventListener("click", function(){ openArticle(ARTICLES[0].id); });
       var sb = document.getElementById("soon-back");
-      if(sb) sb.addEventListener("click", function(){ selLevel = "n5"; renderHome(); var f = document.querySelector('[data-level="n5"]'); if(f) f.focus(); });
+      if(sb) sb.addEventListener("click", function(){ chooseLevel("n5"); var f = document.querySelector('[data-level="n5"]'); if(f) f.focus(); });
+    }
+    /* payoff: the train runs along the line to the chosen stop, then the branch below changes */
+    function chooseLevel(lid){
+      Array.prototype.forEach.call(document.querySelectorAll("#view-home [data-level]"), function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-level") === lid)); });
+      moveCursor(false);
+      if(lid === "gojuon"){ setTimeout(openGojuon, reducedMotion ? 0 : 340); return; }
+      selLevel = lid;
+      document.getElementById("level-body").innerHTML = levelBodyHtml();
+      wireLevelBody(); layoutBranch();
+      // keyboard and touch users see the result: bring the changed branch into view if it is below the fold
+      var lb = document.getElementById("level-body");
+      if(lb && lb.getBoundingClientRect().top > window.innerHeight * 0.7) lb.scrollIntoView({block:"start", behavior: reducedMotion ? "auto" : "smooth"});
+    }
+    function moveCursor(instant){
+      var c = document.getElementById("cursor"), b = document.querySelector('#view-home .stop[aria-pressed="true"]');
+      if(!c || !b) return;
+      var x = b.offsetLeft + b.parentElement.offsetLeft + b.offsetWidth / 2 - c.offsetWidth / 2;
+      c.style.transition = instant || reducedMotion ? "none" : "transform .34s cubic-bezier(.2,.8,.2,1)";
+      c.style.transform = "translateX(" + x + "px)";
+      var sc = c.closest(".stops-sc");
+      if(sc && (x < sc.scrollLeft || x > sc.scrollLeft + sc.clientWidth - 40)) sc.scrollTo({left: Math.max(0, x - sc.clientWidth / 2), behavior: instant || reducedMotion ? "auto" : "smooth"});
+    }
+    function layoutBranch(){
+      var dot = document.querySelector("#branch .stn.cur .sdot"), dots = document.querySelectorAll("#branch .sdot"), last = dots[dots.length - 1];
+      function y(d){ return d ? d.parentElement.offsetTop + d.offsetTop + d.offsetHeight / 2 : 0; }   // dot centre, measured from the top of the branch
+      branchTarget = y(dot); branchEnd = y(last);
+      var br = document.getElementById("branch");
+      if(br){
+        // lit = how far the reader has really come; drawn once when the branch comes into view
+        br.dataset.lit = "";
+        if(reducedMotion) br.style.setProperty("--fill", branchTarget.toFixed(1) + "px");
+        homeReveal();
+      }
+    }
+    /* time-based reveals, triggered once a section has passed a line on screen (a jump past it still counts) */
+    function homeScroll(){
+      var n = document.getElementById("night");
+      if(!n || n.dataset.wired) return;
+      n.dataset.wired = "1";
+      if(!reducedMotion && n.getBoundingClientRect().top > window.innerHeight * 0.85) n.classList.add("armed");
+      homeReveal();
+    }
+    function homeReveal(){
+      if(view !== "home") return;
+      var vh = window.innerHeight, br = document.getElementById("branch"), n = document.getElementById("night");
+      if(br && !br.dataset.lit && br.getBoundingClientRect().top < vh * 0.8){ br.dataset.lit = "1"; br.style.setProperty("--fill", branchTarget.toFixed(1) + "px"); }
+      if(n && n.classList.contains("armed") && !n.classList.contains("in") && n.getBoundingClientRect().top < vh * 0.7) n.classList.add("in");
+    }
+    var revealQueued = false;
+    window.addEventListener("scroll", function(){ if(revealQueued) return; revealQueued = true; requestAnimationFrame(function(){ revealQueued = false; homeReveal(); }); }, {passive:true});
+    window.addEventListener("resize", function(){ if(view === "home"){ moveCursor(true); layoutBranch(); setScrollPad(); } });
+    /* keep focused or scrolled-to elements clear of the sticky bars */
+    function setScrollPad(){
+      var tb = document.querySelector(".topbar"), strip = view === "home" ? document.querySelector("#view-home .strip") : null;
+      document.documentElement.style.scrollPaddingTop = ((tb ? tb.offsetHeight : 0) + (strip ? strip.offsetHeight : 0) + 16) + "px";
+    }
+
+    /* opening shot: the departure board flips its characters into the headline (≤ 1.1 s) */
+    function playFlaps(){
+      if(flapPlayed || reducedMotion){ flapPlayed = true; return; }
+      flapPlayed = true;
+      var tiles = document.querySelectorAll("#view-home .fl"), pool = lang === "zh" ? "あいうえおかきくけこさしすせそたちつてとなにぬねのはまみむめもやゆよらりるれろわん" : "ABCDEFGHIJKLMNOPRSTUVWY";
+      var gap = Math.min(45, 650 / Math.max(1, tiles.length));
+      Array.prototype.forEach.call(tiles, function(el, i){
+        var final = el.textContent, k = 0, flips = 3 + (i % 3);
+        el.style.width = el.getBoundingClientRect().width + "px";
+        el.classList.add("flipping"); el.textContent = pool.charAt((i * 7) % pool.length);
+        setTimeout(function tick(){
+          if(k < flips){ el.textContent = pool.charAt((i * 7 + k * 11) % pool.length); k++; setTimeout(tick, 60); }
+          else { el.textContent = final; el.classList.remove("flipping"); el.style.width = ""; }
+        }, i * gap);
+      });
     }
 
     /* ---------- Reader ---------- */
@@ -910,22 +1195,31 @@
     function renderReader(){
       var a = curArticle, s = S();
       var h = '<button class="backbtn" id="rd-back">' + esc(s.back) + "</button>";
-      h += '<div class="reader-head"><div class="kicker" style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip" style="background:' + a.accentT + ';color:' + a.accent + '">N5</span><span class="chip" style="background:var(--surface2);color:var(--ink2)">' + esc(pick(a,"theme")) + '</span></div>';
-      h += '<h2 class="jp" id="rd-title" tabindex="-1">' + furify(a.titleJp) + '</h2><div class="zh">' + esc(pick(a,"t")) + '</div><p>' + esc(pick(a,"intro")) + "</p></div>";
+      var ai = ARTICLES.indexOf(a), prevA = ARTICLES[ai - 1], nextA = ARTICLES[ai + 1];
+      h += '<div class="sign" style="--c:' + a.accent + '"><div class="sign-main"><span class="sign-code" aria-label="N5 ' + (ai + 1) + '">N5<b>0' + (ai + 1) + "</b></span>";
+      h += '<div><h2 class="jp" id="rd-title" tabindex="-1">' + furify(a.titleJp) + '</h2><div class="zh">' + esc(pick(a,"t")) + "</div></div></div>";
+      h += '<div class="sign-bar">' + (prevA ? '<button type="button" class="sign-nb" data-goto="' + prevA.id + '"><span><span aria-hidden="true">←</span> <span class="jp">' + esc(prevA.titleJp) + "</span></span><small>" + esc(pick(prevA, "t")) + "</small></button>" : '<button type="button" class="sign-nb" data-gokana><span><span aria-hidden="true">←</span> ' + esc(levelName(LEVELS[0])) + "</span></button>") + (nextA ? '<button type="button" class="sign-nb nx" data-goto="' + nextA.id + '"><span><span class="jp">' + esc(nextA.titleJp) + '</span> <span aria-hidden="true">→</span></span><small>' + esc(pick(nextA, "t")) + "</small></button>" : "<span></span>") + "</div></div>";
+      h += '<div class="reader-head"><p>' + esc(pick(a,"intro")) + "</p></div>";
       h += '<img class="reader-img" src="' + a.img + '" width="1077" height="758" decoding="async" alt="' + esc(pick(a,"t")) + '">';
       h += '<div class="readwrap"><div class="toolbar"><div class="furi"><span>ふりがな</span><button type="button" class="switch" id="furi-sw" role="switch" aria-checked="' + furiOn + '" aria-label="' + esc(s.furiAria) + '"><span class="track"></span></button><span class="furi-state">' + esc(furiOn ? s.furiOn : s.furiOff) + '</span></div></div>';
       h += '<div class="legend reader-legend"><span><span class="sw-v">' + esc(s.legendV) + '</span></span><span><span class="sw-g">' + esc(s.legendG) + "</span></span></div>";
       h += '<div class="progress-strip" id="pstrip"></div>';
       h += '<div class="passage jp" id="passage">';
       a.paragraphs.forEach(function(p){
-        h += "<p>" + p.map(function(t, i){ return (i && spaceBefore(p[i-1], t) ? " " : "") + tokHtml(a, t); }).join("") + "</p>";
+        // group tokens into phrases; a line may only break at the space between phrases
+        var out = "", open = false;
+        p.forEach(function(t, i){
+          if(i === 0 || spaceBefore(p[i-1], t)){ out += (open ? "</span> " : "") + '<span class="ph">'; open = true; }
+          out += tokHtml(a, t);
+        });
+        h += "<p>" + out + (open ? "</span>" : "") + "</p>";
       });
       h += "</div></div>";
 
       h += '<section class="panel"><h3 class="maru">' + esc(s.grammarTitle) + '</h3><p class="sub">' + esc(s.grammarSub) + "</p>";
       a.grammarIds.forEach(function(gid){
         var g = GRAMMAR[gid];
-        h += '<button class="gitem" data-grammar="' + gid + '"><span class="pat jp">' + furify(lang === "en" ? g.pattern.replace(/（[^）]*）/g, "") : g.pattern) + '</span><span class="tt">' + esc(pick(g,"t")) + '</span><span class="arr">→</span></button>';
+        h += '<button class="gitem" data-grammar="' + gid + '"><span class="pat jp">' + furify(patternText(g)) + '</span><span class="tt">' + esc(pick(g,"t")) + '</span><span class="arr">→</span></button>';
       });
       h += "</section>";
 
@@ -952,7 +1246,8 @@
       if(answered === a.quiz.length){
         var score = a.quiz.reduce(function(n, q, qi){ return n + (quizAns[a.id][qi] === q.ans ? 1 : 0); }, 0);
         var msg = score === a.quiz.length ? s.resultPerfect : (score >= a.quiz.length - 1 ? s.resultGood.replace("{n}", score) : s.resultLow.replace("{n}", score));
-        h += '<div class="quiz-result show" id="quiz-result" tabindex="-1">' + (score === a.quiz.length ? '<img class="res-mascot" src="assets/mascot-party.webp" alt="">' : "") + '<span class="score">' + score + " / " + a.quiz.length + "</span>" + esc(msg) + "</div>";
+        var passed = score * 2 >= a.quiz.length;
+        h += '<div class="quiz-result show ticket' + (passed ? "" : " unpunched") + (passed && justPunched === a.id ? " punch-now" : "") + '" id="quiz-result" tabindex="-1">' + (passed ? '<span class="hole" aria-hidden="true"></span>' : "") + (score === a.quiz.length ? '<img class="res-mascot" src="assets/mascot-party.webp" alt="" width="96" height="92">' : "") + '<span class="score">' + score + " / " + a.quiz.length + "</span>" + esc(msg) + '<span class="ticket-note">' + esc(passed ? s.punched : s.notPunched) + "</span></div>";
         var idx = ARTICLES.indexOf(a);
         if(idx < ARTICLES.length - 1) h += '<button class="nextbtn" id="rd-next">' + esc(s.nextArticle) + "</button>";
         else h += '<button class="nextbtn" id="rd-list">' + esc(s.backList) + "</button>";
@@ -962,6 +1257,15 @@
 
       document.getElementById("view-reader").innerHTML = h;
       updateStrip();
+      var lastP = document.querySelector("#passage p:last-child");
+      if(lastP && !readEnd[a.id] && "IntersectionObserver" in window){
+        var rio = new IntersectionObserver(function(es){ if(es[0].isIntersecting){ readEnd[a.id] = true; saveState(); updateStrip(); rio.disconnect(); } }, {threshold:1});
+        rio.observe(lastP);
+      } else if(!("IntersectionObserver" in window)) readEnd[a.id] = true;
+      var gk = document.querySelector("#view-reader [data-gokana]"); if(gk) gk.addEventListener("click", openGojuon);
+      Array.prototype.forEach.call(document.querySelectorAll("#view-reader [data-goto]"), function(b){
+        b.addEventListener("click", function(){ openArticle(b.getAttribute("data-goto")); });
+      });
       document.getElementById("rd-back").addEventListener("click", function(){ renderHome(); showView("home"); });
       var nb = document.getElementById("rd-next");
       if(nb) nb.addEventListener("click", function(){ openArticle(ARTICLES[ARTICLES.indexOf(a)+1].id); });
@@ -996,29 +1300,36 @@
           quizAns[a.id][qi] = parseInt(b.getAttribute("data-o"), 10);
           saveState();
           var finished = Object.keys(quizAns[a.id]).length === a.quiz.length;
-          if(finished){ progress[a.id] = true; save("drw_progress", progress); }
+          if(finished){
+            var sc = a.quiz.reduce(function(n, q, i){ return n + (quizAns[a.id][i] === q.ans ? 1 : 0); }, 0);
+            if(sc * 2 >= a.quiz.length){ progress[a.id] = true; save("drw_progress", progress); justPunched = a.id; }
+          }
           var y = window.scrollY;
           renderReader();
+          justPunched = null;
           window.scrollTo(0, y);
           // keep keyboard focus where the person is: on the explanation just shown, so Tab continues to the next question
           var target = finished ? document.getElementById("quiz-result") : document.querySelector("#q-" + qi + " .why");
           if(target) try{ target.focus({preventScroll:true}); }catch(e){}
-          if(finished && a.quiz.every(function(q, qi){ return quizAns[a.id][qi] === q.ans; })) confetti();
         });
       });
     }
+    var justPunched = null;
     function updateStrip(){
       var a = curArticle, s = S(), el = document.getElementById("pstrip");
       if(!el) return;
       var nv = Object.keys(looked[a.id]).length, ng = Object.keys(viewedG[a.id]).length, nq = Object.keys(quizAns[a.id]).length;
       var items = [
-        [true, s.psRead],
+        [!!readEnd[a.id] || nq > 0, s.psRead],
         [nv > 0, s.psVocab + (nv ? " · " + nv : "")],
         [ng > 0, s.psGrammar + (ng ? " · " + ng + "/" + a.grammarIds.length : "")],
-        [nq === a.quiz.length, s.psQuiz + (nq ? " · " + nq + "/" + a.quiz.length : "")],
+        [nq === a.quiz.length, s.psQuiz + (nq === a.quiz.length ? " · " + s.qRightN.replace("{n}", a.quiz.reduce(function(n, q, qi){ return n + (quizAns[a.id][qi] === q.ans ? 1 : 0); }, 0)).replace("{t}", a.quiz.length) : nq ? " · " + s.qDoneN.replace("{n}", nq).replace("{t}", a.quiz.length) : "")],
         [bookHasFrom(a.id), s.psBook]
       ];
-      el.innerHTML = items.map(function(it){ return '<span class="pstep' + (it[0] ? " on" : "") + '">' + (it[0] ? "✓ " : "") + esc(it[1]) + "</span>"; }).join("");
+      // the five stops of one ride, filled up to where the reader has been
+      el.innerHTML = '<ol class="ride5">' + items.map(function(it, i){
+        return '<li class="' + (it[0] ? "on" : "") + '"><span class="d" aria-hidden="true">' + (it[0] ? "✓" : i + 1) + '</span><span class="t">' + esc(it[1].replace(/^[①-⑤]\s*|^\d\.\s*/, "")) + "</span>" + (it[0] ? '<span class="sr"> ✓</span>' : "") + "</li>";
+      }).join("") + "</ol>";
     }
 
     /* ---------- Sheet ---------- */
@@ -1098,7 +1409,7 @@
       h += '<div class="lbl">' + esc(s.lblExample) + '</div><div class="ex jp">' + furify(e.exJp) + '</div><div class="exzh">' + esc(pick(e,"ex")) + "</div>";
       if(gid && GRAMMAR[gid]){
         var g = GRAMMAR[gid];
-        h += '<div class="lbl">' + esc(s.kindGrammar) + ' · <span class="jp">' + furify(lang === "en" ? g.pattern.replace(/（[^）]*）/g, "") : g.pattern) + '</span></div><div class="body"><b>' + esc(pick(g,"t")) + "</b> — " + furifyMixed(pick(g,"b")) + "</div>";
+        h += '<div class="lbl">' + esc(s.kindGrammar) + ' · <span class="jp">' + furify(patternText(g)) + '</span></div><div class="body"><b>' + esc(pick(g,"t")) + "</b> — " + furifyMixed(pick(g,"b")) + "</div>";
       }
       h += '<div class="saved-note">✓ ' + esc(s.savedNote) + "</div>";
       openSheet(h); updateStrip();
@@ -1108,7 +1419,7 @@
       viewedG[curArticle.id][gid] = true;
       saveState();
       var s = S();
-      var h = '<span class="kind g">' + esc(s.kindGrammar) + '</span><h3 class="jp" id="sheet-title">' + furify(lang === "en" ? g.pattern.replace(/（[^）]*）/g, "") : g.pattern) + '</h3><div class="pos">' + esc(pick(g,"t")) + "</div>";
+      var h = '<span class="kind g">' + esc(s.kindGrammar) + '</span><h3 class="jp" id="sheet-title">' + furify(patternText(g)) + '</h3><div class="pos">' + esc(pick(g,"t")) + "</div>";
       h += '<div class="lbl">' + esc(s.lblHow) + '</div><div class="body">' + furifyMixed(pick(g,"b")) + "</div>";
       h += '<div class="lbl">' + esc(s.lblInText) + '</div><div class="ex jp">' + furify(g.exJp) + '</div><div class="exzh">' + esc(pick(g,"ex")) + "</div>";
       openSheet(h); updateStrip();
@@ -1117,7 +1428,8 @@
     /* ---------- Wordbook ---------- */
     function renderBook(){
       var s = S();
-      var h = '<section class="hero"><h1 class="maru" style="font-size:1.8rem">' + esc(s.bookTitle) + '</h1><p>' + esc(s.bookSub) + "</p></section>";
+      var h = '<div class="sign" style="--c:var(--blue-ink);margin-top:22px"><div class="sign-main"><span class="sign-code" aria-hidden="true">' + esc(s.bookCode) + "<b>" + wordbook.length + '</b></span><div><h1 class="maru">' + esc(s.bookTitle) + "</h1></div></div></div>";
+      h += '<div class="reader-head"><p>' + esc(s.bookSub) + "</p></div>";
       if(!wordbook.length){
         h += '<div class="empty"><img src="assets/mascot-sleep.webp" alt=""><div class="big">' + esc(s.bookEmptyT) + '</div><p>' + esc(s.bookEmptyB) + '</p><button class="nextbtn" id="bk-go" style="max-width:320px;margin:18px auto 0">' + esc(s.bookGo) + "</button></div>";
       } else {
@@ -1562,7 +1874,7 @@
     var kanaAns = load("drw_kana", {h:{}, k:{}}); if(!kanaAns.h || typeof kanaAns.h !== "object" || !kanaAns.k || typeof kanaAns.k !== "object") kanaAns = {h:{}, k:{}};
     var selKanaKey = "";
 
-    function openGojuon(){ closeSheet(); renderGojuon(); showView("gojuon"); }
+    function openGojuon(){ closeSheet(); renderGojuon(); showView("gojuon"); var t = document.getElementById("gj-title"); if(t) try{ t.focus({preventScroll:true}); }catch(e){} }
     function strokesText(n){ var s = S(); return n === 1 ? s.strokesUnit1 : s.strokesUnit.replace("{n}", n); }
     function kanaRowsHtml(rows, sec, cols){
       var idx = 0, h = "";
@@ -1676,7 +1988,8 @@
     function renderGojuon(){
       var s = S();
       var h = '<button class="backbtn" id="gj-back">' + esc(s.back) + "</button>";
-      h += '<div class="reader-head"><h2 class="maru" style="font-size:1.65rem;margin:4px 0 2px">' + esc(s.gjTitle) + "</h2><p>" + esc(s.gjSub) + "</p></div>";
+      h += '<div class="sign" style="--c:var(--coral-ink)"><div class="sign-main"><span class="sign-code" aria-hidden="true">' + (lang === "zh" ? "入門" : "Kana") + '<b>あ</b></span><div><h2 class="maru" id="gj-title" tabindex="-1">' + esc(s.gjTitle) + '</h2></div></div><div class="sign-bar"><span></span><button type="button" class="sign-nb" data-gj-next><span>N5</span> <span aria-hidden="true">→</span></button></div></div>';
+      h += '<div class="reader-head"><p>' + esc(s.gjSub) + "</p></div>";
       h += '<div style="margin-top:16px"><div class="scriptseg" role="group" aria-label="Kana script"><button type="button" id="gj-sh" aria-pressed="' + (kanaScript === "h") + '">' + esc(s.gjHira) + ' <span class="jp">ひらがな</span></button><button type="button" id="gj-sk" aria-pressed="' + (kanaScript === "k") + '">' + esc(s.gjKata) + ' <span class="jp">カタカナ</span></button></div></div>';
       h += '<div id="gj-charts">' + gojuonChartsHtml() + "</div>";
       h += '<h2 class="sec-title maru">' + esc(s.gjRulesTitle) + '</h2><p class="sec-sub">' + esc(s.gjRulesSub) + '</p><div class="rules">';
@@ -1693,6 +2006,7 @@
       h += '<div class="gj-done" id="gj-done"></div>';
       document.getElementById("view-gojuon").innerHTML = h;
       document.getElementById("gj-back").addEventListener("click", function(){ renderHome(); showView("home"); });
+      document.querySelector("[data-gj-next]").addEventListener("click", function(){ openArticle(ARTICLES[0].id); });
       function setScript(sc){
         if(kanaScript === sc) return;
         kanaScript = sc;
