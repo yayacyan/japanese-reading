@@ -19,19 +19,19 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://yayacyan.github.io/japanese-reading/assets/og-image.png" />
     <title>讀日文小工程</title>
-    <link rel="preload" href="assets/fonts/mplus-400.woff2?v=145499bff7" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="assets/fonts/mplus-800.woff2?v=840b43163f" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/mplus-400.woff2?v=bb7dc4b8c1" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/mplus-800.woff2?v=e9f68a1bfe" as="font" type="font/woff2" crossorigin />
     <style>
       /* 自架字型：只含本站用到的字，改文字後請跑 tools/build-fonts.py 重新產生 */
-      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/mplus-400.woff2?v=145499bff7) format("woff2")}
-      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/mplus-700.woff2?v=e355960159) format("woff2")}
-      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/mplus-800.woff2?v=840b43163f) format("woff2")}
-      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:900;font-display:swap;src:url(assets/fonts/mplus-900.woff2?v=06ac58058a) format("woff2")}
+      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/mplus-400.woff2?v=bb7dc4b8c1) format("woff2")}
+      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/mplus-700.woff2?v=244892993d) format("woff2")}
+      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/mplus-800.woff2?v=e9f68a1bfe) format("woff2")}
+      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:900;font-display:swap;src:url(assets/fonts/mplus-900.woff2?v=cddb0d8f6c) format("woff2")}
       @font-face{font-family:"Noto Sans TC";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/notosanstc.woff2?v=c4e7f2157d) format("woff2")}
       :root{
         /* Layout concept: a printed railway route map. Paper ground, white station plates, one coloured line per level. */
         --bg:#F4F5F0; --surface:#FFFFFF; --surface2:#ECEFE8; --ink:#1E2A32; --ink2:#55616A; --line:#D9DED5;
-        --board:#1B242E; --board-2:#26313C; --board-ink:#F3F0E6; --board-amber:#FFC24B;
+        --board:#1B242E; --board-2:#26313C; --board-ink:#F3F0E6; --board-amber:#FFC24B; --night:#1B242E;
         --coral:#EE6A86; --blue:#4F8FE3; --orange:#EF8F3C; --plum:#9070DA; --teal:#2FA78C;
         --coral-t:#FFE9EF; --blue-t:#E7F1FF; --orange-t:#FFF0E3; --plum-t:#F2ECFF; --teal-t:#E1F6EF;
         --gram-bg:#F2ECFF; --shadow:0 1px 2px rgba(30,42,50,.06),0 6px 18px rgba(30,42,50,.07); --shadow-lg:0 2px 4px rgba(30,42,50,.08),0 14px 34px rgba(30,42,50,.12);
@@ -42,7 +42,7 @@
       @media (prefers-color-scheme: dark){
         :root{
           --bg:#11161C; --surface:#1A222B; --surface2:#222C36; --ink:#EEF2F4; --ink2:#AEB8C0; --line:#2E3A45;
-          --board:#0A0F14; --board-2:#151C24; --board-ink:#F3F0E6; --board-amber:#FFC24B;
+          --board:#0A0F14; --board-2:#151C24; --board-ink:#F3F0E6; --board-amber:#FFC24B; --night:#203043;
           --coral:#FF9AB0; --blue:#8DBBFF; --orange:#FFB878; --plum:#C7AEFF; --teal:#7FDCC4;
           --coral-t:#4A2C36; --blue-t:#25344D; --orange-t:#4A3526; --plum-t:#372D52; --teal-t:#1F4239;
           --gram-bg:#372D52; --shadow:0 10px 30px rgba(0,0,0,.4); --shadow-lg:0 14px 34px rgba(0,0,0,.5);
@@ -66,7 +66,7 @@
       main:not([hidden]){animation:pop .24s cubic-bezier(.2,.8,.2,1)}
 
       /* top bar */
-      .topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+      .topbar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
       .topbar-in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
       .brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:1.05rem;margin-right:6px;white-space:nowrap;min-height:44px;padding:0 4px;border-radius:14px}
       .brand img{width:38px;height:38px;object-fit:contain;transition:transform .3s}
@@ -246,8 +246,8 @@
       @keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.9}}
 
       /* wordbook */
-      .book-item{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:10px;display:flex;gap:14px;align-items:flex-start;transition:transform .2s,box-shadow .2s;border-left:8px solid var(--blue-t)}
-      .book-item:nth-child(3n+1){border-left-color:var(--coral-t)} .book-item:nth-child(3n+2){border-left-color:var(--teal-t)} .book-item:nth-child(3n){border-left-color:var(--plum-t)}
+      .book-item{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:10px;display:flex;gap:14px;align-items:flex-start;transition:transform .2s,box-shadow .2s;border-left:2px solid var(--line)}
+      
       .book-item:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
       .book-item .w{font-size:1.32rem;font-weight:800;line-height:1.5}
       .book-item .m{font-weight:800;margin-top:1px}
@@ -386,7 +386,7 @@
       .ride-k{color:var(--ink)}
       .punches{display:inline-flex;gap:6px}
       .punches i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);display:inline-block}
-      .punches i.on{background:var(--bg);border-color:var(--teal-ink);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+      .punches i.on{background:var(--ink);border-color:var(--ink)}
       .strip{position:sticky;top:var(--top-h);z-index:6;background:var(--bg);margin:14px -16px 0;padding:0 16px;border-bottom:1px solid var(--line)}
       .stops-sc{overflow-x:auto;scrollbar-width:none}
       .stops-sc::-webkit-scrollbar{display:none}
@@ -394,12 +394,13 @@
       .stops2 li{position:relative;display:flex;justify-content:center}
       .stops2 li::before{content:"";position:absolute;top:10px;left:50%;width:100%;height:8px;background:var(--seg)}
       .stops2 li:last-child::before,.stops2 li.cursor-li::before{display:none}
-      .stops2 li.plan::before{background:repeating-linear-gradient(90deg,var(--seg) 0 14px,transparent 14px 24px)}
+      .stops2 li.plan::before{background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink2) 45%,transparent) 0 12px,transparent 12px 22px)}
       .stop{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;padding:0 4px 2px;border-radius:12px}
       .stop .dot{width:28px;height:28px;border-radius:50%;background:var(--surface);border:5px solid var(--c);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
       .stop .nm{font-weight:800;font-size:.88rem;white-space:nowrap;margin-top:4px}
       .stop small{font-size:.72rem;font-weight:700;color:var(--ink2)}
-      .stop.soon .dot{border-color:var(--line)}
+      .stop.soon .dot{border-style:dashed;border-color:color-mix(in srgb,var(--ink2) 60%,transparent)}
+      .stop.soon .nm{color:var(--ink2)}
       .stop[aria-pressed="true"] .dot{background:var(--c);transform:scale(1.25)}
       .stop[aria-pressed="true"] .nm{color:var(--c)}
       .stop:hover .dot{transform:scale(1.12)} .stop[aria-pressed="true"]:hover .dot{transform:scale(1.25)}
@@ -408,7 +409,7 @@
         .stops2{padding:28px 0 6px;grid-template-columns:repeat(7,84px);min-width:0}
         .stop .dot{width:22px;height:22px;border-width:4px}
         .stops2 li::before{top:7px;height:7px}
-        .stop small{display:none}
+        .stop small{font-size:.66rem}
         .stop .nm{font-size:.8rem;margin-top:2px}
       }
       .cursor{position:absolute;top:4px;left:0;width:30px;height:30px;color:var(--ink);z-index:2;pointer-events:none}
@@ -446,7 +447,7 @@
         .stn:not(.cur) .plate p{display:none}
       }
 
-      .night{margin:80px -16px 0;background:var(--board);color:var(--board-ink);padding:72px 16px 84px}
+      .night{margin:80px -16px 0;background:var(--night);color:var(--board-ink);padding:72px 16px 84px}
       .night-in{max-width:1048px;margin:0 auto}
       .night h2{font-size:clamp(1.9rem,4.8vw,3.6rem);margin:0 0 44px;font-weight:900;line-height:1.15}
       .ride-stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -474,7 +475,23 @@
       .plines p{margin:2px 0 0;color:var(--ink2);font-size:.92rem}
       .plines .soon-badge{margin-left:0}
       @media (max-width:560px){ .plines li{grid-template-columns:1fr;gap:10px} .pline{max-width:180px} }
-      @media (prefers-reduced-motion: reduce){ .night{clip-path:none!important} }
+      /* the night cut: plays on a clock once the section arrives, so it never rests half-wiped */
+      .night.armed{clip-path:inset(0 100% 0 0)}
+      .night.armed.in{clip-path:inset(0 0 0 0);transition:clip-path .7s cubic-bezier(.6,0,.2,1)}
+      @media (prefers-reduced-motion: reduce){ .night,.night.armed{clip-path:none!important;transition:none!important} }
+      .ride5 li.on .t,.ride5 .t{word-break:keep-all}
+      .board-zh{color:#C9CED3;font-weight:700;font-size:.85rem}
+      .sign-nb{display:flex;flex-direction:column;align-items:flex-start;line-height:1.35;text-align:left}
+      .sign-nb.nx{align-items:flex-end;text-align:right}
+      .sign-nb small{font-weight:700;font-size:.76rem;opacity:.9}
+      .sign h1{margin:0;font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.45;font-weight:900}
+      .passage .ph{white-space:nowrap}
+      .opt > span:last-child,.qq{word-break:keep-all;overflow-wrap:anywhere}
+      .ticket-note{display:block;margin-top:8px;font-size:.92rem;color:var(--teal-ink)}
+      .ticket.unpunched{background:var(--surface2);border-color:var(--line)}
+      .ticket.unpunched .ticket-note{color:var(--ink2)}
+      .branch-fill{transition:height .9s cubic-bezier(.2,.8,.2,1)}
+      @media (prefers-reduced-motion: reduce){ .branch-fill{transition:none} }
 
       /* ===== reader: station sign, ride stops, ticket ===== */
       .sign{margin-top:8px;background:var(--surface);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
@@ -539,11 +556,11 @@
       zh: {
         tabHome:"閱讀清單", tabBook:"我的單字本",
         heroTitle:'一篇一篇，<span style="white-space:nowrap"><span class="hl">慢慢讀</span>上去。</span>', heroLines:["一站一站，","慢慢讀上去。"],
-        boardNext:"下一站", boardDone:"全線讀完", routeTitle:"選一站上車", ticketLabel:"乘車記錄", ticketDone:"讀完 {d}／{t} 站", ticketWords:"單字本 {n} 個", ticketWords1:"單字本 1 個", here:"你在這一站",
+        boardNext:"下一站", boardDone:"全線讀完", routeTitle:"選一站上車", ticketLabel:"乘車記錄", ticketDone:"讀完 {d}／{t} 站", ticketWords:"單字本 {n} 個", ticketWords1:"單字本 1 個", here:"你在這一站", heroContinue:"繼續：第 {n} 站 {t}", heroAgain:"全線讀完：從第 01 站再搭一次", qRightN:"答對 {n}/{t}", qDoneN:"已答 {n}/{t}", punched:"已剪票：這一站讀完了", notPunched:"答對一半以上才會剪票。再讀一次短文，然後重做測驗。", bookCode:"單字",
         heroSub:"從五十音出發，一級一級往上讀。每一篇都是熊本日常的小故事：點字查意思、看文法、做測驗，生詞自動收進你的單字本。",
         heroKana:"還不會假名？從五十音開始 →", heroRead:"已經會假名：讀第一篇 N5",
         statDone:"篇已完成", statWords:"個生詞在單字本",
-        stepsTitle:"每一篇，停靠六站", stepsSub:"每篇都照這個節奏走，讀完就是真的讀懂。",
+        stepsTitle:"每一篇的搭乘方式", stepsSub:"每篇都照這個節奏走，讀完就是真的讀懂。",
         steps:[
           ["讀短文","熊本日常生活的原創短文，長度照級別控制。","var(--coral-ink)"],
           ["ふりがな開關","漢字注音預設開啟，覺得太簡單就自己關掉。","var(--blue-ink)"],
@@ -609,11 +626,11 @@
       en: {
         tabHome:"Articles", tabBook:"My Wordbook",
         heroTitle:'Read your way up, <span class="hl">one article</span> at a time.', heroLines:["One stop","at a time."],
-        boardNext:"Next stop", boardDone:"Line complete", routeTitle:"Pick a stop and board", ticketLabel:"Your ride", ticketDone:"{d} of {t} stops read", ticketWords:"{n} words saved", ticketWords1:"1 word saved", here:"You are here",
+        boardNext:"Next stop", boardDone:"Line complete", routeTitle:"Pick a stop and board", ticketLabel:"Your ride", ticketDone:"{d} of {t} stops read", ticketWords:"{n} words saved", ticketWords1:"1 word saved", here:"You are here", heroContinue:"Continue: stop {n}, {t}", heroAgain:"Line complete: ride again from stop 01", qRightN:"{n}/{t} correct", qDoneN:"{n}/{t} answered", punched:"Ticket punched: stop complete", notPunched:"Get at least half right to punch the ticket. Read the passage again, then retake the quiz.", bookCode:"Words",
         heroKana:"New to kana? Start with the kana charts →", heroRead:"I know kana: read the first N5 article",
         heroSub:"Start from the kana and ride up one level at a time. Every stop is a short story about daily life in Kumamoto: tap words, read the grammar, take the quiz, and new words land in your wordbook.",
         statDone:"articles finished", statWords:"words in your wordbook", statWords1:"word in your wordbook",
-        stepsTitle:"Six stops on every ride", stepsSub:"Every article follows this rhythm. Finish it, and you truly understood it.",
+        stepsTitle:"How every ride works", stepsSub:"Every article follows this rhythm. Finish it, and you truly understood it.",
         steps:[
           ["Read the passage","Original short stories about daily life in Kumamoto, sized by level.","var(--coral-ink)"],
           ["Furigana switch","Readings over kanji are on by default. Turn them off when you feel ready.","var(--blue-ink)"],
@@ -849,17 +866,17 @@
     var progress = load("drw_progress", {});
     var furiOn = load("drw_furi", true);
     var view = "home", selLevel = "n5", curArticle = null;
-    var looked = {}, viewedG = {}, quizAns = {};
+    var looked = {}, viewedG = {}, quizAns = {}, readEnd = {};
     var saved = load("drw_state", {});
     ARTICLES.forEach(function(a){
       var st = saved[a.id] && typeof saved[a.id] === "object" ? saved[a.id] : {};
       function obj(x){ return x && typeof x === "object" && !Array.isArray(x) ? x : {}; }
-      looked[a.id] = obj(st.looked); viewedG[a.id] = obj(st.viewedG); quizAns[a.id] = obj(st.quizAns);
+      looked[a.id] = obj(st.looked); viewedG[a.id] = obj(st.viewedG); quizAns[a.id] = obj(st.quizAns); readEnd[a.id] = !!st.read;
       a.chars = a.paragraphs.reduce(function(n, p){ return n + p.reduce(function(m, t){ return m + t.s.replace(/\s/g, "").length; }, 0); }, 0);
     });
     function saveState(){
       var o = {};
-      ARTICLES.forEach(function(a){ o[a.id] = {looked:looked[a.id], viewedG:viewedG[a.id], quizAns:quizAns[a.id]}; });
+      ARTICLES.forEach(function(a){ o[a.id] = {looked:looked[a.id], viewedG:viewedG[a.id], quizAns:quizAns[a.id], read:!!readEnd[a.id]}; });
       save("drw_state", o);
     }
 
@@ -976,6 +993,7 @@
       document.getElementById("tab-home").removeAttribute("aria-current"); document.getElementById("tab-book").removeAttribute("aria-current");
       document.getElementById(v === "book" ? "tab-book" : "tab-home").setAttribute("aria-current", "page");
       window.scrollTo(0,0);
+      if(typeof setScrollPad === "function") setScrollPad();
     }
     function renderTabs(){
       var s = S();
@@ -1016,7 +1034,7 @@
         return '<div class="soon-panel"><img src="assets/mascot-sleep.webp" alt="" width="92" height="92"><div class="big">' + esc(levelName(lvObj)) + " · " + esc(s.soonTitle) + '</div><p>' + esc(s.soonBody) + '</p><button class="nextbtn" id="soon-back" style="max-width:320px;margin:16px auto 0">' + esc(s.soonBack) + "</button></div>";
       }
       var lead = nextArticle() || ARTICLES[ARTICLES.length - 1];
-      var h = '<ol class="branch" id="branch"><span class="branch-rail" aria-hidden="true"><span class="branch-fill"></span></span><span class="branch-train" aria-hidden="true">' + TRAIN + "</span>";
+      var h = '<ol class="branch" id="branch"><span class="branch-rail" aria-hidden="true"><span class="branch-fill"></span></span>';
       ARTICLES.forEach(function(a, i){
         var cur = a === lead, dn = isDone(a.id), small = a.img.replace(".webp", "-600.webp");
         h += '<li class="stn' + (cur ? " cur" : "") + (dn ? " done" : "") + '" style="--c:' + a.accent + '"><span class="sdot" aria-hidden="true">' + (dn && !cur ? "✓" : "0" + (i + 1)) + '</span><div class="plate">';
@@ -1031,11 +1049,11 @@
     }
     function renderHome(){
       var s = S(), done = ARTICLES.filter(function(a){ return isDone(a.id); }).length, nxt = nextArticle();
-      var h = '<section class="hero2"><div class="board"><div class="board-row"><span class="board-k">' + esc(nxt ? s.boardNext : s.boardDone) + "</span>" + (nxt ? '<span class="board-dest jp">' + esc(nxt.titleJp) + "</span>" : "") + "</div>";
+      var h = '<section class="hero2"><div class="board"><div class="board-row"><span class="board-k">' + esc(nxt ? s.boardNext : s.boardDone) + "</span>" + (nxt ? '<span class="board-dest jp">' + esc(nxt.titleJp) + '</span><span class="board-zh">' + esc(pick(nxt, "t")) + "</span>" : "") + "</div>";
       h += '<h1 class="flap-h maru"><span class="sr">' + esc(s.heroLines.join(lang === "zh" ? "" : " ")) + '</span><span aria-hidden="true">' + s.heroLines.map(flapLine).join("") + "</span></h1></div>";
       h += '<img class="mascot2" src="assets/mascot.webp" alt="" width="170" height="134" fetchpriority="high">';
       h += '<p class="hero-sub">' + esc(s.heroSub) + "</p>";
-      h += '<div class="hero-cta"><button type="button" class="ticket-btn primary" id="cta-kana">' + esc(s.heroKana.replace(/\s*→$/, "")) + ' <span class="arr" aria-hidden="true">→</span></button><button type="button" class="ticket-btn" id="cta-read">' + esc(s.heroRead) + ' <span class="arr" aria-hidden="true">→</span></button></div></section>';
+      h += '<div class="hero-cta"><button type="button" class="ticket-btn primary" id="cta-kana">' + esc(s.heroKana.replace(/\s*→$/, "")) + ' <span class="arr" aria-hidden="true">→</span></button><button type="button" class="ticket-btn" id="cta-read">' + esc(done === 0 ? s.heroRead : (nxt ? s.heroContinue.replace("{n}", "0" + (ARTICLES.indexOf(nxt) + 1)).replace("{t}", nxt.titleJp) : s.heroAgain)) + ' <span class="arr" aria-hidden="true">→</span></button></div></section>';
 
       var words = wordbook.length === 1 ? s.ticketWords1 : s.ticketWords.replace("{n}", wordbook.length);
       h += '<section class="route" aria-labelledby="route-h"><div class="route-head"><h2 class="maru" id="route-h">' + esc(s.routeTitle) + "</h2>";
@@ -1043,7 +1061,7 @@
       h += '<div class="strip"><div class="stops-sc"><ol class="stops2">';
       LEVELS.forEach(function(lv, i){
         var nextLv = LEVELS[i + 1];
-        h += '<li class="' + (nextLv && !nextLv.live ? "plan" : "") + '" style="--c:' + LINE_COLOR[lv.id] + ";--seg:" + (nextLv ? LINE_COLOR[nextLv.id] : "transparent") + '"><button type="button" class="stop' + (lv.live ? "" : " soon") + '" data-level="' + lv.id + '" aria-pressed="' + (selLevel === lv.id) + '"><span class="dot" aria-hidden="true"></span><span class="nm">' + esc(levelName(lv)) + "</span><small>" + esc(lv.live ? s.live : s.soon) + "</small></button></li>";
+        h += '<li class="' + (nextLv && (!nextLv.live || !lv.live) ? "plan" : "") + '" style="--c:' + LINE_COLOR[lv.id] + ";--seg:" + (nextLv ? LINE_COLOR[nextLv.id] : "transparent") + '"><button type="button" class="stop' + (lv.live ? "" : " soon") + '" data-level="' + lv.id + '" aria-pressed="' + (selLevel === lv.id) + '"><span class="dot" aria-hidden="true"></span><span class="nm">' + esc(levelName(lv)) + "</span><small>" + esc(lv.live ? s.live : s.soon) + "</small></button></li>";
       });
       h += '<li class="cursor-li" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"><span class="cursor" id="cursor">' + TRAIN + "</span></li></ol></div></div>";
       h += '<div id="level-body">' + levelBodyHtml() + "</div></section>";
@@ -1067,7 +1085,7 @@
         b.addEventListener("click", function(){ chooseLevel(b.getAttribute("data-level")); });
       });
       wireLevelBody();
-      requestAnimationFrame(function(){ moveCursor(true); layoutBranch(); homeScroll(); playFlaps(); });
+      requestAnimationFrame(function(){ moveCursor(true); layoutBranch(); homeScroll(); setScrollPad(); playFlaps(); });
     }
     function wireLevelBody(){
       Array.prototype.forEach.call(document.querySelectorAll("#level-body [data-open]"), function(b){
@@ -1083,7 +1101,10 @@
       if(lid === "gojuon"){ setTimeout(openGojuon, reducedMotion ? 0 : 340); return; }
       selLevel = lid;
       document.getElementById("level-body").innerHTML = levelBodyHtml();
-      wireLevelBody(); layoutBranch(); homeScroll();
+      wireLevelBody(); layoutBranch();
+      // keyboard and touch users see the result: bring the changed branch into view if it is below the fold
+      var lb = document.getElementById("level-body");
+      if(lb && lb.getBoundingClientRect().top > window.innerHeight * 0.7) lb.scrollIntoView({block:"start", behavior: reducedMotion ? "auto" : "smooth"});
     }
     function moveCursor(instant){
       var c = document.getElementById("cursor"), b = document.querySelector('#view-home .stop[aria-pressed="true"]');
@@ -1099,28 +1120,36 @@
       function y(d){ return d ? d.parentElement.offsetTop + d.offsetTop + d.offsetHeight / 2 : 0; }   // dot centre, measured from the top of the branch
       branchTarget = y(dot); branchEnd = y(last);
       var br = document.getElementById("branch");
-      if(br) br.style.setProperty("--fill", branchTarget.toFixed(1) + "px");   // lit = how far the reader has really come
-    }
-    /* scroll is the playhead: the train rides down the N5 branch as the page scrolls; the lit part is real progress */
-    function homeScroll(){
-      if(view !== "home") return;
-      var vh = window.innerHeight, br = document.getElementById("branch");
       if(br){
-        var p = Math.max(0, Math.min(1, (vh * 0.55 - br.getBoundingClientRect().top) / Math.max(1, branchEnd)));
-        br.style.setProperty("--train", (reducedMotion ? branchTarget : p * branchEnd).toFixed(1) + "px");
-      }
-      var n = document.getElementById("night");
-      if(n){
-        if(reducedMotion){ n.style.clipPath = "none"; }
-        else {
-          var q = Math.max(0, Math.min(1, (vh - n.getBoundingClientRect().top) / (vh * 0.55)));
-          n.style.clipPath = q >= 1 ? "none" : "inset(0 " + ((1 - q) * 100).toFixed(2) + "% 0 0)";
-        }
+        // lit = how far the reader has really come; drawn once when the branch comes into view
+        br.dataset.lit = "";
+        if(reducedMotion) br.style.setProperty("--fill", branchTarget.toFixed(1) + "px");
+        homeReveal();
       }
     }
-    var scrollQueued = false;
-    window.addEventListener("scroll", function(){ if(scrollQueued) return; scrollQueued = true; requestAnimationFrame(function(){ scrollQueued = false; homeScroll(); }); }, {passive:true});
-    window.addEventListener("resize", function(){ if(view === "home"){ moveCursor(true); layoutBranch(); homeScroll(); } });
+    /* time-based reveals, triggered once a section has passed a line on screen (a jump past it still counts) */
+    function homeScroll(){
+      var n = document.getElementById("night");
+      if(!n || n.dataset.wired) return;
+      n.dataset.wired = "1";
+      if(!reducedMotion && n.getBoundingClientRect().top > window.innerHeight * 0.85) n.classList.add("armed");
+      homeReveal();
+    }
+    function homeReveal(){
+      if(view !== "home") return;
+      var vh = window.innerHeight, br = document.getElementById("branch"), n = document.getElementById("night");
+      if(br && !br.dataset.lit && br.getBoundingClientRect().top < vh * 0.8){ br.dataset.lit = "1"; br.style.setProperty("--fill", branchTarget.toFixed(1) + "px"); }
+      if(n && n.classList.contains("armed") && !n.classList.contains("in") && n.getBoundingClientRect().top < vh * 0.7) n.classList.add("in");
+    }
+    var revealQueued = false;
+    window.addEventListener("scroll", function(){ if(revealQueued) return; revealQueued = true; requestAnimationFrame(function(){ revealQueued = false; homeReveal(); }); }, {passive:true});
+    window.addEventListener("resize", function(){ if(view === "home"){ moveCursor(true); layoutBranch(); setScrollPad(); } });
+    /* keep focused or scrolled-to elements clear of the sticky bars */
+    function setScrollPad(){
+      var tb = document.querySelector(".topbar"), strip = view === "home" ? document.querySelector("#view-home .strip") : null;
+      document.documentElement.style.scrollPaddingTop = ((tb ? tb.offsetHeight : 0) + (strip ? strip.offsetHeight : 0) + 16) + "px";
+    }
+
     /* opening shot: the departure board flips its characters into the headline (≤ 1.1 s) */
     function playFlaps(){
       if(flapPlayed || reducedMotion){ flapPlayed = true; return; }
@@ -1129,10 +1158,11 @@
       var gap = Math.min(45, 650 / Math.max(1, tiles.length));
       Array.prototype.forEach.call(tiles, function(el, i){
         var final = el.textContent, k = 0, flips = 3 + (i % 3);
+        el.style.width = el.getBoundingClientRect().width + "px";
         el.classList.add("flipping"); el.textContent = pool.charAt((i * 7) % pool.length);
         setTimeout(function tick(){
           if(k < flips){ el.textContent = pool.charAt((i * 7 + k * 11) % pool.length); k++; setTimeout(tick, 60); }
-          else { el.textContent = final; el.classList.remove("flipping"); }
+          else { el.textContent = final; el.classList.remove("flipping"); el.style.width = ""; }
         }, i * gap);
       });
     }
@@ -1168,7 +1198,7 @@
       var ai = ARTICLES.indexOf(a), prevA = ARTICLES[ai - 1], nextA = ARTICLES[ai + 1];
       h += '<div class="sign" style="--c:' + a.accent + '"><div class="sign-main"><span class="sign-code" aria-label="N5 ' + (ai + 1) + '">N5<b>0' + (ai + 1) + "</b></span>";
       h += '<div><h2 class="jp" id="rd-title" tabindex="-1">' + furify(a.titleJp) + '</h2><div class="zh">' + esc(pick(a,"t")) + "</div></div></div>";
-      h += '<div class="sign-bar">' + (prevA ? '<button type="button" class="sign-nb" data-goto="' + prevA.id + '"><span aria-hidden="true">←</span> <span class="jp">' + esc(prevA.titleJp) + "</span></button>" : "<span></span>") + (nextA ? '<button type="button" class="sign-nb" data-goto="' + nextA.id + '"><span class="jp">' + esc(nextA.titleJp) + '</span> <span aria-hidden="true">→</span></button>' : "<span></span>") + "</div></div>";
+      h += '<div class="sign-bar">' + (prevA ? '<button type="button" class="sign-nb" data-goto="' + prevA.id + '"><span><span aria-hidden="true">←</span> <span class="jp">' + esc(prevA.titleJp) + "</span></span><small>" + esc(pick(prevA, "t")) + "</small></button>" : '<button type="button" class="sign-nb" data-gokana><span><span aria-hidden="true">←</span> ' + esc(levelName(LEVELS[0])) + "</span></button>") + (nextA ? '<button type="button" class="sign-nb nx" data-goto="' + nextA.id + '"><span><span class="jp">' + esc(nextA.titleJp) + '</span> <span aria-hidden="true">→</span></span><small>' + esc(pick(nextA, "t")) + "</small></button>" : "<span></span>") + "</div></div>";
       h += '<div class="reader-head"><p>' + esc(pick(a,"intro")) + "</p></div>";
       h += '<img class="reader-img" src="' + a.img + '" width="1077" height="758" decoding="async" alt="' + esc(pick(a,"t")) + '">';
       h += '<div class="readwrap"><div class="toolbar"><div class="furi"><span>ふりがな</span><button type="button" class="switch" id="furi-sw" role="switch" aria-checked="' + furiOn + '" aria-label="' + esc(s.furiAria) + '"><span class="track"></span></button><span class="furi-state">' + esc(furiOn ? s.furiOn : s.furiOff) + '</span></div></div>';
@@ -1176,7 +1206,13 @@
       h += '<div class="progress-strip" id="pstrip"></div>';
       h += '<div class="passage jp" id="passage">';
       a.paragraphs.forEach(function(p){
-        h += "<p>" + p.map(function(t, i){ return (i && spaceBefore(p[i-1], t) ? " " : "") + tokHtml(a, t); }).join("") + "</p>";
+        // group tokens into phrases; a line may only break at the space between phrases
+        var out = "", open = false;
+        p.forEach(function(t, i){
+          if(i === 0 || spaceBefore(p[i-1], t)){ out += (open ? "</span> " : "") + '<span class="ph">'; open = true; }
+          out += tokHtml(a, t);
+        });
+        h += "<p>" + out + (open ? "</span>" : "") + "</p>";
       });
       h += "</div></div>";
 
@@ -1210,7 +1246,8 @@
       if(answered === a.quiz.length){
         var score = a.quiz.reduce(function(n, q, qi){ return n + (quizAns[a.id][qi] === q.ans ? 1 : 0); }, 0);
         var msg = score === a.quiz.length ? s.resultPerfect : (score >= a.quiz.length - 1 ? s.resultGood.replace("{n}", score) : s.resultLow.replace("{n}", score));
-        h += '<div class="quiz-result show ticket' + (justPunched === a.id ? " punch-now" : "") + '" id="quiz-result" tabindex="-1"><span class="hole" aria-hidden="true"></span>' + (score === a.quiz.length ? '<img class="res-mascot" src="assets/mascot-party.webp" alt="" width="96" height="92">' : "") + '<span class="score">' + score + " / " + a.quiz.length + "</span>" + esc(msg) + "</div>";
+        var passed = score * 2 >= a.quiz.length;
+        h += '<div class="quiz-result show ticket' + (passed ? "" : " unpunched") + (passed && justPunched === a.id ? " punch-now" : "") + '" id="quiz-result" tabindex="-1">' + (passed ? '<span class="hole" aria-hidden="true"></span>' : "") + (score === a.quiz.length ? '<img class="res-mascot" src="assets/mascot-party.webp" alt="" width="96" height="92">' : "") + '<span class="score">' + score + " / " + a.quiz.length + "</span>" + esc(msg) + '<span class="ticket-note">' + esc(passed ? s.punched : s.notPunched) + "</span></div>";
         var idx = ARTICLES.indexOf(a);
         if(idx < ARTICLES.length - 1) h += '<button class="nextbtn" id="rd-next">' + esc(s.nextArticle) + "</button>";
         else h += '<button class="nextbtn" id="rd-list">' + esc(s.backList) + "</button>";
@@ -1220,6 +1257,12 @@
 
       document.getElementById("view-reader").innerHTML = h;
       updateStrip();
+      var lastP = document.querySelector("#passage p:last-child");
+      if(lastP && !readEnd[a.id] && "IntersectionObserver" in window){
+        var rio = new IntersectionObserver(function(es){ if(es[0].isIntersecting){ readEnd[a.id] = true; saveState(); updateStrip(); rio.disconnect(); } }, {threshold:1});
+        rio.observe(lastP);
+      } else if(!("IntersectionObserver" in window)) readEnd[a.id] = true;
+      var gk = document.querySelector("#view-reader [data-gokana]"); if(gk) gk.addEventListener("click", openGojuon);
       Array.prototype.forEach.call(document.querySelectorAll("#view-reader [data-goto]"), function(b){
         b.addEventListener("click", function(){ openArticle(b.getAttribute("data-goto")); });
       });
@@ -1257,7 +1300,10 @@
           quizAns[a.id][qi] = parseInt(b.getAttribute("data-o"), 10);
           saveState();
           var finished = Object.keys(quizAns[a.id]).length === a.quiz.length;
-          if(finished){ progress[a.id] = true; save("drw_progress", progress); justPunched = a.id; }
+          if(finished){
+            var sc = a.quiz.reduce(function(n, q, i){ return n + (quizAns[a.id][i] === q.ans ? 1 : 0); }, 0);
+            if(sc * 2 >= a.quiz.length){ progress[a.id] = true; save("drw_progress", progress); justPunched = a.id; }
+          }
           var y = window.scrollY;
           renderReader();
           justPunched = null;
@@ -1274,10 +1320,10 @@
       if(!el) return;
       var nv = Object.keys(looked[a.id]).length, ng = Object.keys(viewedG[a.id]).length, nq = Object.keys(quizAns[a.id]).length;
       var items = [
-        [true, s.psRead],
+        [!!readEnd[a.id] || nq > 0, s.psRead],
         [nv > 0, s.psVocab + (nv ? " · " + nv : "")],
         [ng > 0, s.psGrammar + (ng ? " · " + ng + "/" + a.grammarIds.length : "")],
-        [nq === a.quiz.length, s.psQuiz + (nq ? " · " + nq + "/" + a.quiz.length : "")],
+        [nq === a.quiz.length, s.psQuiz + (nq === a.quiz.length ? " · " + s.qRightN.replace("{n}", a.quiz.reduce(function(n, q, qi){ return n + (quizAns[a.id][qi] === q.ans ? 1 : 0); }, 0)).replace("{t}", a.quiz.length) : nq ? " · " + s.qDoneN.replace("{n}", nq).replace("{t}", a.quiz.length) : "")],
         [bookHasFrom(a.id), s.psBook]
       ];
       // the five stops of one ride, filled up to where the reader has been
@@ -1382,7 +1428,8 @@
     /* ---------- Wordbook ---------- */
     function renderBook(){
       var s = S();
-      var h = '<section class="hero"><h1 class="maru" style="font-size:1.8rem">' + esc(s.bookTitle) + '</h1><p>' + esc(s.bookSub) + "</p></section>";
+      var h = '<div class="sign" style="--c:var(--blue-ink);margin-top:22px"><div class="sign-main"><span class="sign-code" aria-hidden="true">' + esc(s.bookCode) + "<b>" + wordbook.length + '</b></span><div><h1 class="maru">' + esc(s.bookTitle) + "</h1></div></div></div>";
+      h += '<div class="reader-head"><p>' + esc(s.bookSub) + "</p></div>";
       if(!wordbook.length){
         h += '<div class="empty"><img src="assets/mascot-sleep.webp" alt=""><div class="big">' + esc(s.bookEmptyT) + '</div><p>' + esc(s.bookEmptyB) + '</p><button class="nextbtn" id="bk-go" style="max-width:320px;margin:18px auto 0">' + esc(s.bookGo) + "</button></div>";
       } else {
@@ -1827,7 +1874,7 @@
     var kanaAns = load("drw_kana", {h:{}, k:{}}); if(!kanaAns.h || typeof kanaAns.h !== "object" || !kanaAns.k || typeof kanaAns.k !== "object") kanaAns = {h:{}, k:{}};
     var selKanaKey = "";
 
-    function openGojuon(){ closeSheet(); renderGojuon(); showView("gojuon"); }
+    function openGojuon(){ closeSheet(); renderGojuon(); showView("gojuon"); var t = document.getElementById("gj-title"); if(t) try{ t.focus({preventScroll:true}); }catch(e){} }
     function strokesText(n){ var s = S(); return n === 1 ? s.strokesUnit1 : s.strokesUnit.replace("{n}", n); }
     function kanaRowsHtml(rows, sec, cols){
       var idx = 0, h = "";
@@ -1941,7 +1988,7 @@
     function renderGojuon(){
       var s = S();
       var h = '<button class="backbtn" id="gj-back">' + esc(s.back) + "</button>";
-      h += '<div class="sign" style="--c:var(--coral-ink)"><div class="sign-main"><span class="sign-code" aria-hidden="true">' + (lang === "zh" ? "入門" : "Kana") + '<b>あ</b></span><div><h2 class="maru">' + esc(s.gjTitle) + '</h2></div></div><div class="sign-bar"><span></span><button type="button" class="sign-nb" data-gj-next><span>N5</span> <span aria-hidden="true">→</span></button></div></div>';
+      h += '<div class="sign" style="--c:var(--coral-ink)"><div class="sign-main"><span class="sign-code" aria-hidden="true">' + (lang === "zh" ? "入門" : "Kana") + '<b>あ</b></span><div><h2 class="maru" id="gj-title" tabindex="-1">' + esc(s.gjTitle) + '</h2></div></div><div class="sign-bar"><span></span><button type="button" class="sign-nb" data-gj-next><span>N5</span> <span aria-hidden="true">→</span></button></div></div>';
       h += '<div class="reader-head"><p>' + esc(s.gjSub) + "</p></div>";
       h += '<div style="margin-top:16px"><div class="scriptseg" role="group" aria-label="Kana script"><button type="button" id="gj-sh" aria-pressed="' + (kanaScript === "h") + '">' + esc(s.gjHira) + ' <span class="jp">ひらがな</span></button><button type="button" id="gj-sk" aria-pressed="' + (kanaScript === "k") + '">' + esc(s.gjKata) + ' <span class="jp">カタカナ</span></button></div></div>';
       h += '<div id="gj-charts">' + gojuonChartsHtml() + "</div>";
