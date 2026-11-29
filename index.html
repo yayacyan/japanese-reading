@@ -19,15 +19,15 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://yayacyan.github.io/japanese-reading/assets/og-image.png" />
     <title>讀日文小工程</title>
-    <link rel="preload" href="assets/fonts/mplus-400.woff2?v=bb7dc4b8c1" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="assets/fonts/mplus-800.woff2?v=e9f68a1bfe" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/mplus-400.woff2?v=cf25456e5f" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/mplus-800.woff2?v=61c94ea028" as="font" type="font/woff2" crossorigin />
     <style>
       /* 自架字型：只含本站用到的字，改文字後請跑 tools/build-fonts.py 重新產生 */
-      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/mplus-400.woff2?v=bb7dc4b8c1) format("woff2")}
-      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/mplus-700.woff2?v=244892993d) format("woff2")}
-      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/mplus-800.woff2?v=e9f68a1bfe) format("woff2")}
-      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:900;font-display:swap;src:url(assets/fonts/mplus-900.woff2?v=cddb0d8f6c) format("woff2")}
-      @font-face{font-family:"Noto Sans TC";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/notosanstc.woff2?v=c4e7f2157d) format("woff2")}
+      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/mplus-400.woff2?v=cf25456e5f) format("woff2")}
+      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/mplus-700.woff2?v=257c2297ec) format("woff2")}
+      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/mplus-800.woff2?v=61c94ea028) format("woff2")}
+      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:900;font-display:swap;src:url(assets/fonts/mplus-900.woff2?v=8094d3e1d4) format("woff2")}
+      @font-face{font-family:"Noto Sans TC";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/notosanstc.woff2?v=43a31a3fe4) format("woff2")}
       :root{
         /* Layout concept: a printed railway route map. Paper ground, white station plates, one coloured line per level. */
         --bg:#F4F5F0; --surface:#FFFFFF; --surface2:#ECEFE8; --ink:#1E2A32; --ink2:#55616A; --line:#D9DED5;
@@ -416,15 +416,15 @@
       .cursor svg,.branch-train svg{width:100%;height:100%;display:block}
       @media (max-width:640px){ .cursor{width:24px;height:24px;top:2px} }
 
-      .branch{list-style:none;margin:26px 0 0;padding:0;position:relative}
-      .branch-rail{position:absolute;left:22px;top:0;bottom:0;width:8px;margin-left:-4px;border-radius:4px;background:color-mix(in srgb,var(--teal-ink) 20%,var(--bg))}
-      .branch-fill{position:absolute;left:0;top:0;width:100%;height:var(--fill,0px);border-radius:4px;background:var(--teal-ink)}
+      .branch{list-style:none;margin:26px 0 0;padding:0;position:relative;--lc:var(--teal-ink)}
+      .branch-rail{position:absolute;left:22px;top:0;bottom:0;width:8px;margin-left:-4px;border-radius:4px;background:color-mix(in srgb,var(--lc) 20%,var(--bg))}
+      .branch-fill{position:absolute;left:0;top:0;width:100%;height:var(--fill,0px);border-radius:4px;background:var(--lc)}
       .branch-train{position:absolute;left:22px;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;color:var(--ink);z-index:3;transform:translateY(var(--train,0px))}
       .stn{position:relative;padding:0 0 28px 62px}
-      .sdot{position:absolute;left:22px;top:24px;width:32px;height:32px;margin-left:-16px;border-radius:50%;background:var(--surface);border:5px solid var(--teal-ink);color:var(--teal-ink);
+      .sdot{position:absolute;left:22px;top:24px;width:32px;height:32px;margin-left:-16px;border-radius:50%;background:var(--surface);border:5px solid var(--lc);color:var(--lc);
         font-size:.7rem;font-weight:900;display:grid;place-items:center;z-index:2;font-variant-numeric:tabular-nums}
-      .stn.done .sdot{background:var(--teal-ink);color:var(--on-accent)}
-      .stn.cur .sdot{width:42px;height:42px;margin-left:-21px;top:19px;font-size:.8rem;box-shadow:0 0 0 7px color-mix(in srgb,var(--teal-ink) 18%,transparent)}
+      .stn.done .sdot{background:var(--lc);color:var(--on-accent)}
+      .stn.cur .sdot{width:42px;height:42px;margin-left:-21px;top:19px;font-size:.8rem;box-shadow:0 0 0 7px color-mix(in srgb,var(--lc) 18%,transparent)}
       .plate{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;align-items:center;background:var(--surface);border-radius:14px;padding:12px 16px 12px 12px;box-shadow:var(--shadow)}
       .plate img{width:100%;height:auto;aspect-ratio:1077/758;object-fit:contain;border-radius:8px;background:var(--surface2)}
       .plate h3{margin:0;font-size:1.25rem;font-weight:900;line-height:1.5}
@@ -556,9 +556,9 @@
       zh: {
         tabHome:"閱讀清單", tabBook:"我的單字本",
         heroTitle:'一篇一篇，<span style="white-space:nowrap"><span class="hl">慢慢讀</span>上去。</span>', heroLines:["一站一站，","慢慢讀上去。"],
-        boardNext:"下一站", boardDone:"全線讀完", routeTitle:"選一站上車", ticketLabel:"乘車記錄", ticketDone:"讀完 {d}／{t} 站", ticketWords:"單字本 {n} 個", ticketWords1:"單字本 1 個", here:"你在這一站", heroContinue:"繼續：第 {n} 站 {t}", heroAgain:"全線讀完：從第 01 站再搭一次", qRightN:"答對 {n}/{t}", qDoneN:"已答 {n}/{t}", punched:"已剪票：這一站讀完了", notPunched:"答對一半以上才會剪票。再讀一次短文，然後重做測驗。", bookCode:"單字",
+        boardNext:"下一站", boardDone:"全線讀完", routeTitle:"選一站上車", ticketLabel:"乘車記錄", ticketDone:"讀完 {d}／{t} 站", ticketWords:"單字本 {n} 個", ticketWords1:"單字本 1 個", here:"你在這一站", heroContinue:"繼續：{n} 站 {t}", heroAgain:"全線讀完：從第 01 站再搭一次", qRightN:"答對 {n}/{t}", qDoneN:"已答 {n}/{t}", punched:"已剪票：這一站讀完了", notPunched:"答對一半以上才會剪票。再讀一次短文，然後重做測驗。", bookCode:"單字",
         heroSub:"從五十音出發，一級一級往上讀。每一篇都是熊本日常的小故事：點字查意思、看文法、做測驗，生詞自動收進你的單字本。",
-        heroKana:"還不會假名？從五十音開始 →", heroRead:"已經會假名：讀第一篇 N5",
+        heroKana:"還不會假名？從五十音開始 →", heroRead:"已經會假名：從初級第一站上車",
         statDone:"篇已完成", statWords:"個生詞在單字本",
         stepsTitle:"每一篇的搭乘方式", stepsSub:"每篇都照這個節奏走，讀完就是真的讀懂。",
         steps:[
@@ -571,7 +571,7 @@
         ],
         levelsTitle:"升級路線", levelsSub:"入門五十音 ▶ 初級 ▶ N5 ▶ N4 ▶ N3 ▶ N2 ▶ N1，一級一級往上。先學五十音，再讀 N5 試作三篇。",
         soon:"準備中", live:"已開放", articlesUnit:"篇",
-        soonTitle:"這個級別還在準備中", soonBody:"這個級別的文章還在寫，先讀已經開放的 N5 三篇吧。", soonBack:"回到 N5 文章",
+        soonTitle:"這個級別還在準備中", soonBody:"這個級別的文章還在寫，先讀已經開放的初級、N5 和 N4 吧。", soonBack:"回到你現在的級別",
         startRead:"上車閱讀", readAgain:"再搭一次", doneBadge:"已完成",
         metaChars:"字", metaGrammar:"個文法點", metaQuiz:"題測驗", metaMin:"分鐘",
         modsTitle:"還在蓋的路線", modsSub:"架構先留好位置，這一版還沒開放。",
@@ -580,7 +580,7 @@
           ["單字加強","用間隔複習幫你記住單字本裡的詞：今天查的，明天、三天後、七天後再考你。","var(--blue-t)","var(--blue-ink)"],
           ["考前複習","照 JLPT 讀解的格式出限時測驗，考前集中衝刺。","var(--orange-t)","var(--orange-ink)"]
         ],
-        foot:"讀日文小工程 · Phase 0 試作版（N5 三篇）· 文章為原創內容",
+        foot:"讀日文小工程 · 初級、N5、N4 共 13 篇 · 文章為原創內容",
         back:"← 回清單",
         furi:"ふりがな 注音", furiOn:"開", furiOff:"關",
         legendV:"單字（點了查解釋）", legendG:"文法亮點（點了看說明）",
@@ -627,7 +627,7 @@
         tabHome:"Articles", tabBook:"My Wordbook",
         heroTitle:'Read your way up, <span class="hl">one article</span> at a time.', heroLines:["One stop","at a time."],
         boardNext:"Next stop", boardDone:"Line complete", routeTitle:"Pick a stop and board", ticketLabel:"Your ride", ticketDone:"{d} of {t} stops read", ticketWords:"{n} words saved", ticketWords1:"1 word saved", here:"You are here", heroContinue:"Continue: stop {n}, {t}", heroAgain:"Line complete: ride again from stop 01", qRightN:"{n}/{t} correct", qDoneN:"{n}/{t} answered", punched:"Ticket punched: stop complete", notPunched:"Get at least half right to punch the ticket. Read the passage again, then retake the quiz.", bookCode:"Words",
-        heroKana:"New to kana? Start with the kana charts →", heroRead:"I know kana: read the first N5 article",
+        heroKana:"New to kana? Start with the kana charts →", heroRead:"I know kana: board at Beginner stop 01",
         heroSub:"Start from the kana and ride up one level at a time. Every stop is a short story about daily life in Kumamoto: tap words, read the grammar, take the quiz, and new words land in your wordbook.",
         statDone:"articles finished", statWords:"words in your wordbook", statWords1:"word in your wordbook",
         stepsTitle:"How every ride works", stepsSub:"Every article follows this rhythm. Finish it, and you truly understood it.",
@@ -641,7 +641,7 @@
         ],
         levelsTitle:"The road up", levelsSub:"Intro Kana ▶ Beginner ▶ N5 ▶ N4 ▶ N3 ▶ N2 ▶ N1, one level at a time. Learn the kana first, then read the three N5 pilot articles.",
         soon:"Coming soon", live:"Open", articlesUnit:"articles",
-        soonTitle:"This level is still in the works", soonBody:"Articles for this level are still being written. Start with the three N5 articles in the meantime.", soonBack:"Back to the N5 articles",
+        soonTitle:"This level is still in the works", soonBody:"Articles for this level are still being written. Beginner, N5 and N4 are open in the meantime.", soonBack:"Back to your current level",
         startRead:"Board", readAgain:"Ride again", doneBadge:"Finished",
         metaChars:"characters", metaGrammar:"grammar points", metaQuiz:"quiz questions", metaMin:"min",
         modsTitle:"Lines under construction", modsSub:"Their places are reserved in the design. Not open in this version yet.",
@@ -650,7 +650,7 @@
           ["Vocab Boost","Spaced review for your wordbook: today's words come back tomorrow, in 3 days, in 7 days.","var(--blue-t)","var(--blue-ink)"],
           ["Exam Prep","Timed quizzes in real JLPT reading format, for a final push before the test.","var(--orange-t)","var(--orange-ink)"]
         ],
-        foot:"Reading Japanese Project · Phase 0 pilot (3 N5 articles) · All passages are original",
+        foot:"Reading Japanese Project · 13 articles across Beginner, N5 and N4 · All passages are original",
         back:"← Back to list",
         furi:"Furigana", furiOn:"On", furiOff:"Off",
         legendV:"Word (tap for meaning)", legendG:"Grammar highlight (tap for note)",
@@ -699,6 +699,38 @@
     <script>
     /* ============ Grammar library (bilingual) ============ */
     var GRAMMAR = {
+      desu:{pattern:"〜は 〜です",t_zh:"A 是 B",t_en:"A is B",b_zh:"最基本的句子：「A は B です」＝A 是 B。「は」在這裡是助詞，唸 wa；「です」放在句尾，讓句子變得有禮貌。",b_en:"The most basic sentence: A は B です = 'A is B'. Here は is a particle read 'wa', and です at the end makes the sentence polite.",exJp:"わたしは がくせいです。",ex_zh:"我是學生。",ex_en:"I am a student."},
+      janai:{pattern:"〜じゃ ありません",t_zh:"否定：不是〜",t_en:"Negative: is not",b_zh:"把「です」換成「じゃ ありません」就是否定：「A は B じゃ ありません」＝A 不是 B。比較正式的書面說法是「では ありません」。",b_en:"Replace です with じゃ ありません to make it negative: A は B じゃ ありません = 'A is not B'. The more formal written form is では ありません.",exJp:"わたしは せんせいじゃ ありません。",ex_zh:"我不是老師。",ex_en:"I am not a teacher."},
+      ka:{pattern:"〜か",t_zh:"問句：句尾加「か」",t_en:"Questions: add か",b_zh:"在句尾加上「か」就變成問句，語順不用改：「がくせいですか」＝是學生嗎？日文的問句通常用「。」結尾，不一定要寫「？」。",b_en:"Add か at the end of a sentence to make a question; the word order stays the same. がくせいですか = 'Are you a student?' Japanese questions usually end with 。, not necessarily ?.",exJp:"あなたは がくせいですか。",ex_zh:"你是學生嗎？",ex_en:"Are you a student?"},
+      no:{pattern:"〜の〜",t_zh:"連接名詞：的",t_en:"Linking nouns: の",b_zh:"「の」連接兩個名詞，很像中文的「的」：わたしの へや＝我的房間。也可以表示種類或內容：にほんごの ほん＝日文書。",b_en:"の links two nouns, much like 'of' or the possessive 's: わたしの へや = 'my room'. It can also show type or content: にほんごの ほん = 'a Japanese-language book'.",exJp:"これは わたしの かばんです。",ex_zh:"這是我的包包。",ex_en:"This is my bag."},
+      kosoado:{pattern:"これ・それ・あれ",t_zh:"這個・那個・那個（遠）",t_en:"This, that, that over there",b_zh:"「これ」是靠近說話者的東西，「それ」是靠近聽話者的東西，「あれ」是離兩個人都遠的東西。中文的「那個」，在日文會分成「それ」和「あれ」兩種。",b_en:"これ is something near the speaker, それ something near the listener, and あれ something far from both. English 'that' is split into それ and あれ.",exJp:"これは ほんです。あれは くまもとじょうです。",ex_zh:"這是書。那是熊本城。",ex_en:"This is a book. That (over there) is Kumamoto Castle."},
+      imasu:{pattern:"〜が います／あります",t_zh:"有：人和動物用「います」，東西用「あります」",t_en:"There is: います for living things, あります for things",b_zh:"說「有〜」或「在〜」的時候，人和動物用「います」，東西和植物用「あります」：ねこが います／ほんが あります。否定是「いません／ありません」。",b_en:"For 'there is' or 'is (somewhere)', use います for people and animals and あります for objects and plants: ねこが います / ほんが あります. The negatives are いません / ありません.",exJp:"へやに ねこが います。つくえも あります。",ex_zh:"房間裡有貓，也有桌子。",ex_en:"There is a cat in the room. There is a desk too."},
+      iAdjDesu:{pattern:"い形容詞＋です",t_zh:"形容：很〜",t_en:"Describing with i-adjectives",b_zh:"「あつい（熱）」「さむい（冷）」這類以「い」結尾的形容詞，後面直接加「です」，就是有禮貌的描述：きょうは あついです。前面常加「とても（非常）」。",b_en:"Adjectives ending in い, such as あつい (hot) and さむい (cold), take です directly to make a polite description: きょうは あついです. とても ('very') often comes before them.",exJp:"くまもとの なつは とても あついです。",ex_zh:"熊本的夏天非常熱。",ex_en:"Summer in Kumamoto is very hot."},
+      kunai:{pattern:"〜くないです",t_zh:"い形容詞的否定",t_en:"Negative i-adjectives",b_zh:"い形容詞的否定，是把結尾的「い」換成「くないです」：あつい→あつくないです（不熱）。例外：いい→よくないです。",b_en:"To negate an i-adjective, change the final い to くないです: あつい → あつくないです ('not hot'). Exception: いい → よくないです.",exJp:"この へやは さむくないです。",ex_zh:"這個房間不冷。",ex_en:"This room is not cold."},
+      amari:{pattern:"あまり〜ません",t_zh:"不太〜",t_en:"Not very much",b_zh:"「あまり」後面一定接否定，意思是「不太〜、不怎麼〜」：ゆきは あまり ふりません＝不太下雪。",b_en:"あまり is always followed by a negative and means 'not much' or 'not very': ゆきは あまり ふりません = 'it doesn't snow much'.",exJp:"わたしは あまり テレビを みません。",ex_zh:"我不太看電視。",ex_en:"I don't watch TV much."},
+      nin:{pattern:"〜にん",t_zh:"數人數",t_en:"Counting people",b_zh:"數人的時候，1 人＝ひとり、2 人＝ふたり 是特別的唸法；3 人以上就是數字＋にん：さんにん、よにん（4 人）、ごにん。",b_en:"When counting people, 1 and 2 are special: ひとり, ふたり. From 3 on it is number + にん: さんにん, よにん (four), ごにん.",exJp:"わたしの かぞくは さんにんです。",ex_zh:"我家有三個人。",ex_en:"There are three people in my family."},
+      masu:{pattern:"〜ます／〜ません",t_zh:"動詞：做／不做",t_en:"Verbs: do / don't",b_zh:"有禮貌的動詞以「ます」結尾，例如「たべます（吃）」「おきます（起床）」。否定是把「ます」換成「ません」：のみません＝不喝。這個形也用來說習慣和未來的事。",b_en:"Polite verbs end in ます, such as たべます (eat) and おきます (get up). For the negative, change ます to ません: のみません = 'don't drink'. This form also covers habits and the future.",exJp:"わたしは まいあさ パンを たべます。",ex_zh:"我每天早上吃麵包。",ex_en:"I eat bread every morning."},
+      ji:{pattern:"〜じ（時）",t_zh:"幾點",t_en:"Telling the time",b_zh:"數字後面加「じ」就是幾點：いちじ（1 點）、はちじ（8 點）。要特別記的唸法：4 點＝よじ、7 點＝しちじ、9 點＝くじ。「〜じに」是「在幾點」。",b_en:"Add じ after a number for the hour: いちじ (1:00), はちじ (8:00). Learn the special readings: 4:00 = よじ, 7:00 = しちじ, 9:00 = くじ. 〜じに means 'at ... o'clock'.",exJp:"まいあさ しちじに おきます。",ex_zh:"我每天早上七點起床。",ex_en:"I get up at seven every morning."},
+      karaMade:{pattern:"〜から〜まで",t_zh:"從〜到〜",t_en:"From ... to ...",b_zh:"時間或地點的起點用「から」，終點用「まで」：くじから ごじまで＝從 9 點到 5 點；えきから だいがくまで＝從車站到大學。",b_en:"から marks the starting point and まで the end, for time or place: くじから ごじまで = 'from 9 to 5'; えきから だいがくまで = 'from the station to the university'.",exJp:"ぎんこうは くじから さんじまでです。",ex_zh:"銀行從九點開到三點。",ex_en:"The bank is open from nine to three."},
+      node:{pattern:"〜ので",t_zh:"因為〜（說明理由）",t_en:"Because (explaining a reason)",b_zh:"「ので」和「から」一樣表示理由，但語氣比較客觀、柔和，常用在說明情況或請求時。接在普通形後面；名詞和な形容詞要加「な」：雨なので、静かなので。",b_en:"ので gives a reason like から, but sounds more objective and softer, so it suits explanations and requests. It follows the plain form; nouns and na-adjectives take な: 雨なので, 静かなので.",exJp:"熱が あるので、今日は 休みます。",ex_zh:"因為發燒，今天請假。",ex_en:"I have a fever, so I'm taking today off."},
+      hougaii:{pattern:"〜た ほうが いいです",t_zh:"建議：最好〜",t_en:"Advice: you'd better",b_zh:"動詞た形＋「ほうが いいです」用來給建議：休んだ ほうが いいです＝最好休息。建議不要做的時候用ない形：無理しない ほうが いいです＝最好別勉強。",b_en:"Plain past (た) form + ほうが いいです gives advice: 休んだ ほうが いいです = 'you'd better rest'. For 'better not', use the ない form: 無理しない ほうが いいです.",exJp:"今日は 早く 寝た ほうが いいですよ。",ex_zh:"今天最好早點睡喔。",ex_en:"You'd better go to bed early tonight."},
+      tehaikenai:{pattern:"〜ては いけません",t_zh:"禁止：不可以〜",t_en:"Prohibition: must not",b_zh:"動詞て形＋「は いけません」表示禁止：行っては いけません＝不可以去。常用在規定，或醫生、老師的指示。",b_en:"て-form + は いけません forbids something: 行っては いけません = 'you must not go'. It is common in rules and in instructions from doctors and teachers.",exJp:"ここで 写真を 撮っては いけません。",ex_zh:"這裡不可以拍照。",ex_en:"You must not take photos here."},
+      nakereba:{pattern:"〜なければ なりません",t_zh:"義務：必須〜",t_en:"Obligation: must",b_zh:"動詞ない形去掉「い」，加「ければ なりません」：飲まない→飲まなければ なりません（必須喝）。意思是「不做不行」，口語常說「〜なきゃ」。",b_en:"Take the ない form, drop い and add ければ なりません: 飲まない → 飲まなければ なりません ('must drink'). It means 'it won't do not to'; in speech it often becomes 〜なきゃ.",exJp:"明日までに レポートを 出さなければ なりません。",ex_zh:"明天之前必須交報告。",ex_en:"I have to hand in the report by tomorrow."},
+      temoii:{pattern:"〜ても いいです",t_zh:"許可：可以〜",t_en:"Permission: may",b_zh:"動詞て形＋「も いいです」表示允許：聞いても いいです＝可以問。問句「〜ても いいですか」就是「可以〜嗎？」。",b_en:"て-form + も いいです gives permission: 聞いても いいです = 'you may ask'. As a question, 〜ても いいですか means 'May I...?'",exJp:"この ペンを 使っても いいですか。",ex_zh:"可以用這支筆嗎？",ex_en:"May I use this pen?"},
+      nagara:{pattern:"〜ながら",t_zh:"一邊〜一邊〜",t_en:"While doing",b_zh:"動詞ます形去掉「ます」，加「ながら」，表示同一個人同時做兩件事，主要的動作放在後面：パンを 並べながら、あいさつします＝一邊擺麵包，一邊打招呼。",b_en:"Take the ます-stem and add ながら for one person doing two things at once; the main action comes last: パンを 並べながら、あいさつします = 'I greet people while setting out bread.'",exJp:"音楽を 聞きながら、勉強します。",ex_zh:"我一邊聽音樂一邊讀書。",ex_en:"I study while listening to music."},
+      younininaru:{pattern:"〜ように なりました",t_zh:"變化：變得會〜",t_en:"Change: have come to be able to",b_zh:"動詞辭書形（常用可能形）＋「ように なりました」，表示能力或習慣慢慢改變：わかるように なりました＝變得聽得懂了。重點是過程中的變化。",b_en:"Dictionary form (often the potential form) + ように なりました shows a gradual change in ability or habit: わかるように なりました = 'I've come to understand'. The point is the change over time.",exJp:"日本語の ニュースが 少し わかるように なりました。",ex_zh:"我變得聽得懂一點日文新聞了。",ex_en:"I've started to understand the Japanese news a little."},
+      kotogadekiru:{pattern:"〜ことが できます",t_zh:"能力・可能：會〜、可以〜",t_en:"Can do",b_zh:"動詞辭書形＋「ことが できます」表示會做或可以做：レジを 使う ことが できます＝會用收銀機。名詞可以直接接「が できます」：日本語が できます。",b_en:"Dictionary form + ことが できます means 'can do': レジを 使う ことが できます = 'I can use the register'. A noun takes が できます directly: 日本語が できます.",exJp:"私は 自転車に 乗る ことが できます。",ex_zh:"我會騎腳踏車。",ex_en:"I can ride a bicycle."},
+      takotogaaru:{pattern:"〜た ことが あります",t_zh:"經驗：曾經〜過",t_en:"Experience: have done",b_zh:"動詞た形＋「ことが あります」表示經驗：行った ことが あります＝去過。否定是「〜た ことが ありません」；「一度も〜た ことが ありません」是「一次也沒〜過」。",b_en:"Plain past (た) form + ことが あります talks about experience: 行った ことが あります = 'I have been'. The negative is 〜た ことが ありません; 一度も〜た ことが ありません = 'have never once'.",exJp:"私は 富士山に 登った ことが あります。",ex_zh:"我爬過富士山。",ex_en:"I have climbed Mt. Fuji."},
+      tari:{pattern:"〜たり〜たり します",t_zh:"列舉動作：〜啦〜啦",t_en:"Doing things like ... and ...",b_zh:"從幾個動作裡舉例：動詞た形＋「り」，最後加「します」。食べたり 寝たり して いました＝又吃又睡（也做了別的事）。只舉一個也可以：休みの 日は 本を 読んだり します。",b_en:"To give examples from several actions, add り to each た form and end with します: 食べたり 寝たり して いました = 'they were eating, sleeping and so on'. One example alone also works: 本を 読んだり します.",exJp:"週末は 掃除を したり、買い物に 行ったり します。",ex_zh:"週末會打掃啦、去買東西啦。",ex_en:"On weekends I do things like cleaning and going shopping."},
+      sou:{pattern:"〜そうです（樣子）",t_zh:"看起來〜",t_en:"Looks like",b_zh:"根據眼睛看到的樣子做判斷：い形容詞去掉「い」加「そう」：おいしい→おいしそう。例外：いい→よさそう、ない→なさそう。這和表示「聽說」的「〜そうです」不同，那個接在普通形後面。",b_en:"A judgement from how something looks: drop the い of an i-adjective and add そう: おいしい → おいしそう. Exceptions: いい → よさそう, ない → なさそう. This differs from the hearsay 〜そうです, which follows the plain form.",exJp:"この ケーキは おいしそうです。",ex_zh:"這個蛋糕看起來很好吃。",ex_en:"This cake looks delicious."},
+      toki:{pattern:"〜とき",t_zh:"〜的時候",t_en:"When",b_zh:"「普通形＋とき」表示某個時間點：着いた とき＝到的時候。名詞要加「の」：子どもの とき。用過去形「着いた とき」表示動作已經完成的那一刻。",b_en:"Plain form + とき marks a point in time: 着いた とき = 'when (we) arrived'. Nouns take の: 子どもの とき. The past 着いた とき means the moment the action was complete.",exJp:"子どもの とき、熊本に 住んで いました。",ex_zh:"小時候我住在熊本。",ex_en:"When I was a child, I lived in Kumamoto."},
+      kureru:{pattern:"〜て くれます",t_zh:"別人為我做〜",t_en:"Someone does something for me",b_zh:"動詞て形＋「くれます」表示別人為我（或我這邊的人）做某件事，帶有感謝的心情：友だちが ゆかたを 貸して くれました＝朋友借我浴衣。",b_en:"て-form + くれます means someone does something for me (or my side), with a sense of thanks: 友だちが ゆかたを 貸して くれました = 'my friend kindly lent me a yukata'.",exJp:"先生が 熊本弁を 教えて くれました。",ex_zh:"老師教了我們熊本方言。",ex_en:"The teacher taught us some Kumamoto dialect."},
+      tomoimasu:{pattern:"〜と 思います",t_zh:"我認為〜",t_en:"I think",b_zh:"普通形＋「と 思います」表示自己的想法或推測：雨が 降ると 思います＝我覺得會下雨。問別人的想法用「〜と 思いますか」。名詞和な形容詞要加「だ」：鳥の 名前だと 思いました。",b_en:"Plain form + と 思います states your opinion or guess: 雨が 降ると 思います = 'I think it will rain'. Ask others with 〜と 思いますか. Nouns and na-adjectives take だ: 鳥の 名前だと 思いました.",exJp:"明日は 晴れると 思います。",ex_zh:"我覺得明天會放晴。",ex_en:"I think it will be sunny tomorrow."},
+      yasui:{pattern:"〜やすい／〜にくい",t_zh:"容易〜／不容易〜",t_en:"Easy to / hard to",b_zh:"動詞ます形去掉「ます」，加「やすい」表示容易做，加「にくい」表示不容易做：わかりやすい（好懂）、覚えにくい（難記）。變化方式和い形容詞一樣。",b_en:"Take the ます-stem and add やすい for 'easy to' or にくい for 'hard to': わかりやすい (easy to understand), 覚えにくい (hard to remember). They conjugate like i-adjectives.",exJp:"この ペンは 書きやすいです。",ex_zh:"這支筆很好寫。",ex_en:"This pen is easy to write with."},
+      tekara:{pattern:"〜てから",t_zh:"做完〜之後再〜",t_en:"After doing",b_zh:"動詞て形＋「から」，表示先做完前面的事，再做後面的事，順序很清楚：授業が 終わってから、図書館へ 行きます。",b_en:"て-form + から means the first action is finished before the next one starts: 授業が 終わってから、図書館へ 行きます = 'after class ends, I go to the library'.",exJp:"手を 洗ってから、ご飯を 食べます。",ex_zh:"洗完手再吃飯。",ex_en:"I wash my hands before eating."},
+      teshimau:{pattern:"〜て しまいました",t_zh:"不小心〜了；〜完了",t_en:"Ended up doing; finished",b_zh:"動詞て形＋「しまいました」有兩個意思：一是事情已經做完，二是發生了不希望發生的事，帶有遺憾：はぐれて しまいました＝（不小心）走散了。口語常說「〜ちゃった」。",b_en:"て-form + しまいました has two uses: something is completely done, or something unwanted happened, with regret: はぐれて しまいました = 'we got separated (unfortunately)'. In speech it often becomes 〜ちゃった.",exJp:"電車に 傘を 忘れて しまいました。",ex_zh:"不小心把傘忘在電車上了。",ex_en:"I left my umbrella on the train."},
+      tara:{pattern:"〜たら",t_zh:"如果〜；〜之後",t_en:"If; when",b_zh:"動詞た形＋「ら」表示條件：雨が 降ったら、行きません＝如果下雨就不去。也可以表示做了前面的事之後，發生了後面的事：電話したら、すぐ 来て くれました＝一打電話，朋友馬上就來了。",b_en:"た form + ら sets a condition: 雨が 降ったら、行きません = 'if it rains, I won't go'. It can also mean 'when I did X, Y happened': 電話したら、すぐ 来て くれました = 'when I called, my friend came right away'.",exJp:"駅に 着いたら、電話して ください。",ex_zh:"到車站之後請打電話給我。",ex_en:"Please call me when you get to the station."},
+      tsumori:{pattern:"〜つもりです",t_zh:"打算〜",t_en:"Plan to",b_zh:"動詞辭書形＋「つもりです」表示已經決定好的計畫：行く つもりです＝打算去。不打算做是「〜ない つもりです」。語氣比「〜たいです」更確定。",b_en:"Dictionary form + つもりです states a plan you have decided on: 行く つもりです = 'I plan to go'. 'Not planning to' is 〜ない つもりです. It is firmer than 〜たいです.",exJp:"夏休みに 台湾へ 帰る つもりです。",ex_zh:"我打算暑假回台灣。",ex_en:"I plan to go back to Taiwan in the summer holidays."},
       wa:{pattern:"〜は",t_zh:"主題：「說到〜」（唸 wa）",t_en:"Topic marker は (read 'wa')",b_zh:"「は」當助詞的時候唸「wa」，不唸「ha」。它標出這句話在講誰、講什麼：「私は〜」＝「我呢，〜」。日文常把主題放在句子最前面，後面再說明它。",b_en:"As a particle, は is read 'wa', not 'ha'. It marks what the sentence is about: 私は〜 = 'As for me, …'. Japanese usually puts the topic first and then says something about it.",exJp:"私は 学生です。",ex_zh:"我是學生。",ex_en:"I am a student."},
       wo:{pattern:"〜を",t_zh:"動作的對象（唸 o）",t_en:"Object marker を (read 'o')",b_zh:"「を」唸「o」，放在動作的對象後面：お茶を 買いました＝買了茶。中文裡放在動詞後面的「受詞」，日文大多用「を」標出來，動詞則放在句尾。",b_en:"を is read 'o'. It goes after the thing an action is done to: お茶を 買いました = 'bought tea'. In Japanese the verb comes last, and を marks its object.",exJp:"毎朝、コーヒーを 飲みます。",ex_zh:"我每天早上喝咖啡。",ex_en:"I drink coffee every morning."},
       dePlace:{pattern:"〜で（地點）",t_zh:"在哪裡做事",t_en:"Where an action happens: で",b_zh:"「で」放在地點後面，表示動作在那裡發生：ここで 買います＝在這裡買。注意：只是說「某處有某物」要用「に」：駅の 近くに コンビニが あります。",b_en:"で after a place marks where an action happens: ここで 買います = 'buy (it) here'. To say where something simply is, use に instead: 駅の 近くに コンビニが あります.",exJp:"コンビニで おにぎりを 買います。",ex_zh:"在便利商店買飯糰。",ex_en:"I buy rice balls at the convenience store."},
@@ -724,16 +756,168 @@
     /* ============ Articles (N5 pilot, original) ============ */
     var LEVELS = [
       {id:"gojuon", zh:"入門・五十音", en:"Intro: Kana", live:true},
-      {id:"beginner", zh:"初級", en:"Beginner", live:false},
+      {id:"beginner", zh:"初級", en:"Beginner", live:true},
       {id:"n5", zh:"N5", en:"N5", live:true},
-      {id:"n4", zh:"N4", en:"N4", live:false},
+      {id:"n4", zh:"N4", en:"N4", live:true},
       {id:"n3", zh:"N3", en:"N3", live:false},
       {id:"n2", zh:"N2", en:"N2", live:false},
       {id:"n1", zh:"N1", en:"N1", live:false}
     ];
     var ARTICLES = [
       {
-        id:"conbini", img:"assets/conbini.webp", accent:"var(--coral-ink)", accentT:"var(--coral-t)",
+        id:"b1", level:"beginner", img:"assets/beg-1.webp", accent:"var(--orange-ink)", accentT:"var(--orange-t)",
+        titleJp:"はじめまして", t_zh:"初次見面", t_en:"Nice to Meet You",
+        theme_zh:"熊本日常 · 自我介紹", theme_en:"Kumamoto life · Introductions",
+        intro_zh:"琳剛到熊本讀大學。這篇只用平假名和片假名，學最基本的句子「A は B です」。",
+        intro_en:"Lin has just arrived in Kumamoto for university. Kana only: learn the most basic sentence, A は B です.",
+        minutes:2, grammarIds:["desu", "janai", "ka"],
+        vocab:{
+          b1_hajimemashite:{w:"はじめまして",r:"はじめまして",pos:"あいさつ greeting",zh:"初次見面",en:"nice to meet you",exJp:"はじめまして。リンです。",ex_zh:"初次見面，我是琳。",ex_en:"Nice to meet you. I'm Lin."},
+          b1_watashi:{w:"わたし（私）",r:"わたし",pos:"代名詞 pronoun",zh:"我",en:"I; me",exJp:"わたしは がくせいです。",ex_zh:"我是學生。",ex_en:"I am a student."},
+          b1_taiwanjin:{w:"たいわんじん（台湾人）",r:"たいわんじん",pos:"名詞 noun",zh:"台灣人",en:"Taiwanese (person)",exJp:"リンさんは たいわんじんです。",ex_zh:"琳是台灣人。",ex_en:"Lin is Taiwanese."},
+          b1_daigakusei:{w:"だいがくせい（大学生）",r:"だいがくせい",pos:"名詞 noun",zh:"大學生",en:"university student",exJp:"あには だいがくせいです。",ex_zh:"我哥哥是大學生。",ex_en:"My older brother is a university student."},
+          b1_nihonjin:{w:"にほんじん（日本人）",r:"にほんじん",pos:"名詞 noun",zh:"日本人",en:"Japanese (person)",exJp:"せんせいは にほんじんです。",ex_zh:"老師是日本人。",ex_en:"The teacher is Japanese."},
+          b1_ima:{w:"いま（今）",r:"いま",pos:"名詞 noun",zh:"現在",en:"now",exJp:"いま、なんじですか。",ex_zh:"現在幾點？",ex_en:"What time is it now?"},
+          b1_kumamoto:{w:"くまもと（熊本）",r:"くまもと",pos:"名詞 noun",zh:"熊本（日本九州的城市）",en:"Kumamoto (a city in Kyushu)",exJp:"くまもとは きゅうしゅうに あります。",ex_zh:"熊本在九州。",ex_en:"Kumamoto is in Kyushu."},
+          b1_anata:{w:"あなた",r:"あなた",pos:"代名詞 pronoun",zh:"你",en:"you",exJp:"あなたも がくせいですか。",ex_zh:"你也是學生嗎？",ex_en:"Are you a student too?"},
+          b1_yoroshiku:{w:"どうぞ よろしく おねがいします",r:"どうぞ よろしく おねがいします",pos:"あいさつ greeting",zh:"請多多指教",en:"nice to meet you (please treat me kindly)",exJp:"はじめまして。どうぞ よろしく おねがいします。",ex_zh:"初次見面，請多多指教。",ex_en:"Nice to meet you. I look forward to knowing you."}
+        },
+        paragraphs:[
+          [T("はじめまして","","b1_hajimemashite"),T("。"),T("わたし","","b1_watashi"),T("は","","","desu"),T("リン"),T("です","","","desu"),T("。"),T("たいわんじん","","b1_taiwanjin"),T("です"),T("。")],
+          [T("わたし","","b1_watashi"),T("は"),T("だいがくせい","","b1_daigakusei"),T("です"),T("。"),T("にほんじん","","b1_nihonjin"),T("じゃ","","","janai"),T("ありません","","","janai"),T("。"),T("いま","","b1_ima"),T("、"),T("くまもと","","b1_kumamoto"),T("に"),T("います"),T("。")],
+          [T("あなた","","b1_anata"),T("も"),T("がくせい"),T("です"),T("か","","","ka"),T("。"),T("どうぞ よろしく おねがいします","","b1_yoroshiku"),T("。")]
+        ],
+        quiz:[
+          {q:"リンさんは なにじんですか。",opts:["にほんじん", "たいわんじん", "かんこくじん"],ans:1,why_zh:"第一段寫「たいわんじんです」。",why_en:"The first paragraph says たいわんじんです — she is Taiwanese."},
+          {q:"リンさんは いま どこに いますか。",opts:["たいわん", "とうきょう", "くまもと"],ans:2,why_zh:"文中寫「いま、くまもとに います」。",why_en:"The text says いま、くまもとに います — she is in Kumamoto now."},
+          {q:"リンさんは せんせいですか。",opts:["はい、せんせいです", "いいえ、だいがくせいです", "いいえ、にほんじんです"],ans:1,why_zh:"琳說「わたしは だいがくせいです」，她是大學生。",why_en:"She says わたしは だいがくせいです — she is a university student."},
+          {q:"「あなたも がくせいですか」の「あなた」は だれですか。",opts:["リンさん", "この ぶんを よむ ひと", "リンさんの せんせい"],ans:1,why_zh:"這是琳的自我介紹，「あなた」指的是正在讀這段話的你。這題要從說話的情境推想。",why_en:"Lin is introducing herself, so あなた is you, the reader. Work it out from the situation."}
+        ]
+      },
+      {
+        id:"b2", level:"beginner", img:"assets/beg-2.webp", accent:"var(--teal-ink)", accentT:"var(--teal-t)",
+        titleJp:"わたしの へや", t_zh:"我的房間", t_en:"My Room",
+        theme_zh:"熊本日常 · 房間", theme_en:"Kumamoto life · Home",
+        intro_zh:"參觀琳的房間：用「これ・それ・あれ」指東西，用「〜が あります」說有什麼。從窗戶還看得到熊本城。",
+        intro_en:"A tour of Lin's room: point at things with これ, それ and あれ, and say what is there with 〜が あります. You can even see Kumamoto Castle.",
+        minutes:2, grammarIds:["no", "kosoado", "imasu"],
+        vocab:{
+          b2_heya:{w:"へや（部屋）",r:"へや",pos:"名詞 noun",zh:"房間",en:"room",exJp:"わたしの へやは にかいです。",ex_zh:"我的房間在二樓。",ex_en:"My room is on the second floor."},
+          b2_chiisai:{w:"ちいさい（小さい）",r:"ちいさい",pos:"い形容詞 i-adjective",zh:"小",en:"small",exJp:"この かばんは ちいさいです。",ex_zh:"這個包包很小。",ex_en:"This bag is small."},
+          b2_kirei:{w:"きれい",r:"きれい",pos:"な形容詞 na-adjective",zh:"乾淨；漂亮",en:"clean; pretty",exJp:"この へやは きれいです。",ex_zh:"這個房間很乾淨。",ex_en:"This room is clean."},
+          b2_tsukue:{w:"つくえ（机）",r:"つくえ",pos:"名詞 noun",zh:"書桌",en:"desk",exJp:"つくえの うえに ほんが あります。",ex_zh:"書桌上有書。",ex_en:"There is a book on the desk."},
+          b2_ue:{w:"うえ（上）",r:"うえ",pos:"名詞 noun",zh:"上面",en:"on top; above",exJp:"テーブルの うえに りんごが あります。",ex_zh:"桌上有蘋果。",ex_en:"There is an apple on the table."},
+          b2_pasokon:{w:"パソコン",r:"パソコン",pos:"名詞 noun",zh:"電腦",en:"computer",exJp:"パソコンで にほんごを べんきょうします。",ex_zh:"用電腦學日文。",ex_en:"I study Japanese on my computer."},
+          b2_hondana:{w:"ほんだな（本棚）",r:"ほんだな",pos:"名詞 noun",zh:"書架",en:"bookshelf",exJp:"ほんだなに まんがが あります。",ex_zh:"書架上有漫畫。",ex_en:"There are comics on the bookshelf."},
+          b2_mado:{w:"まど（窓）",r:"まど",pos:"名詞 noun",zh:"窗戶",en:"window",exJp:"まどを あけます。",ex_zh:"我打開窗戶。",ex_en:"I open the window."},
+          b2_ki:{w:"き（木）",r:"き",pos:"名詞 noun",zh:"樹",en:"tree",exJp:"こうえんに おおきい きが あります。",ex_zh:"公園裡有大樹。",ex_en:"There is a big tree in the park."},
+          b2_kumamotojo:{w:"くまもとじょう（熊本城）",r:"くまもとじょう",pos:"名詞 noun",zh:"熊本城",en:"Kumamoto Castle",exJp:"くまもとじょうは とても ゆうめいです。",ex_zh:"熊本城非常有名。",ex_en:"Kumamoto Castle is very famous."}
+        },
+        paragraphs:[
+          [T("ここ"),T("は"),T("わたし"),T("の","","","no"),T("へや","","b2_heya"),T("です"),T("。"),T("ちいさい","","b2_chiisai"),T("です"),T("。"),T("でも、"),T("きれい","","b2_kirei"),T("です"),T("。")],
+          [T("これ","","","kosoado"),T("は"),T("つくえ","","b2_tsukue"),T("です"),T("。"),T("つくえ","","b2_tsukue"),T("の"),T("うえ","","b2_ue"),T("に"),T("パソコン","","b2_pasokon"),T("が"),T("あります","","","imasu"),T("。"),T("それ","","","kosoado"),T("は"),T("ほんだな","","b2_hondana"),T("です"),T("。"),T("にほんご"),T("の","","","no"),T("ほん"),T("が"),T("たくさん"),T("あります"),T("。")],
+          [T("まど","","b2_mado"),T("の"),T("そと"),T("に"),T("おおきい"),T("き","","b2_ki"),T("が"),T("あります","","","imasu"),T("。"),T("とおく"),T("に"),T("しろい"),T("たてもの"),T("が"),T("あります"),T("。"),T("あれ","","","kosoado"),T("は"),T("くまもとじょう","","b2_kumamotojo"),T("です"),T("。")]
+        ],
+        quiz:[
+          {q:"リンさんの へやは どうですか。",opts:["ちいさいです。でも、きれいです", "おおきいです。そして、きれいです", "ちいさいです。きれいじゃ ありません"],ans:0,why_zh:"第一段寫「ちいさいです。でも、きれいです」。",why_en:"The first paragraph says ちいさいです。でも、きれいです — small but clean."},
+          {q:"つくえの うえに なにが ありますか。",opts:["ほん", "パソコン", "まど"],ans:1,why_zh:"文中寫「つくえの うえに パソコンが あります」。",why_en:"The text says つくえの うえに パソコンが あります."},
+          {q:"とおくに ある しろい たてものは なんですか。",opts:["だいがく", "えき", "くまもとじょう"],ans:2,why_zh:"最後一句寫「あれは くまもとじょうです」。",why_en:"The last sentence says あれは くまもとじょうです."},
+          {q:"「それは ほんだなです」。ほんだなは だれの ちかくに ありますか。",opts:["リンさん", "この ぶんを よむ ひと", "くまもとじょう"],ans:1,why_zh:"「それ」指靠近聽話者（讀這段話的你）的東西；靠近說話者的琳要用「これ」。",why_en:"それ points at something near the listener — you, the reader. Something near Lin, the speaker, would be これ."}
+        ]
+      },
+      {
+        id:"b3", level:"beginner", img:"assets/beg-3.webp", accent:"var(--coral-ink)", accentT:"var(--coral-t)",
+        titleJp:"くまもとの てんき", t_zh:"熊本的天氣", t_en:"Kumamoto Weather",
+        theme_zh:"熊本日常 · 天氣", theme_en:"Kumamoto life · Weather",
+        intro_zh:"熊本的夏天很熱，冬天卻不太下雪。這篇學怎麼形容天氣：「あついです」「あつくないです」。",
+        intro_en:"Kumamoto summers are hot, but it rarely snows in winter. Learn to describe the weather: あついです and あつくないです.",
+        minutes:2, grammarIds:["iAdjDesu", "kunai", "amari"],
+        vocab:{
+          b3_natsu:{w:"なつ（夏）",r:"なつ",pos:"名詞 noun",zh:"夏天",en:"summer",exJp:"なつは うみへ いきます。",ex_zh:"夏天去海邊。",ex_en:"I go to the sea in summer."},
+          b3_atsui:{w:"あつい（暑い）",r:"あつい",pos:"い形容詞 i-adjective",zh:"熱（天氣）",en:"hot (weather)",exJp:"きょうは あついです。",ex_zh:"今天很熱。",ex_en:"It's hot today."},
+          b3_sora:{w:"そら（空）",r:"そら",pos:"名詞 noun",zh:"天空",en:"sky",exJp:"そらが きれいです。",ex_zh:"天空很漂亮。",ex_en:"The sky is beautiful."},
+          b3_aoi:{w:"あおい（青い）",r:"あおい",pos:"い形容詞 i-adjective",zh:"藍色的",en:"blue",exJp:"うみは あおいです。",ex_zh:"海是藍色的。",ex_en:"The sea is blue."},
+          b3_fuyu:{w:"ふゆ（冬）",r:"ふゆ",pos:"名詞 noun",zh:"冬天",en:"winter",exJp:"ふゆは さむいです。",ex_zh:"冬天很冷。",ex_en:"Winter is cold."},
+          b3_samui:{w:"さむい（寒い）",r:"さむい",pos:"い形容詞 i-adjective",zh:"冷（天氣）",en:"cold (weather)",exJp:"あさは すこし さむいです。",ex_zh:"早上有點冷。",ex_en:"It's a little cold in the morning."},
+          b3_yuki:{w:"ゆき（雪）",r:"ゆき",pos:"名詞 noun",zh:"雪",en:"snow",exJp:"ほっかいどうは ゆきが おおいです。",ex_zh:"北海道雪很多。",ex_en:"Hokkaido gets a lot of snow."},
+          b3_furimasu:{w:"ふります（降ります）",r:"ふります",pos:"動詞 verb",zh:"（雨、雪）下",en:"(rain, snow) falls",exJp:"あめが ふります。",ex_zh:"下雨。",ex_en:"It rains."},
+          b3_suzushii:{w:"すずしい（涼しい）",r:"すずしい",pos:"い形容詞 i-adjective",zh:"涼爽",en:"cool; pleasant",exJp:"あきは すずしいです。",ex_zh:"秋天很涼爽。",ex_en:"Autumn is cool."},
+          b3_tenki:{w:"てんき（天気）",r:"てんき",pos:"名詞 noun",zh:"天氣",en:"weather",exJp:"きょうは いい てんきです。",ex_zh:"今天天氣很好。",ex_en:"The weather is nice today."}
+        },
+        paragraphs:[
+          [T("くまもと"),T("の"),T("なつ","","b3_natsu"),T("は"),T("とても"),T("あつい","","b3_atsui","iAdjDesu"),T("です","","","iAdjDesu"),T("。"),T("そら","","b3_sora"),T("が"),T("あおい","","b3_aoi"),T("です"),T("。")],
+          [T("ふゆ","","b3_fuyu"),T("は"),T("さむい","","b3_samui"),T("です"),T("。"),T("でも、"),T("ゆき","","b3_yuki"),T("は"),T("あまり","","","amari"),T("ふりません","","b3_furimasu","amari"),T("。")],
+          [T("きょう"),T("は"),T("あつくないです","","","kunai"),T("。"),T("すずしい","","b3_suzushii"),T("です"),T("。"),T("わたし"),T("は"),T("きょう"),T("の"),T("てんき","","b3_tenki"),T("が"),T("すき"),T("です"),T("。")]
+        ],
+        quiz:[
+          {q:"くまもとの なつは どうですか。",opts:["とても あついです", "さむいです", "すずしいです"],ans:0,why_zh:"第一段寫「とても あついです」。",why_en:"The first paragraph says とても あついです — very hot."},
+          {q:"くまもとの ふゆは ゆきが よく ふりますか。",opts:["はい、よく ふります", "いいえ、あまり ふりません", "ふゆは ありません"],ans:1,why_zh:"文中寫「ゆきは あまり ふりません」，不太下雪。",why_en:"The text says ゆきは あまり ふりません — it doesn't snow much."},
+          {q:"きょうは どうですか。",opts:["あついです", "あつくないです。すずしいです", "ゆきが ふります"],ans:1,why_zh:"第三段寫「あつくないです。すずしいです」。",why_en:"The third paragraph says あつくないです。すずしいです — not hot, cool."},
+          {q:"リンさんは どうして きょうの てんきが すきですか。",opts:["すずしいですから", "ゆきが ふりますから", "そらが くらいですから"],ans:0,why_zh:"文中沒有直接寫原因。前一句說今天不熱、很涼爽，接著說喜歡今天的天氣；熊本的夏天很熱，所以涼爽的日子讓她開心。",why_en:"The reason isn't stated outright. The sentence before says today is cool, not hot, and Kumamoto summers are very hot, so the cool weather is why she likes it."}
+        ]
+      },
+      {
+        id:"b4", level:"beginner", img:"assets/beg-4.webp", accent:"var(--blue-ink)", accentT:"var(--blue-t)",
+        titleJp:"わたしの かぞく", t_zh:"我的家人", t_en:"My Family",
+        theme_zh:"熊本日常 · 家人", theme_en:"Kumamoto life · Family",
+        intro_zh:"琳一個人在熊本，家人都在台灣。這篇學「います／あります」、數人數，以及動詞的「〜ます／〜ません」。",
+        intro_en:"Lin lives alone in Kumamoto; her family is in Taiwan. Learn います and あります, counting people, and verbs in 〜ます / 〜ません.",
+        minutes:2, grammarIds:["nin", "imasu", "masu"],
+        vocab:{
+          b4_kazoku:{w:"かぞく（家族）",r:"かぞく",pos:"名詞 noun",zh:"家人",en:"family",exJp:"かぞくは さんにんです。",ex_zh:"我家有三個人。",ex_en:"There are three people in my family."},
+          b4_chichi:{w:"ちち（父）",r:"ちち",pos:"名詞 noun",zh:"（自己的）爸爸",en:"(my) father",exJp:"ちちは かいしゃいんです。",ex_zh:"我爸爸是上班族。",ex_en:"My father is an office worker."},
+          b4_haha:{w:"はは（母）",r:"はは",pos:"名詞 noun",zh:"（自己的）媽媽",en:"(my) mother",exJp:"ははは りょうりが じょうずです。",ex_zh:"我媽媽很會做菜。",ex_en:"My mother is a good cook."},
+          b4_ani:{w:"あに（兄）",r:"あに",pos:"名詞 noun",zh:"（自己的）哥哥",en:"(my) older brother",exJp:"あには にじゅうごさいです。",ex_zh:"我哥哥二十五歲。",ex_en:"My older brother is twenty-five."},
+          b4_inu:{w:"いぬ（犬）",r:"いぬ",pos:"名詞 noun",zh:"狗",en:"dog",exJp:"わたしは いぬが すきです。",ex_zh:"我喜歡狗。",ex_en:"I like dogs."},
+          b4_namae:{w:"なまえ（名前）",r:"なまえ",pos:"名詞 noun",zh:"名字",en:"name",exJp:"わたしの なまえは リンです。",ex_zh:"我的名字是琳。",ex_en:"My name is Lin."},
+          b4_shiroi:{w:"しろい（白い）",r:"しろい",pos:"い形容詞 i-adjective",zh:"白色的",en:"white",exJp:"しろい ねこが います。",ex_zh:"有一隻白貓。",ex_en:"There is a white cat."},
+          b4_mainichi:{w:"まいにち（毎日）",r:"まいにち",pos:"名詞 noun",zh:"每天",en:"every day",exJp:"まいにち にほんごを べんきょうします。",ex_zh:"我每天學日文。",ex_en:"I study Japanese every day."},
+          b4_denwa:{w:"でんわします（電話します）",r:"でんわします",pos:"動詞 verb",zh:"打電話",en:"to phone",exJp:"よる ははに でんわします。",ex_zh:"晚上打電話給媽媽。",ex_en:"I phone my mother in the evening."}
+        },
+        paragraphs:[
+          [T("わたし"),T("の"),T("かぞく","","b4_kazoku"),T("は"),T("よにん","","","nin"),T("です"),T("。"),T("ちち","","b4_chichi"),T("と"),T("はは","","b4_haha"),T("と"),T("あに","","b4_ani"),T("と"),T("わたし"),T("です"),T("。")],
+          [T("かぞく","","b4_kazoku"),T("は"),T("たいわん"),T("に"),T("います","","","imasu"),T("。"),T("くまもと"),T("に"),T("は"),T("いません","","","imasu"),T("。")],
+          [T("いぬ","","b4_inu"),T("も"),T("います"),T("。"),T("なまえ","","b4_namae"),T("は"),T("モモ"),T("です"),T("。"),T("しろい","","b4_shiroi"),T("いぬ","","b4_inu"),T("です"),T("。"),T("わたし"),T("は"),T("まいにち","","b4_mainichi"),T("かぞく"),T("に"),T("でんわします","","b4_denwa","masu"),T("。")]
+        ],
+        quiz:[
+          {q:"リンさんの かぞくは なんにんですか。",opts:["さんにん", "よにん", "ごにん"],ans:1,why_zh:"第一段寫「かぞくは よにんです」：爸爸、媽媽、哥哥和琳。",why_en:"The first paragraph says かぞくは よにんです: father, mother, brother and Lin."},
+          {q:"リンさんの かぞくは いま どこに いますか。",opts:["くまもと", "たいわん", "とうきょう"],ans:1,why_zh:"第二段寫「かぞくは たいわんに います」。",why_en:"The second paragraph says かぞくは たいわんに います."},
+          {q:"モモは なんですか。",opts:["ねこ", "いぬ", "リンさんの あに"],ans:1,why_zh:"文中寫「なまえは モモです。しろい いぬです」。",why_en:"The text says なまえは モモです。しろい いぬです — Momo is a white dog."},
+          {q:"リンさんは どうして まいにち かぞくに でんわしますか。",opts:["かぞくが とおい ところに いますから", "でんわが すきですから", "モモが いますから"],ans:0,why_zh:"家人在台灣、不在熊本，離她很遠，所以她每天打電話。要把第二段和第三段連起來想。",why_en:"Her family is in Taiwan, not Kumamoto — far away — so she phones every day. Connect the second and third paragraphs."}
+        ]
+      },
+      {
+        id:"b5", level:"beginner", img:"assets/beg-5.webp", accent:"var(--plum-ink)", accentT:"var(--plum-t)",
+        titleJp:"わたしの いちにち", t_zh:"我的一天", t_en:"My Day",
+        theme_zh:"熊本日常 · 一天", theme_en:"Kumamoto life · Daily routine",
+        intro_zh:"琳的一天：幾點起床、在哪裡吃午餐、讀書讀到幾點。這篇學時間的說法和「〜から〜まで」。",
+        intro_en:"Lin's day: when she gets up, where she eats lunch and how long she studies. Learn to tell the time and to say 'from ... to ...'.",
+        minutes:2, grammarIds:["ji", "karaMade", "masu"],
+        vocab:{
+          b5_maiasa:{w:"まいあさ（毎朝）",r:"まいあさ",pos:"名詞 noun",zh:"每天早上",en:"every morning",exJp:"まいあさ さんぽします。",ex_zh:"我每天早上散步。",ex_en:"I take a walk every morning."},
+          b5_okimasu:{w:"おきます（起きます）",r:"おきます",pos:"動詞 verb",zh:"起床",en:"to get up",exJp:"にちようびは くじに おきます。",ex_zh:"星期天九點起床。",ex_en:"On Sundays I get up at nine."},
+          b5_asagohan:{w:"あさごはん（朝ご飯）",r:"あさごはん",pos:"名詞 noun",zh:"早餐",en:"breakfast",exJp:"あさごはんは パンです。",ex_zh:"早餐是麵包。",ex_en:"Breakfast is bread."},
+          b5_tabemasu:{w:"たべます（食べます）",r:"たべます",pos:"動詞 verb",zh:"吃",en:"to eat",exJp:"りんごを たべます。",ex_zh:"吃蘋果。",ex_en:"I eat an apple."},
+          b5_benkyou:{w:"べんきょうします（勉強します）",r:"べんきょうします",pos:"動詞 verb",zh:"讀書；學習",en:"to study",exJp:"としょかんで べんきょうします。",ex_zh:"在圖書館讀書。",ex_en:"I study in the library."},
+          b5_hirugohan:{w:"ひるごはん（昼ご飯）",r:"ひるごはん",pos:"名詞 noun",zh:"午餐",en:"lunch",exJp:"ひるごはんは うどんです。",ex_zh:"午餐是烏龍麵。",ex_en:"Lunch is udon."},
+          b5_shokudou:{w:"しょくどう（食堂）",r:"しょくどう",pos:"名詞 noun",zh:"餐廳；學生餐廳",en:"cafeteria",exJp:"だいがくの しょくどうは やすいです。",ex_zh:"大學的餐廳很便宜。",ex_en:"The university cafeteria is cheap."},
+          b5_nemasu:{w:"ねます（寝ます）",r:"ねます",pos:"動詞 verb",zh:"睡覺",en:"to go to bed; to sleep",exJp:"よる じゅうじに ねます。",ex_zh:"晚上十點睡覺。",ex_en:"I go to bed at ten at night."},
+          b5_nomimasu:{w:"のみます（飲みます）",r:"のみます",pos:"動詞 verb",zh:"喝",en:"to drink",exJp:"みずを のみます。",ex_zh:"喝水。",ex_en:"I drink water."}
+        },
+        paragraphs:[
+          [T("わたし"),T("は"),T("まいあさ","","b5_maiasa"),T("しちじ","","","ji"),T("に"),T("おきます","","b5_okimasu","masu"),T("。"),T("あさごはん","","b5_asagohan"),T("を"),T("たべます","","b5_tabemasu"),T("。")],
+          [T("くじ","","","ji"),T("から","","","karaMade"),T("じゅうにじ"),T("まで","","","karaMade"),T("だいがく"),T("で"),T("べんきょうします","","b5_benkyou"),T("。"),T("ひるごはん","","b5_hirugohan"),T("は"),T("だいがく"),T("の"),T("しょくどう","","b5_shokudou"),T("で"),T("たべます","","b5_tabemasu"),T("。")],
+          [T("よる"),T("は"),T("じゅういちじ"),T("に"),T("ねます","","b5_nemasu"),T("。"),T("あさ"),T("は"),T("コーヒー"),T("を"),T("のみません","","b5_nomimasu","masu"),T("。"),T("おちゃ"),T("を"),T("のみます","","b5_nomimasu"),T("。")]
+        ],
+        quiz:[
+          {q:"リンさんは なんじに おきますか。",opts:["ろくじ", "しちじ", "はちじ"],ans:1,why_zh:"第一段寫「まいあさ しちじに おきます」。",why_en:"The first paragraph says まいあさ しちじに おきます — seven o'clock."},
+          {q:"リンさんは だいがくで なんじから なんじまで べんきょうしますか。",opts:["くじから じゅうにじまで", "しちじから くじまで", "じゅうにじから ごじまで"],ans:0,why_zh:"第二段寫「くじから じゅうにじまで」。",why_en:"The second paragraph says くじから じゅうにじまで — from nine to twelve."},
+          {q:"リンさんは あさ なにを のみますか。",opts:["コーヒー", "おちゃ", "ぎゅうにゅう"],ans:1,why_zh:"文中寫「コーヒーを のみません。おちゃを のみます」。",why_en:"The text says she doesn't drink coffee — she drinks tea."},
+          {q:"リンさんは よる なんじかん ねますか。",opts:["ろくじかん", "はちじかん", "じゅうじかん"],ans:1,why_zh:"晚上 11 點睡、早上 7 點起床，所以睡 8 個小時。「〜じかん」是「〜個小時」。這題要把第一段和第三段的時間連起來算。",why_en:"She goes to bed at 11 and gets up at 7, so she sleeps eight hours (〜じかん = hours). Combine the times in the first and third paragraphs."}
+        ]
+      },
+      {
+        id:"conbini", level:"n5", img:"assets/conbini.webp", accent:"var(--coral-ink)", accentT:"var(--coral-t)",
         titleJp:"コンビニで 買い物", t_zh:"在便利商店買東西", t_en:"Shopping at the Convenience Store",
         theme_zh:"熊本日常 · 買東西", theme_en:"Kumamoto life · Shopping",
         intro_zh:"每天早上去車站附近的便利商店買早餐——最日常的場景，藏著八個 N5 必學文法。",
@@ -770,7 +954,7 @@
         ]
       },
       {
-        id:"densha", img:"assets/densha.webp", accent:"var(--blue-ink)", accentT:"var(--blue-t)",
+        id:"densha", level:"n5", img:"assets/densha.webp", accent:"var(--blue-ink)", accentT:"var(--blue-t)",
         titleJp:"電車に 乗ります", t_zh:"搭電車去朋友家", t_en:"Riding the Train",
         theme_zh:"熊本日常 · 交通", theme_en:"Kumamoto life · Transport",
         intro_zh:"每週六搭電車去朋友家。電車誤點了，朋友卻笑著說「大丈夫だよ」——這篇學「持續狀態」的て形、て形怎麼變，還有朋友之間的說法。",
@@ -810,7 +994,7 @@
         ]
       },
       {
-        id:"super", img:"assets/super.webp", accent:"var(--orange-ink)", accentT:"var(--orange-t)",
+        id:"super", level:"n5", img:"assets/super.webp", accent:"var(--orange-ink)", accentT:"var(--orange-t)",
         titleJp:"スーパーで 買い物", t_zh:"跟媽媽去超市買菜", t_en:"Grocery Shopping with Mom",
         theme_zh:"熊本日常 · 超市", theme_en:"Kumamoto life · Supermarket",
         intro_zh:"為了明天的咖哩，跟媽媽去超市買馬鈴薯、紅蘿蔔、洋蔥，還有番茄。這篇學「因為〜から」和形容詞的連接。",
@@ -847,6 +1031,180 @@
           {q:"熊本の トマトは どうですか。",opts:["甘くて、おいしいです","すっぱいです","小さいです"],ans:0,why_zh:"文中寫熊本的番茄「甘くて、おいしいです」。",why_en:"Kumamoto tomatoes are 甘くて、おいしいです — sweet and tasty."},
           {q:"どうして 魚も 買いましたか。",opts:["母が 「今日の 魚は 新しいよ」と 言いましたから","明日 カレーを 作りますから","魚が 安かったですから"],ans:0,why_zh:"媽媽說今天的魚很新鮮，「だから、魚も 買いました」——「だから」（所以）前面那句就是原因。",why_en:"Mom said today's fish was fresh — だから ('so') points back to that sentence as the reason."}
         ]
+      },
+      {
+        id:"n4a", level:"n4", img:"assets/n4-1.webp", accent:"var(--blue-ink)", accentT:"var(--blue-t)",
+        titleJp:"かぜを ひきました", t_zh:"我感冒了", t_en:"Catching a Cold",
+        theme_zh:"熊本日常 · 看醫生", theme_en:"Kumamoto life · Seeing a doctor",
+        intro_zh:"早上頭痛又發燒，只好請假去醫院。這篇學醫生常說的話：建議、禁止和「一定要」。",
+        intro_en:"A headache and a fever mean a day off and a trip to the clinic. Learn what doctors say: advice, prohibition and 'you must'.",
+        minutes:4, grammarIds:["node", "hougaii", "tehaikenai", "nakereba"],
+        vocab:{
+          n4a_senshuu:{w:"先週",r:"せんしゅう",pos:"名詞 noun",zh:"上週",en:"last week",exJp:"先週、映画を 見ました。",ex_zh:"上週看了電影。",ex_en:"I saw a film last week."},
+          n4a_atama:{w:"頭",r:"あたま",pos:"名詞 noun",zh:"頭",en:"head",exJp:"頭が 痛いです。",ex_zh:"我頭痛。",ex_en:"I have a headache."},
+          n4a_itai:{w:"痛い",r:"いたい",pos:"い形容詞 i-adjective",zh:"痛",en:"painful; sore",exJp:"おなかが 痛いです。",ex_zh:"肚子痛。",ex_en:"My stomach hurts."},
+          n4a_netsu:{w:"熱",r:"ねつ",pos:"名詞 noun",zh:"發燒；熱度",en:"fever",exJp:"熱が 三十八度 あります。",ex_zh:"發燒三十八度。",ex_en:"I have a temperature of 38 degrees."},
+          n4a_yasumu:{w:"休みます",r:"やすみます",pos:"動詞 verb",zh:"休息；請假",en:"to rest; to take a day off",exJp:"今日は 学校を 休みます。",ex_zh:"今天向學校請假。",ex_en:"I'm taking today off school."},
+          n4a_byouin:{w:"病院",r:"びょういん",pos:"名詞 noun",zh:"醫院",en:"hospital; clinic",exJp:"病院は 駅の 前に あります。",ex_zh:"醫院在車站前面。",ex_en:"The clinic is in front of the station."},
+          n4a_isha:{w:"お医者さん",r:"おいしゃさん",pos:"名詞 noun",zh:"醫生",en:"doctor",exJp:"お医者さんに 相談しました。",ex_zh:"我找醫生商量了。",ex_en:"I talked to the doctor."},
+          n4a_kaze:{w:"かぜ（風邪）",r:"かぜ",pos:"名詞 noun",zh:"感冒",en:"a cold",exJp:"かぜを ひきました。",ex_zh:"我感冒了。",ex_en:"I caught a cold."},
+          n4a_yukkuri:{w:"ゆっくり",r:"ゆっくり",pos:"副詞 adverb",zh:"慢慢地；好好地",en:"slowly; at ease",exJp:"週末は ゆっくり 休みます。",ex_zh:"週末好好休息。",ex_en:"I'll take it easy at the weekend."},
+          n4a_arubaito:{w:"アルバイト",r:"アルバイト",pos:"名詞 noun",zh:"打工",en:"part-time job",exJp:"コンビニで アルバイトを します。",ex_zh:"在便利商店打工。",ex_en:"I work part-time at a convenience store."},
+          n4a_sagaru:{w:"下がります",r:"さがります",pos:"動詞 verb",zh:"下降；（燒）退",en:"to go down",exJp:"熱が 下がりました。",ex_zh:"燒退了。",ex_en:"My fever has gone down."},
+          n4a_kusuri:{w:"薬",r:"くすり",pos:"名詞 noun",zh:"藥",en:"medicine",exJp:"この 薬を 飲んで ください。",ex_zh:"請吃這個藥。",ex_en:"Please take this medicine."},
+          n4a_nigai:{w:"苦い",r:"にがい",pos:"い形容詞 i-adjective",zh:"苦",en:"bitter",exJp:"この コーヒーは 苦いです。",ex_zh:"這杯咖啡很苦。",ex_en:"This coffee is bitter."},
+          n4a_genki:{w:"元気",r:"げんき",pos:"な形容詞 na-adjective",zh:"健康；有精神",en:"well; energetic",exJp:"祖母は とても 元気です。",ex_zh:"我奶奶非常健康。",ex_en:"My grandmother is very healthy."}
+        },
+        paragraphs:[
+          [T("先週","せんしゅう","n4a_senshuu"),T("の"),T("月曜日","げつようび"),T("、"),T("朝","あさ"),T("から"),T("頭","あたま","n4a_atama"),T("が"),T("痛くて","いたくて","n4a_itai"),T("、"),T("熱","ねつ","n4a_netsu"),T("も"),T("ありました"),T("。"),T("大学","だいがく"),T("を"),T("休んで","やすんで","n4a_yasumu"),T("、"),T("近く","ちかく"),T("の"),T("病院","びょういん","n4a_byouin"),T("へ"),T("行きました","いきました"),T("。")],
+          [T("お医者さん","おいしゃさん","n4a_isha"),T("は"),T("「かぜ","","n4a_kaze"),T("です"),T("ね"),T("。"),T("三日","みっか"),T("ぐらい"),T("ゆっくり","","n4a_yukkuri"),T("休んだ ほうが いいです","やすんだ ほうが いいです","","hougaii"),T("よ"),T("」"),T("と"),T("言いました","いいました"),T("。"),T("私","わたし"),T("は"),T("「アルバイト","","n4a_arubaito"),T("に"),T("行っても いいですか","いっても いいですか"),T("」"),T("と"),T("聞きました","ききました"),T("。"),T("お医者さん","おいしゃさん"),T("は"),T("「熱","ねつ"),T("が"),T("下がる","さがる","n4a_sagaru"),T("まで"),T("、"),T("行っては いけません","いっては いけません","","tehaikenai"),T("」"),T("と"),T("言いました","いいました"),T("。")],
+          [T("薬","くすり","n4a_kusuri"),T("を"),T("もらって"),T("、"),T("うち"),T("へ"),T("帰りました","かえりました"),T("。"),T("この"),T("薬","くすり"),T("は"),T("一日","いちにち"),T("に"),T("三回","さんかい"),T("、"),T("ご飯","ごはん"),T("の"),T("後","あと"),T("で"),T("飲まなければ なりません","のまなければ なりません","","nakereba"),T("。"),T("苦い","にがい","n4a_nigai"),T("ので","","","node"),T("、"),T("あまり"),T("好き","すき"),T("じゃ"),T("ありません"),T("が"),T("、"),T("早く","はやく"),T("元気","げんき","n4a_genki"),T("に"),T("なりたいです"),T("。")]
+        ],
+        quiz:[
+          {q:"この人は どうして 病院へ 行きましたか。",opts:["頭が 痛くて、熱も ありましたから", "薬が ほしかったですから", "アルバイトを 休みたかったですから"],ans:0,why_zh:"第一段寫早上開始頭痛、還發燒，所以去了醫院。",why_en:"The first paragraph says she had a headache from the morning and a fever, so she went to the clinic."},
+          {q:"お医者さんは 何と 言いましたか。",opts:["すぐ アルバイトに 行っても いいです", "三日ぐらい ゆっくり 休んだ ほうが いいです", "毎日 お風呂に 入らなければ なりません"],ans:1,why_zh:"醫生說「三日ぐらい ゆっくり 休んだ ほうが いいですよ」。",why_en:"The doctor said 三日ぐらい ゆっくり 休んだ ほうが いいですよ — rest for about three days."},
+          {q:"薬は いつ 飲みますか。",opts:["朝だけ 飲みます", "ご飯の 前に 一日 二回 飲みます", "ご飯の 後で 一日 三回 飲みます"],ans:2,why_zh:"文中寫「一日に 三回、ご飯の 後で 飲まなければ なりません」。",why_en:"The text says 一日に 三回、ご飯の 後で — three times a day after meals."},
+          {q:"この人は どうして 苦い 薬を 飲みますか。",opts:["早く 元気に なりたいですから", "薬が 好きですから", "アルバイトに 行かなければ なりませんから"],ans:0,why_zh:"她說藥很苦、不太喜歡，但「早く 元気に なりたいです」。把前後句連起來，就是為了早點好起來才吃藥。",why_en:"She says the medicine is bitter and she doesn't like it, but 早く 元気に なりたいです. Put the clauses together: she takes it to get well soon."}
+        ]
+      },
+      {
+        id:"n4b", level:"n4", img:"assets/n4-2.webp", accent:"var(--orange-ink)", accentT:"var(--orange-t)",
+        titleJp:"アルバイトを 始めました", t_zh:"開始打工了", t_en:"My New Part-time Job",
+        theme_zh:"熊本日常 · 打工", theme_en:"Kumamoto life · Part-time work",
+        intro_zh:"在車站前的麵包店開始打工。這篇學「可以〜」「一邊〜一邊〜」「變得會〜」和「會〜」。",
+        intro_en:"A new part-time job at the bakery by the station. Learn 'may', 'while doing', 'have come to' and 'can'.",
+        minutes:4, grammarIds:["temoii", "nagara", "younininaru", "kotogadekiru"],
+        vocab:{
+          n4b_sengetsu:{w:"先月",r:"せんげつ",pos:"名詞 noun",zh:"上個月",en:"last month",exJp:"先月、熊本に 来ました。",ex_zh:"我上個月來到熊本。",ex_en:"I came to Kumamoto last month."},
+          n4b_panya:{w:"パン屋",r:"パンや",pos:"名詞 noun",zh:"麵包店",en:"bakery",exJp:"パン屋で パンを 買います。",ex_zh:"在麵包店買麵包。",ex_en:"I buy bread at the bakery."},
+          n4b_tenchou:{w:"店長",r:"てんちょう",pos:"名詞 noun",zh:"店長",en:"store manager",exJp:"店長は とても 忙しいです。",ex_zh:"店長非常忙。",ex_en:"The manager is very busy."},
+          n4b_yasashii:{w:"優しい",r:"やさしい",pos:"い形容詞 i-adjective",zh:"溫柔；親切",en:"kind; gentle",exJp:"姉は 優しい 人です。",ex_zh:"我姊姊是個溫柔的人。",ex_en:"My older sister is a kind person."},
+          n4b_saisho:{w:"最初",r:"さいしょ",pos:"名詞 noun",zh:"一開始；最初",en:"at first; the first",exJp:"最初は 難しかったです。",ex_zh:"一開始很難。",ex_en:"It was hard at first."},
+          n4b_shigoto:{w:"仕事",r:"しごと",pos:"名詞 noun",zh:"工作",en:"work; job",exJp:"父の 仕事は 先生です。",ex_zh:"我爸爸的工作是老師。",ex_en:"My father works as a teacher."},
+          n4b_naraberu:{w:"並べます",r:"ならべます",pos:"動詞 verb",zh:"排列；擺放",en:"to line up; to set out",exJp:"机の 上に 本を 並べます。",ex_zh:"把書排在桌上。",ex_en:"I line up the books on the desk."},
+          n4b_okyaku:{w:"お客さん",r:"おきゃくさん",pos:"名詞 noun",zh:"客人；顧客",en:"customer; guest",exJp:"お客さんが たくさん 来ました。",ex_zh:"來了很多客人。",ex_en:"Lots of customers came."},
+          n4b_hayai:{w:"速い",r:"はやい",pos:"い形容詞 i-adjective",zh:"快（速度）",en:"fast",exJp:"新幹線は 速いです。",ex_zh:"新幹線很快。",ex_en:"The bullet train is fast."},
+          n4b_shuumatsu:{w:"週末",r:"しゅうまつ",pos:"名詞 noun",zh:"週末",en:"weekend",exJp:"週末は 何を しますか。",ex_zh:"週末做什麼？",ex_en:"What do you do at the weekend?"},
+          n4b_reji:{w:"レジ",r:"レジ",pos:"名詞 noun",zh:"收銀台；收銀機",en:"cash register; checkout",exJp:"レジで お金を 払います。",ex_zh:"在收銀台付錢。",ex_en:"You pay at the checkout."},
+          n4b_nokoru:{w:"残ります",r:"のこります",pos:"動詞 verb",zh:"剩下",en:"to be left over",exJp:"ケーキが 一つ 残りました。",ex_zh:"剩下一個蛋糕。",ex_en:"There is one cake left."}
+        },
+        paragraphs:[
+          [T("先月","せんげつ","n4b_sengetsu"),T("から"),T("駅","えき"),T("の"),T("前","まえ"),T("の"),T("パン屋","パンや","n4b_panya"),T("で"),T("アルバイト"),T("を"),T("して います"),T("。"),T("店長","てんちょう","n4b_tenchou"),T("は"),T("優しい","やさしい","n4b_yasashii"),T("人","ひと"),T("で"),T("、"),T("最初","さいしょ","n4b_saisho"),T("の"),T("日","ひ"),T("に"),T("「わからない"),T("こと"),T("は"),T("何でも","なんでも"),T("聞いても いいです","きいても いいです","","temoii"),T("よ"),T("」"),T("と"),T("言いました","いいました"),T("。")],
+          [T("仕事","しごと","n4b_shigoto"),T("は"),T("朝","あさ"),T("七時","しちじ"),T("から"),T("十一時","じゅういちじ"),T("まで"),T("です"),T("。"),T("パン"),T("を"),T("並べながら","ならべながら","n4b_naraberu","nagara"),T("、"),T("お客さん","おきゃくさん","n4b_okyaku"),T("に"),T("「いらっしゃいませ"),T("」"),T("と"),T("言います","いいます"),T("。"),T("最初","さいしょ"),T("は"),T("お客さん","おきゃくさん"),T("の"),T("日本語","にほんご"),T("が"),T("速くて","はやくて","n4b_hayai"),T("、"),T("よく"),T("わかりませんでした"),T("が"),T("、"),T("今","いま"),T("は"),T("少し","すこし"),T("わかるように なりました","","","younininaru"),T("。")],
+          [T("週末","しゅうまつ","n4b_shuumatsu"),T("は"),T("レジ","","n4b_reji"),T("も"),T("使う ことが できます","つかう ことが できます","","kotogadekiru"),T("。"),T("仕事","しごと"),T("の"),T("後","あと"),T("で"),T("、"),T("残った","のこった","n4b_nokoru"),T("パン"),T("を"),T("もらう ことが できる","","","kotogadekiru"),T("ので"),T("、"),T("うれしいです"),T("。")]
+        ],
+        quiz:[
+          {q:"この人は どこで アルバイトを して いますか。",opts:["駅の 前の パン屋", "大学の 食堂", "コンビニ"],ans:0,why_zh:"第一段寫「駅の 前の パン屋で アルバイトを して います」。",why_en:"The first paragraph says 駅の 前の パン屋 — the bakery in front of the station."},
+          {q:"仕事は 何時から 何時までですか。",opts:["七時から 十一時まで", "九時から 五時まで", "十一時から 七時まで"],ans:0,why_zh:"第二段寫「朝 七時から 十一時まで」。",why_en:"The second paragraph says 朝 七時から 十一時まで — from seven to eleven in the morning."},
+          {q:"今、この人は お客さんの 日本語が わかりますか。",opts:["全然 わかりません", "少し わかるように なりました", "全部 わかります"],ans:1,why_zh:"一開始聽不太懂，現在「少し わかるように なりました」。",why_en:"At first she couldn't follow; now 少し わかるように なりました — she has come to understand a little."},
+          {q:"店長の 言葉から、店長は どんな 人だと わかりますか。",opts:["新しい 人を 助けて くれる 人", "厳しくて こわい 人", "あまり 話さない 人"],ans:0,why_zh:"店長第一天就說「不懂的事什麼都可以問」，可以看出他願意幫助新人。這題要從店長說的話推想。",why_en:"On her first day the manager said she could ask anything she didn't understand, so the manager is someone who helps newcomers. Infer it from what the manager said."}
+        ]
+      },
+      {
+        id:"n4c", level:"n4", img:"assets/n4-3.webp", accent:"var(--teal-ink)", accentT:"var(--teal-t)",
+        titleJp:"阿蘇へ 行きました", t_zh:"去阿蘇玩", t_en:"A Trip to Aso",
+        theme_zh:"熊本日常 · 旅行", theme_en:"Kumamoto life · Travel",
+        intro_zh:"第一次去阿蘇：草原上的牛、冒煙的火山口和牛奶霜淇淋。這篇學經驗「〜た ことが あります」和樣子「〜そうです」。",
+        intro_en:"A first trip to Aso: cows on the grassland, a smoking crater and milk soft-serve. Learn 'have done' and 'looks like'.",
+        minutes:4, grammarIds:["takotogaaru", "tari", "sou", "toki"],
+        vocab:{
+          n4c_natsuyasumi:{w:"夏休み",r:"なつやすみ",pos:"名詞 noun",zh:"暑假",en:"summer holidays",exJp:"夏休みに 海へ 行きました。",ex_zh:"暑假去了海邊。",ex_en:"I went to the sea in the summer holidays."},
+          n4c_aso:{w:"阿蘇",r:"あそ",pos:"名詞 noun",zh:"阿蘇（熊本的火山地區）",en:"Aso (a volcanic area in Kumamoto)",exJp:"阿蘇は 大きい 火山です。",ex_zh:"阿蘇是一座大火山。",ex_en:"Aso is a large volcano."},
+          n4c_yuumei:{w:"有名",r:"ゆうめい",pos:"な形容詞 na-adjective",zh:"有名",en:"famous",exJp:"熊本城は 有名です。",ex_zh:"熊本城很有名。",ex_en:"Kumamoto Castle is famous."},
+          n4c_ichido:{w:"一度",r:"いちど",pos:"名詞 noun",zh:"一次",en:"once",exJp:"一度 日本へ 行きたいです。",ex_zh:"想去一次日本。",ex_en:"I'd like to go to Japan once."},
+          n4c_hiroi:{w:"広い",r:"ひろい",pos:"い形容詞 i-adjective",zh:"寬廣",en:"wide; spacious",exJp:"この 公園は 広いです。",ex_zh:"這座公園很大。",ex_en:"This park is spacious."},
+          n4c_sougen:{w:"草原",r:"そうげん",pos:"名詞 noun",zh:"草原",en:"grassland",exJp:"草原で 馬が 走って います。",ex_zh:"馬在草原上奔跑。",ex_en:"Horses are running on the grassland."},
+          n4c_mieru:{w:"見えます",r:"みえます",pos:"動詞 verb",zh:"看得見",en:"can be seen",exJp:"窓から 山が 見えます。",ex_zh:"從窗戶看得到山。",ex_en:"You can see the mountains from the window."},
+          n4c_ushi:{w:"牛",r:"うし",pos:"名詞 noun",zh:"牛",en:"cow",exJp:"牛が 草を 食べて います。",ex_zh:"牛在吃草。",ex_en:"A cow is eating grass."},
+          n4c_kimochi:{w:"気持ち",r:"きもち",pos:"名詞 noun",zh:"心情；感覺",en:"feeling",exJp:"温泉は 気持ちが いいです。",ex_zh:"泡溫泉很舒服。",ex_en:"Hot springs feel good."},
+          n4c_tsuku:{w:"着きます",r:"つきます",pos:"動詞 verb",zh:"到達",en:"to arrive",exJp:"駅に 着きました。",ex_zh:"到車站了。",ex_en:"I arrived at the station."},
+          n4c_kakou:{w:"火口",r:"かこう",pos:"名詞 noun",zh:"火山口",en:"crater",exJp:"火口は とても 大きいです。",ex_zh:"火山口非常大。",ex_en:"The crater is very large."},
+          n4c_kemuri:{w:"煙",r:"けむり",pos:"名詞 noun",zh:"煙",en:"smoke",exJp:"煙が 出て います。",ex_zh:"冒著煙。",ex_en:"Smoke is coming out."},
+          n4c_kaeri:{w:"帰り",r:"かえり",pos:"名詞 noun",zh:"回程",en:"the way back",exJp:"帰りに スーパーへ 寄りました。",ex_zh:"回程順路去了超市。",ex_en:"I stopped at the supermarket on the way back."},
+          n4c_soft:{w:"ソフトクリーム",r:"ソフトクリーム",pos:"名詞 noun",zh:"霜淇淋",en:"soft-serve ice cream",exJp:"ソフトクリームは 冷たくて おいしいです。",ex_zh:"霜淇淋冰冰涼涼的很好吃。",ex_en:"Soft-serve is cold and delicious."}
+        },
+        paragraphs:[
+          [T("夏休み","なつやすみ","n4c_natsuyasumi"),T("に"),T("、"),T("友だち","ともだち"),T("と"),T("阿蘇","あそ","n4c_aso"),T("へ"),T("行きました","いきました"),T("。"),T("阿蘇","あそ"),T("は"),T("熊本","くまもと"),T("の"),T("有名な","ゆうめいな","n4c_yuumei"),T("山","やま"),T("です"),T("。"),T("私","わたし"),T("は"),T("一度も","いちども","n4c_ichido"),T("行った ことが ありませんでした","いった ことが ありませんでした","","takotogaaru"),T("。")],
+          [T("バス"),T("の"),T("窓","まど"),T("から"),T("広い","ひろい","n4c_hiroi"),T("草原","そうげん","n4c_sougen"),T("が"),T("見えました","みえました","n4c_mieru"),T("。"),T("牛","うし","n4c_ushi"),T("が"),T("たくさん"),T("いて"),T("、"),T("草","くさ"),T("を"),T("食べたり","たべたり","","tari"),T("寝たり して いました","ねたり して いました","","tari"),T("。"),T("とても"),T("気持ち","きもち","n4c_kimochi"),T("が"),T("よさそうでした","","","sou"),T("。")],
+          [T("山","やま"),T("の"),T("上","うえ"),T("に"),T("着いた","ついた","n4c_tsuku"),T("とき","","","toki"),T("、"),T("少し","すこし"),T("寒かったです","さむかったです"),T("。"),T("火口","かこう","n4c_kakou"),T("から"),T("白い","しろい"),T("煙","けむり","n4c_kemuri"),T("が"),T("出て いました","でて いました"),T("。"),T("帰り","かえり","n4c_kaeri"),T("に"),T("、"),T("牛乳","ぎゅうにゅう"),T("の"),T("ソフトクリーム","","n4c_soft"),T("を"),T("食べました","たべました"),T("。"),T("友だち","ともだち"),T("は"),T("「また"),T("来たい","きたい"),T("ね"),T("」"),T("と"),T("言いました","いいました"),T("。")]
+        ],
+        quiz:[
+          {q:"阿蘇は どんな ところですか。",opts:["熊本の 有名な 山", "熊本の 大きい 駅", "福岡の 海"],ans:0,why_zh:"第一段寫「阿蘇は 熊本の 有名な 山です」。",why_en:"The first paragraph says 阿蘇は 熊本の 有名な 山です."},
+          {q:"バスの 窓から 何が 見えましたか。",opts:["海と 船", "広い 草原と 牛", "高い ビル"],ans:1,why_zh:"第二段寫看到廣闊的草原，還有很多牛。",why_en:"The second paragraph mentions a wide grassland and lots of cows."},
+          {q:"山の 上は どうでしたか。",opts:["とても 暑かったです", "少し 寒かったです", "雨が 降って いました"],ans:1,why_zh:"第三段寫「着いた とき、少し 寒かったです」。",why_en:"The third paragraph says it was a little cold when they arrived."},
+          {q:"友だちは この 旅行を どう 思いましたか。",opts:["楽しかった", "つまらなかった", "寒くて いやだった"],ans:0,why_zh:"朋友說「また 来たいね」（還想再來），可以看出覺得很好玩。這題要從說的話推想心情。",why_en:"Her friend said また 来たいね ('let's come again'), so the trip was fun. Infer the feeling from what was said."}
+        ]
+      },
+      {
+        id:"n4d", level:"n4", img:"assets/n4-4.webp", accent:"var(--plum-ink)", accentT:"var(--plum-t)",
+        titleJp:"日本語の 授業", t_zh:"日語課", t_en:"Japanese Class",
+        theme_zh:"熊本日常 · 上課", theme_en:"Kumamoto life · Class",
+        intro_zh:"老師在課堂上教熊本方言，「とっとっと？」到底是什麼意思？這篇學「我認為〜」「容易／不容易〜」和「〜之後再〜」。",
+        intro_en:"The teacher brings Kumamoto dialect into class. What does とっとっと？ mean? Learn 'I think', 'easy / hard to' and 'after doing'.",
+        minutes:4, grammarIds:["kureru", "tomoimasu", "yasui", "tekara"],
+        vocab:{
+          n4d_kayoubi:{w:"火曜日",r:"かようび",pos:"名詞 noun",zh:"星期二",en:"Tuesday",exJp:"火曜日は 授業が 多いです。",ex_zh:"星期二課很多。",ex_en:"I have lots of classes on Tuesdays."},
+          n4d_gogo:{w:"午後",r:"ごご",pos:"名詞 noun",zh:"下午",en:"afternoon",exJp:"午後 三時に 会いましょう。",ex_zh:"下午三點見吧。",ex_en:"Let's meet at three in the afternoon."},
+          n4d_jugyou:{w:"授業",r:"じゅぎょう",pos:"名詞 noun",zh:"課",en:"class; lesson",exJp:"授業は 九時に 始まります。",ex_zh:"課九點開始。",ex_en:"Class starts at nine."},
+          n4d_shusshin:{w:"出身",r:"しゅっしん",pos:"名詞 noun",zh:"出身；來自",en:"hometown; (be) from",exJp:"私は 台湾の 出身です。",ex_zh:"我來自台灣。",ex_en:"I'm from Taiwan."},
+          n4d_kumamotoben:{w:"熊本弁",r:"くまもとべん",pos:"名詞 noun",zh:"熊本方言",en:"Kumamoto dialect",exJp:"熊本弁は おもしろいです。",ex_zh:"熊本方言很有趣。",ex_en:"Kumamoto dialect is fun."},
+          n4d_imi:{w:"意味",r:"いみ",pos:"名詞 noun",zh:"意思",en:"meaning",exJp:"この 言葉の 意味が わかりません。",ex_zh:"我不懂這個詞的意思。",ex_en:"I don't know what this word means."},
+          n4d_tori:{w:"鳥",r:"とり",pos:"名詞 noun",zh:"鳥",en:"bird",exJp:"木の 上に 鳥が います。",ex_zh:"樹上有鳥。",ex_en:"There is a bird in the tree."},
+          n4d_seikai:{w:"正解",r:"せいかい",pos:"名詞 noun",zh:"正確答案",en:"correct answer",exJp:"正解は 三番です。",ex_zh:"正確答案是第三個。",ex_en:"The correct answer is number three."},
+          n4d_seki:{w:"席",r:"せき",pos:"名詞 noun",zh:"座位",en:"seat",exJp:"この 席は 空いて いますか。",ex_zh:"這個位子有人坐嗎？",ex_en:"Is this seat free?"},
+          n4d_setsumei:{w:"説明",r:"せつめい",pos:"名詞 noun",zh:"說明",en:"explanation",exJp:"先生の 説明を 聞きます。",ex_zh:"聽老師的說明。",ex_en:"I listen to the teacher's explanation."},
+          n4d_kanji:{w:"漢字",r:"かんじ",pos:"名詞 noun",zh:"漢字",en:"kanji",exJp:"漢字を 書く 練習を します。",ex_zh:"練習寫漢字。",ex_en:"I practise writing kanji."},
+          n4d_oboeru:{w:"覚えます",r:"おぼえます",pos:"動詞 verb",zh:"記住",en:"to memorize; to remember",exJp:"新しい 単語を 覚えます。",ex_zh:"背新單字。",ex_en:"I memorize new words."},
+          n4d_owaru:{w:"終わります",r:"おわります",pos:"動詞 verb",zh:"結束",en:"to end",exJp:"仕事が 終わりました。",ex_zh:"工作結束了。",ex_en:"Work is over."},
+          n4d_fukushuu:{w:"復習",r:"ふくしゅう",pos:"名詞 noun",zh:"複習",en:"review",exJp:"毎晩 復習します。",ex_zh:"每天晚上複習。",ex_en:"I review every evening."}
+        },
+        paragraphs:[
+          [T("毎週","まいしゅう"),T("火曜日","かようび","n4d_kayoubi"),T("の"),T("午後","ごご","n4d_gogo"),T("、"),T("大学","だいがく"),T("で"),T("日本語","にほんご"),T("の"),T("授業","じゅぎょう","n4d_jugyou"),T("が"),T("あります"),T("。"),T("先生","せんせい"),T("は"),T("熊本","くまもと"),T("の"),T("出身","しゅっしん","n4d_shusshin"),T("で"),T("、"),T("ときどき"),T("熊本弁","くまもとべん","n4d_kumamotoben"),T("を"),T("教えて くれます","おしえて くれます","","kureru"),T("。")],
+          [T("先週","せんしゅう"),T("、"),T("先生","せんせい"),T("は"),T("「熊本弁","くまもとべん"),T("の"),T("『とっとっと？』"),T("は"),T("どんな"),T("意味","いみ","n4d_imi"),T("だと 思いますか","だと おもいますか","","tomoimasu"),T("」"),T("と"),T("聞きました","ききました"),T("。"),T("私","わたし"),T("は"),T("鳥","とり","n4d_tori"),T("の"),T("名前","なまえ"),T("だと 思いました","だと おもいました","","tomoimasu"),T("が"),T("、"),T("正解","せいかい","n4d_seikai"),T("は"),T("「（"),T("席","せき","n4d_seki"),T("を）"),T("取って いるの","とって いるの"),T("？」"),T("と"),T("いう"),T("意味","いみ"),T("でした"),T("。")],
+          [T("先生","せんせい"),T("の"),T("説明","せつめい","n4d_setsumei"),T("は"),T("とても"),T("わかりやすいです","","","yasui"),T("。"),T("でも、"),T("漢字","かんじ","n4d_kanji"),T("は"),T("まだ"),T("覚えにくいです","おぼえにくいです","n4d_oboeru","yasui"),T("。"),T("授業","じゅぎょう"),T("が"),T("終わってから","おわってから","n4d_owaru","tekara"),T("、"),T("図書館","としょかん"),T("で"),T("一時間","いちじかん"),T("ぐらい"),T("復習","ふくしゅう","n4d_fukushuu"),T("して います"),T("。")]
+        ],
+        quiz:[
+          {q:"日本語の 授業は いつですか。",opts:["毎週 火曜日の 午後", "毎日 朝", "週末"],ans:0,why_zh:"第一段寫「毎週 火曜日の 午後」。",why_en:"The first paragraph says 毎週 火曜日の 午後 — Tuesday afternoons."},
+          {q:"「とっとっと？」は どんな 意味でしたか。",opts:["鳥の 名前", "「（席を）取って いるの？」", "「とても 高い」"],ans:1,why_zh:"正確答案是「（席を）取って いるの？」（這個位子有人佔了嗎？）。「鳥の名前」是她自己猜錯的答案。",why_en:"The answer was （席を）取って いるの？ — 'Is this seat taken?' The bird's name was her own wrong guess."},
+          {q:"授業が 終わってから、この人は 何を しますか。",opts:["図書館で 復習します", "アルバイトに 行きます", "先生と 話します"],ans:0,why_zh:"最後一句寫下課後在圖書館複習一個小時左右。",why_en:"The last sentence says she reviews in the library for about an hour after class."},
+          {q:"この人に とって、何が 難しいですか。",opts:["先生の 説明", "漢字を 覚える こと", "図書館へ 行く こと"],ans:1,why_zh:"文中說「漢字は まだ 覚えにくいです」，「〜にくい」就是不容易。老師的說明反而「わかりやすい」（很好懂）。",why_en:"She says 漢字は まだ 覚えにくいです — 〜にくい means hard to do. The teacher's explanations, by contrast, are わかりやすい (easy to follow)."}
+        ]
+      },
+      {
+        id:"n4e", level:"n4", img:"assets/n4-5.webp", accent:"var(--coral-ink)", accentT:"var(--coral-t)",
+        titleJp:"夏祭りの 夜", t_zh:"夏日祭典之夜", t_en:"Summer Festival Night",
+        theme_zh:"熊本日常 · 祭典", theme_en:"Kumamoto life · Festival",
+        intro_zh:"第一次穿浴衣去神社的夏日祭典，人太多和朋友走散了。這篇學「不小心〜了」「如果／〜之後」和「打算〜」。",
+        intro_en:"A first time in a yukata at the shrine's summer festival — and getting lost in the crowd. Learn 'ended up', 'if / when' and 'plan to'.",
+        minutes:4, grammarIds:["kureru", "teshimau", "tara", "tsumori"],
+        vocab:{
+          n4e_kinjo:{w:"近所",r:"きんじょ",pos:"名詞 noun",zh:"附近；鄰近一帶",en:"neighbourhood",exJp:"近所に 公園が あります。",ex_zh:"附近有公園。",ex_en:"There is a park in my neighbourhood."},
+          n4e_jinja:{w:"神社",r:"じんじゃ",pos:"名詞 noun",zh:"神社",en:"shrine",exJp:"お正月に 神社へ 行きます。",ex_zh:"過年時去神社。",ex_en:"I go to a shrine at New Year."},
+          n4e_matsuri:{w:"夏祭り",r:"なつまつり",pos:"名詞 noun",zh:"夏日祭典",en:"summer festival",exJp:"夏祭りで 花火を 見ました。",ex_zh:"在夏日祭典看了煙火。",ex_en:"I watched fireworks at the summer festival."},
+          n4e_yukata:{w:"ゆかた（浴衣）",r:"ゆかた",pos:"名詞 noun",zh:"浴衣",en:"yukata (light summer kimono)",exJp:"ゆかたを 着て 出かけます。",ex_zh:"穿浴衣出門。",ex_en:"I go out wearing a yukata."},
+          n4e_kasu:{w:"貸します",r:"かします",pos:"動詞 verb",zh:"借（給別人）",en:"to lend",exJp:"友だちに 本を 貸しました。",ex_zh:"把書借給朋友。",ex_en:"I lent a book to a friend."},
+          n4e_hajimete:{w:"初めて",r:"はじめて",pos:"副詞 adverb",zh:"第一次",en:"for the first time",exJp:"初めて すしを 食べました。",ex_zh:"第一次吃壽司。",ex_en:"I ate sushi for the first time."},
+          n4e_kiru:{w:"着ます",r:"きます",pos:"動詞 verb",zh:"穿（上衣、和服）",en:"to wear (on the body)",exJp:"コートを 着ます。",ex_zh:"穿大衣。",ex_en:"I put on a coat."},
+          n4e_yatai:{w:"屋台",r:"やたい",pos:"名詞 noun",zh:"路邊攤",en:"food stall",exJp:"屋台で やきそばを 買います。",ex_zh:"在攤子買炒麵。",ex_en:"I buy yakisoba at a stall."},
+          n4e_takoyaki:{w:"たこ焼き",r:"たこやき",pos:"名詞 noun",zh:"章魚燒",en:"takoyaki",exJp:"たこ焼きは 熱いです。",ex_zh:"章魚燒很燙。",ex_en:"Takoyaki is hot."},
+          n4e_hagureru:{w:"はぐれます",r:"はぐれます",pos:"動詞 verb",zh:"走散",en:"to get separated",exJp:"人が 多くて、母と はぐれました。",ex_zh:"人太多，和媽媽走散了。",ex_en:"It was crowded and I got separated from my mother."},
+          n4e_keitai:{w:"携帯",r:"けいたい",pos:"名詞 noun",zh:"手機",en:"mobile phone",exJp:"携帯を 忘れました。",ex_zh:"忘了帶手機。",ex_en:"I forgot my phone."},
+          n4e_hanabi:{w:"花火",r:"はなび",pos:"名詞 noun",zh:"煙火",en:"fireworks",exJp:"川の 上で 花火が 上がります。",ex_zh:"煙火在河的上空綻放。",ex_en:"Fireworks go up over the river."},
+          n4e_rainen:{w:"来年",r:"らいねん",pos:"名詞 noun",zh:"明年",en:"next year",exJp:"来年 日本へ 留学します。",ex_zh:"明年去日本留學。",ex_en:"Next year I'll study in Japan."},
+          n4e_kondo:{w:"今度",r:"こんど",pos:"名詞 noun",zh:"下次",en:"next time",exJp:"今度 いっしょに 行きましょう。",ex_zh:"下次一起去吧。",ex_en:"Let's go together next time."},
+          n4e_jibun:{w:"自分",r:"じぶん",pos:"名詞 noun",zh:"自己",en:"oneself",exJp:"自分で 料理を 作ります。",ex_zh:"自己做菜。",ex_en:"I cook for myself."}
+        },
+        paragraphs:[
+          [T("八月","はちがつ"),T("の"),T("土曜日","どようび"),T("、"),T("近所","きんじょ","n4e_kinjo"),T("の"),T("神社","じんじゃ","n4e_jinja"),T("で"),T("夏祭り","なつまつり","n4e_matsuri"),T("が"),T("ありました"),T("。"),T("友だち","ともだち"),T("が"),T("ゆかた","","n4e_yukata"),T("を"),T("貸して くれた","かして くれた","n4e_kasu","kureru"),T("ので"),T("、"),T("初めて","はじめて","n4e_hajimete"),T("ゆかた"),T("を"),T("着て","きて","n4e_kiru"),T("行きました","いきました"),T("。")],
+          [T("屋台","やたい","n4e_yatai"),T("で"),T("たこ焼き","たこやき","n4e_takoyaki"),T("を"),T("買いました","かいました"),T("。"),T("人","ひと"),T("が"),T("多くて","おおくて"),T("、"),T("友だち","ともだち"),T("と"),T("はぐれて しまいました","","n4e_hagureru","teshimau"),T("。"),T("携帯","けいたい","n4e_keitai"),T("で"),T("電話したら","でんわしたら","","tara"),T("、"),T("友だち","ともだち"),T("は"),T("すぐ"),T("来て くれました","きて くれました","","kureru"),T("。")],
+          [T("最後","さいご"),T("に"),T("、"),T("花火","はなび","n4e_hanabi"),T("を"),T("見ました","みました"),T("。"),T("とても"),T("きれいでした"),T("。"),T("来年","らいねん","n4e_rainen"),T("も"),T("ゆかた"),T("を"),T("着て","きて"),T("、"),T("祭り","まつり"),T("に"),T("行く つもりです","いく つもりです","","tsumori"),T("。"),T("今度","こんど","n4e_kondo"),T("は"),T("自分","じぶん","n4e_jibun"),T("の"),T("ゆかた"),T("を"),T("買いたいと 思います","かいたいと おもいます"),T("。")]
+        ],
+        quiz:[
+          {q:"夏祭りは どこで ありましたか。",opts:["近所の 神社", "大学", "阿蘇"],ans:0,why_zh:"第一段寫「近所の 神社で 夏祭りが ありました」。",why_en:"The first paragraph says the festival was at a shrine in the neighbourhood."},
+          {q:"この人が 着た ゆかたは だれの ですか。",opts:["自分の", "友だちの", "お店の"],ans:1,why_zh:"文中寫「友だちが ゆかたを 貸して くれた」，所以是朋友借她的。最後一句也說下次想買「自分の ゆかた」。",why_en:"The text says 友だちが ゆかたを 貸して くれた — her friend lent it. The last sentence also says next time she wants her own."},
+          {q:"友だちと はぐれた とき、この人は どう しましたか。",opts:["携帯で 電話しました", "家へ 帰りました", "屋台で 待ちました"],ans:0,why_zh:"第二段寫「携帯で 電話したら、友だちは すぐ 来て くれました」。",why_en:"The second paragraph says she phoned, and her friend came right away."},
+          {q:"来年、この人は 何を したいですか。",opts:["自分の ゆかたを 着て、祭りに 行きたい", "友だちの ゆかたを また 借りたい", "祭りには もう 行きたくない"],ans:0,why_zh:"最後兩句：明年也打算穿浴衣去祭典，下次想買自己的浴衣。兩句合起來就是答案。",why_en:"The last two sentences: she plans to go in a yukata next year, and wants to buy her own next time. Put them together."}
+        ]
       }
     ];
     </script>
@@ -865,7 +1223,7 @@
     var wordbook = load("drw_book", []).filter(function(e){ return e && typeof e === "object" && e.vid && e.w; });
     var progress = load("drw_progress", {});
     var furiOn = load("drw_furi", true);
-    var view = "home", selLevel = "n5", curArticle = null;
+    var view = "home", selLevel = null, curArticle = null;
     var looked = {}, viewedG = {}, quizAns = {}, readEnd = {};
     var saved = load("drw_state", {});
     ARTICLES.forEach(function(a){
@@ -922,7 +1280,17 @@
       "遊びます":"あそびます","行きたいです":"いきたいです","一本":"いっぽん","甘くて":"あまくて","入れました":"いれました","帰って":"かえって","後ろ":"うしろ","買い物":"かいもの","乗ります":"のります","歩いて":"あるいて",
       "読みます":"よみます","聞きます":"ききます","飲みます":"のみます","住みます":"すみます","住んで":"すんで","待ちます":"まちます","帰ります":"かえります",
       "遊んで":"あそんで","行って":"いって","言って":"いって","見て":"みて","入れて":"いれて","来ます":"きます","来て":"きて","歩きます":"あるきます",
-      "安かった":"やすかった","飲みたいです":"のみたいです","入れます":"いれます","泳ぎます":"およぎます","泳いで":"およいで","話します":"はなします","話して":"はなして","起きます":"おきます","笑って":"わらって","食べて":"たべて","食べ":"たべ","土曜日":"どようび","友だち":"ともだち","三人":"さんにん","魚":"さかな"};
+      "安かった":"やすかった","飲みたいです":"のみたいです","入れます":"いれます","泳ぎます":"およぎます",
+      "三十八度":"さんじゅうはちど","三時":"さんじ","三番":"さんばん","一つ":"ひとつ","九時":"くじ","二回":"にかい","五時":"ごじ","何時":"なんじ","全然":"ぜんぜん","写真":"しゃしん",
+      "出かけます":"でかけます","出さなければ":"ださなければ","出て":"でて","台湾":"たいわん","姉":"あね","子ども":"こども","富士山":"ふじさん","熊本城":"くまもとじょう","川":"かわ","店":"みせ",
+      "掃除":"そうじ","手":"て","新幹線":"しんかんせん","旅行":"りょこう","木":"き","机":"つくえ","正月":"しょうがつ","毎晩":"まいばん","毎日":"まいにち","海":"うみ","温泉":"おんせん","火山":"かざん",
+      "無理":"むり","父":"ちち","留学":"りゅうがく","祖母":"そぼ","福岡":"ふくおか","空いて":"あいて","練習":"れんしゅう","自転車":"じてんしゃ","船":"ふね","言葉":"ことば","金":"かね","電話":"でんわ",
+      "馬":"うま","風呂":"ふろ","食堂":"しょくどう","相談":"そうだん","単語":"たんご","勉強":"べんきょう","着た":"きた","着きました":"つきました","入らなければ":"はいらなければ","子":"こ","下がりました":"さがりました","傘":"かさ","泳いで":"およいで","話します":"はなします","話して":"はなして","起きます":"おきます","笑って":"わらって","食べて":"たべて","食べ":"たべ","土曜日":"どようび","友だち":"ともだち","三人":"さんにん","魚":"さかな"};
+    /* single kanji verb / adjective stems, used only when a kanji is followed by hiragana (書きやすい, 降ったら, 楽しかった…).
+       Kanji with more than one common reading (着, 出, 入, 空, 行く/行う…) stay out of this table and get full-word entries above. */
+    var FURI_STEM = {"行":"い","思":"おも","飲":"の","書":"か","食":"た","帰":"かえ","降":"ふ","寝":"ね","使":"つか","聞":"き","待":"ま","読":"よ","話":"はな","終":"お","始":"はじ","覚":"おぼ",
+      "貸":"か","借":"か","忘":"わす","残":"のこ","登":"のぼ","走":"はし","洗":"あら","撮":"と","取":"と","晴":"は","冷":"つめ","暑":"あつ","寒":"さむ","厳":"きび","難":"むずか","楽":"たの",
+      "助":"たす","寄":"よ","払":"はら","教":"おし","多":"おお","会":"あ","休":"やす","乗":"の","見":"み","来":"き","言":"い","買":"か","作":"つく","住":"す","遊":"あそ","歩":"ある","笑":"わら","痛":"いた","苦":"にが","広":"ひろ","速":"はや","早":"はや","優":"やさ","甘":"あま","新":"あたら","小":"ちい","大":"おお","高":"たか","安":"やす","近":"ちか","遠":"とお","重":"おも","白":"しろ","赤":"あか","青":"あお","並":"なら","働":"はたら","泳":"およ"};
     var FURI_DICT = null, FURI_KEYS = null;
     function furiDict(){
       if(FURI_DICT) return;
@@ -944,6 +1312,7 @@
           for(var k = 0; k < FURI_KEYS.length; k++){ if(text.substr(i, FURI_KEYS[k].length) === FURI_KEYS[k]){ hit = FURI_KEYS[k]; break; } }
         }
         if(hit){ out += ruby(hit, FURI_DICT[hit]); i += hit.length; }
+        else if(FURI_STEM[text[i]] && /[\u3041-\u3093]/.test(text.charAt(i + 1)) && !KANJI.test(text.charAt(i - 1) || "")){ out += rubyRaw(text[i], FURI_STEM[text[i]]); i++; }
         else { out += esc(text[i]); i++; }
       }
       return out;
@@ -1018,6 +1387,11 @@
     var LINE_COLOR = {gojuon:"var(--coral-ink)", beginner:"var(--orange-ink)", n5:"var(--teal-ink)", n4:"var(--blue-ink)", n3:"var(--plum-ink)", n2:"var(--ink2)", n1:"var(--ink)"};
     var flapPlayed = false, branchTarget = 0, branchEnd = 0;
     function nextArticle(){ for(var i = 0; i < ARTICLES.length; i++) if(!isDone(ARTICLES[i].id)) return ARTICLES[i]; return null; }
+    function levelArticles(lid){ return ARTICLES.filter(function(a){ return a.level === lid; }); }
+    function homeLevel(){ var n = nextArticle(); return n ? n.level : ARTICLES[ARTICLES.length - 1].level; }
+    var LEVEL_CODE = {beginner:{zh:"初級", en:"BEG"}, n5:{zh:"N5", en:"N5"}, n4:{zh:"N4", en:"N4"}};
+    function levelCode(lid){ var c = LEVEL_CODE[lid]; return c ? c[lang] : lid.toUpperCase(); }
+    function stationNo(a){ var i = levelArticles(a.level).indexOf(a) + 1; return (i < 10 ? "0" : "") + i; }
     function chars(str){ return Array.from ? Array.from(str) : str.split(""); }
     function flapLine(line){
       // CJK: every character is a tile; Latin: tiles grouped by word so lines only break between words
@@ -1029,15 +1403,16 @@
     function levelName(lv){ return lang === "zh" ? lv.zh : lv.en; }
     function levelBodyHtml(){
       var s = S();
-      if(selLevel !== "n5"){
+      var list = levelArticles(selLevel);
+      if(!list.length){
         var lvObj = LEVELS.filter(function(l){ return l.id === selLevel; })[0] || LEVELS[2];
         return '<div class="soon-panel"><img src="assets/mascot-sleep.webp" alt="" width="92" height="92"><div class="big">' + esc(levelName(lvObj)) + " · " + esc(s.soonTitle) + '</div><p>' + esc(s.soonBody) + '</p><button class="nextbtn" id="soon-back" style="max-width:320px;margin:16px auto 0">' + esc(s.soonBack) + "</button></div>";
       }
-      var lead = nextArticle() || ARTICLES[ARTICLES.length - 1];
-      var h = '<ol class="branch" id="branch"><span class="branch-rail" aria-hidden="true"><span class="branch-fill"></span></span>';
-      ARTICLES.forEach(function(a, i){
+      var lead = list.filter(function(a){ return !isDone(a.id); })[0] || list[list.length - 1];
+      var h = '<ol class="branch" id="branch" style="--lc:' + LINE_COLOR[selLevel] + '"><span class="branch-rail" aria-hidden="true"><span class="branch-fill"></span></span>';
+      list.forEach(function(a){
         var cur = a === lead, dn = isDone(a.id), small = a.img.replace(".webp", "-600.webp");
-        h += '<li class="stn' + (cur ? " cur" : "") + (dn ? " done" : "") + '" style="--c:' + a.accent + '"><span class="sdot" aria-hidden="true">' + (dn && !cur ? "✓" : "0" + (i + 1)) + '</span><div class="plate">';
+        h += '<li class="stn' + (cur ? " cur" : "") + (dn ? " done" : "") + '" style="--c:' + a.accent + '"><span class="sdot" aria-hidden="true">' + (dn && !cur ? "✓" : stationNo(a)) + '</span><div class="plate">';
         h += '<img src="' + small + '"' + (cur ? ' srcset="' + small + " 600w, " + a.img + ' 1077w" sizes="(max-width:640px) calc(100vw - 90px), 520px"' : "") + ' alt="' + esc(pick(a, "t")) + '" width="1077" height="758" loading="lazy" decoding="async">';
         h += '<div><div class="tags">' + (cur ? '<span class="here">' + esc(s.here) + "</span>" : "") + (dn ? '<span class="chip done">✓ ' + esc(s.doneBadge) + "</span>" : "") + "</div>";
         h += '<h3 class="jp">' + furify(a.titleJp) + '</h3><div class="zh">' + esc(pick(a, "t")) + "</div>";
@@ -1048,12 +1423,13 @@
       return h + "</ol>";
     }
     function renderHome(){
+      if(!selLevel) selLevel = homeLevel();
       var s = S(), done = ARTICLES.filter(function(a){ return isDone(a.id); }).length, nxt = nextArticle();
       var h = '<section class="hero2"><div class="board"><div class="board-row"><span class="board-k">' + esc(nxt ? s.boardNext : s.boardDone) + "</span>" + (nxt ? '<span class="board-dest jp">' + esc(nxt.titleJp) + '</span><span class="board-zh">' + esc(pick(nxt, "t")) + "</span>" : "") + "</div>";
       h += '<h1 class="flap-h maru"><span class="sr">' + esc(s.heroLines.join(lang === "zh" ? "" : " ")) + '</span><span aria-hidden="true">' + s.heroLines.map(flapLine).join("") + "</span></h1></div>";
       h += '<img class="mascot2" src="assets/mascot.webp" alt="" width="170" height="134" fetchpriority="high">';
       h += '<p class="hero-sub">' + esc(s.heroSub) + "</p>";
-      h += '<div class="hero-cta"><button type="button" class="ticket-btn primary" id="cta-kana">' + esc(s.heroKana.replace(/\s*→$/, "")) + ' <span class="arr" aria-hidden="true">→</span></button><button type="button" class="ticket-btn" id="cta-read">' + esc(done === 0 ? s.heroRead : (nxt ? s.heroContinue.replace("{n}", "0" + (ARTICLES.indexOf(nxt) + 1)).replace("{t}", nxt.titleJp) : s.heroAgain)) + ' <span class="arr" aria-hidden="true">→</span></button></div></section>';
+      h += '<div class="hero-cta"><button type="button" class="ticket-btn primary" id="cta-kana">' + esc(s.heroKana.replace(/\s*→$/, "")) + ' <span class="arr" aria-hidden="true">→</span></button><button type="button" class="ticket-btn" id="cta-read">' + esc(done === 0 ? s.heroRead : (nxt ? s.heroContinue.replace("{n}", levelCode(nxt.level) + " " + stationNo(nxt)).replace("{t}", nxt.titleJp) : s.heroAgain)) + ' <span class="arr" aria-hidden="true">→</span></button></div></section>';
 
       var words = wordbook.length === 1 ? s.ticketWords1 : s.ticketWords.replace("{n}", wordbook.length);
       h += '<section class="route" aria-labelledby="route-h"><div class="route-head"><h2 class="maru" id="route-h">' + esc(s.routeTitle) + "</h2>";
@@ -1092,7 +1468,7 @@
         b.addEventListener("click", function(){ openArticle(b.getAttribute("data-open")); });
       });
       var sb = document.getElementById("soon-back");
-      if(sb) sb.addEventListener("click", function(){ chooseLevel("n5"); var f = document.querySelector('[data-level="n5"]'); if(f) f.focus(); });
+      if(sb) sb.addEventListener("click", function(){ var hl = homeLevel(); chooseLevel(hl); var f = document.querySelector('[data-level="' + hl + '"]'); if(f) f.focus(); });
     }
     /* payoff: the train runs along the line to the chosen stop, then the branch below changes */
     function chooseLevel(lid){
@@ -1196,7 +1572,7 @@
       var a = curArticle, s = S();
       var h = '<button class="backbtn" id="rd-back">' + esc(s.back) + "</button>";
       var ai = ARTICLES.indexOf(a), prevA = ARTICLES[ai - 1], nextA = ARTICLES[ai + 1];
-      h += '<div class="sign" style="--c:' + a.accent + '"><div class="sign-main"><span class="sign-code" aria-label="N5 ' + (ai + 1) + '">N5<b>0' + (ai + 1) + "</b></span>";
+      h += '<div class="sign" style="--c:' + a.accent + '"><div class="sign-main"><span class="sign-code" aria-label="' + esc(levelCode(a.level) + " " + stationNo(a)) + '">' + esc(levelCode(a.level)) + "<b>" + stationNo(a) + "</b></span>";
       h += '<div><h2 class="jp" id="rd-title" tabindex="-1">' + furify(a.titleJp) + '</h2><div class="zh">' + esc(pick(a,"t")) + "</div></div></div>";
       h += '<div class="sign-bar">' + (prevA ? '<button type="button" class="sign-nb" data-goto="' + prevA.id + '"><span><span aria-hidden="true">←</span> <span class="jp">' + esc(prevA.titleJp) + "</span></span><small>" + esc(pick(prevA, "t")) + "</small></button>" : '<button type="button" class="sign-nb" data-gokana><span><span aria-hidden="true">←</span> ' + esc(levelName(LEVELS[0])) + "</span></button>") + (nextA ? '<button type="button" class="sign-nb nx" data-goto="' + nextA.id + '"><span><span class="jp">' + esc(nextA.titleJp) + '</span> <span aria-hidden="true">→</span></span><small>' + esc(pick(nextA, "t")) + "</small></button>" : "<span></span>") + "</div></div>";
       h += '<div class="reader-head"><p>' + esc(pick(a,"intro")) + "</p></div>";
@@ -1209,7 +1585,10 @@
         // group tokens into phrases; a line may only break at the space between phrases
         var out = "", open = false;
         p.forEach(function(t, i){
-          if(i === 0 || spaceBefore(p[i-1], t)){ out += (open ? "</span> " : "") + '<span class="ph">'; open = true; }
+          var sp = i > 0 && spaceBefore(p[i-1], t);
+          // a new phrase starts at a space, after 、。」 and before 「 (no space is added there)
+          var brk = i > 0 && !sp && !/^[、。」）？！]/.test(t.s) && (/[、。」？！]$/.test(p[i-1].s) || /^「/.test(t.s));
+          if(i === 0 || sp || brk){ out += (open ? "</span>" + (sp ? " " : "") : "") + '<span class="ph">'; open = true; }
           out += tokHtml(a, t);
         });
         h += "<p>" + out + (open ? "</span>" : "") + "</p>";
@@ -1455,7 +1834,7 @@
     }
 
     /* ---------- Wiring ---------- */
-    document.getElementById("tab-home").addEventListener("click", function(){ selLevel = "n5"; renderHome(); showView("home"); });
+    document.getElementById("tab-home").addEventListener("click", function(){ selLevel = homeLevel(); renderHome(); showView("home"); });
     document.getElementById("tab-book").addEventListener("click", function(){ renderBook(); showView("book"); });
     function setLang(l){
       if(lang === l) return;
@@ -1468,7 +1847,7 @@
     document.getElementById("lang-zh").addEventListener("click", function(){ setLang("zh"); });
     document.getElementById("lang-en").addEventListener("click", function(){ setLang("en"); });
 
-    document.getElementById("brand").addEventListener("click", function(){ closeSheet(); selLevel = "n5"; renderHome(); showView("home"); });
+    document.getElementById("brand").addEventListener("click", function(){ closeSheet(); selLevel = homeLevel(); renderHome(); showView("home"); });
     function syncTopH(){ var tb = document.querySelector(".topbar"); if(tb) document.documentElement.style.setProperty("--top-h", tb.offsetHeight + "px"); }
     window.addEventListener("resize", syncTopH);
     // mark every Japanese element as Japanese, so screen readers and fonts treat it correctly
@@ -1988,7 +2367,7 @@
     function renderGojuon(){
       var s = S();
       var h = '<button class="backbtn" id="gj-back">' + esc(s.back) + "</button>";
-      h += '<div class="sign" style="--c:var(--coral-ink)"><div class="sign-main"><span class="sign-code" aria-hidden="true">' + (lang === "zh" ? "入門" : "Kana") + '<b>あ</b></span><div><h2 class="maru" id="gj-title" tabindex="-1">' + esc(s.gjTitle) + '</h2></div></div><div class="sign-bar"><span></span><button type="button" class="sign-nb" data-gj-next><span>N5</span> <span aria-hidden="true">→</span></button></div></div>';
+      h += '<div class="sign" style="--c:var(--coral-ink)"><div class="sign-main"><span class="sign-code" aria-hidden="true">' + (lang === "zh" ? "入門" : "Kana") + '<b>あ</b></span><div><h2 class="maru" id="gj-title" tabindex="-1">' + esc(s.gjTitle) + '</h2></div></div><div class="sign-bar"><span></span><button type="button" class="sign-nb nx" data-gj-next><span>' + esc(levelName(LEVELS[1])) + ' <span aria-hidden="true">→</span></span><small class="jp">' + esc(ARTICLES[0].titleJp) + '</small></button></div></div>';
       h += '<div class="reader-head"><p>' + esc(s.gjSub) + "</p></div>";
       h += '<div style="margin-top:16px"><div class="scriptseg" role="group" aria-label="Kana script"><button type="button" id="gj-sh" aria-pressed="' + (kanaScript === "h") + '">' + esc(s.gjHira) + ' <span class="jp">ひらがな</span></button><button type="button" id="gj-sk" aria-pressed="' + (kanaScript === "k") + '">' + esc(s.gjKata) + ' <span class="jp">カタカナ</span></button></div></div>';
       h += '<div id="gj-charts">' + gojuonChartsHtml() + "</div>";
