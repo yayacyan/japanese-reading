@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Station-sign placeholder pictures for articles that have no illustration yet.
+
+    pip install pillow
+    python3 tools/make-placeholders.py
+
+Writes assets/<name>.webp (1077x758) and assets/<name>-600.webp for every entry below.
+Replace both files with a real illustration of the same size whenever one is ready.
+"""
+import os
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FONT = os.path.join(ROOT, "tools", ".font-cache", "MPLUSRounded1c-Black.ttf")
+FONT_B = os.path.join(ROOT, "tools", ".font-cache", "MPLUSRounded1c-Bold.ttf")
+W, H = 1077, 758
+PAPER, PLATE, INK, INK2 = "#F4F5F0", "#FFFFFF", "#1E2A32", "#55616A"
+
+# (file name, level code, station number, Japanese title, line colour, scene words)
+CARDS = [
+    ("beg-1", "初級", "01", "はじめまして", "#A4520C", "じこしょうかい"),
+    ("beg-2", "初級", "02", "わたしの へや", "#1D7562", "へや・くまもとじょう"),
+    ("beg-3", "初級", "03", "くまもとの てんき", "#C42E52", "なつ・ふゆ・てんき"),
+    ("beg-4", "初級", "04", "わたしの かぞく", "#2463BD", "かぞく・いぬの モモ"),
+    ("beg-5", "初級", "05", "わたしの いちにち", "#6F4CC4", "あさ・ひる・よる"),
+    ("n4-1", "N4", "01", "かぜを ひきました", "#2463BD", "病院・薬"),
+    ("n4-2", "N4", "02", "アルバイトを 始めました", "#A4520C", "パン屋・レジ"),
+    ("n4-3", "N4", "03", "阿蘇へ 行きました", "#1D7562", "草原・牛・火口"),
+    ("n4-4", "N4", "04", "日本語の 授業", "#6F4CC4", "熊本弁・漢字"),
+    ("n4-5", "N4", "05", "夏祭りの 夜", "#C42E52", "ゆかた・花火"),
+]
+
+
+def fit(draw, text, font_path, max_w, start):
+    size = start
+    while size > 20:
+        f = ImageFont.truetype(font_path, size)
+        if draw.textlength(text, font=f) <= max_w:
+            return f
+        size -= 4
+    return ImageFont.truetype(font_path, size)
+
+
+def card(name, code, no, title, colour, scene):
+    im = Image.new("RGB", (W, H), PAPER)
+    d = ImageDraw.Draw(im)
+    # the station plate
+    x0, y0, x1, y1 = 70, 120, W - 70, H - 150
+    d.rounded_rectangle((x0 + 6, y0 + 10, x1 + 6, y1 + 10), 36, fill="#E3E7DF")
+    d.rounded_rectangle((x0, y0, x1, y1), 36, fill=PLATE)
+    d.rounded_rectangle((x0, y1 - 96, x1, y1), 36, fill=colour)
+    d.rectangle((x0, y1 - 96, x1, y1 - 60), fill=colour)
+    # station number box
+    bx, by = x0 + 50, y0 + 70
+    d.rounded_rectangle((bx, by, bx + 150, by + 150), 26, outline=colour, width=12, fill=PLATE)
+    fc = ImageFont.truetype(FONT, 34)
+    fn = ImageFont.truetype(FONT, 72)
+    d.text((bx + 75, by + 42), code, font=fc, fill=colour, anchor="mm")
+    d.text((bx + 75, by + 100), no, font=fn, fill=colour, anchor="mm")
+    # title and scene words
+    ft = fit(d, title, FONT, x1 - (bx + 190) - 50, 92)
+    d.text((bx + 190, by + 64), title, font=ft, fill=INK, anchor="lm")
+    fs = ImageFont.truetype(FONT_B, 34)
+    d.text((bx + 192, by + 130), scene, font=fs, fill=INK2, anchor="lm")
+    # rail along the bottom of the plate
+    fr = ImageFont.truetype(FONT_B, 30)
+    d.text(((x0 + x1) // 2, y1 - 48), "熊本線  くまもとせん", font=fr, fill="#FFFFFF", anchor="mm")
+    # the mascot standing on the platform edge
+    m = Image.open(os.path.join(ROOT, "assets", "mascot.webp")).convert("RGBA")
+    m = m.resize((210, int(210 * m.height / m.width)))
+    im.paste(m, (x1 - 230, y1 - 96 - m.height + 30), m)
+    # track under the plate
+    d.rectangle((0, H - 92, W, H - 80), fill=colour)
+    for x in range(20, W, 70):
+        d.rectangle((x, H - 100, x + 30, H - 72), fill="#D9DED5")
+    d.rectangle((0, H - 92, W, H - 80), fill=colour)
+    im.save(os.path.join(ROOT, "assets", name + ".webp"), "WEBP", quality=82, method=6)
+    im.resize((600, round(H * 600 / W)), Image.LANCZOS).save(os.path.join(ROOT, "assets", name + "-600.webp"), "WEBP", quality=80, method=6)
+    print(name)
+
+
+if __name__ == "__main__":
+    for c in CARDS:
+        card(*c)
