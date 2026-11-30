@@ -1433,6 +1433,7 @@
     function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
     /* grammar heading: in English, use pattern_en if given, otherwise drop the Chinese hint in （） */
     function patternText(g){ return lang === "en" ? (g.pattern_en || g.pattern.replace(/（[^）]*）/g, "")) : g.pattern; }
+    function gap(){ return lang === "zh" ? "" : " "; }   // Chinese needs no space after full-width punctuation
     function posText(p){ if(lang === "en"){ var i = p.indexOf(" "); if(i > 0) return p.slice(i + 1); } return p; }
 
     /* ---------- Furigana: put readings on the kanji only, not on the okurigana ---------- */
@@ -1814,7 +1815,7 @@
         h += "</div>";
         if(chosen !== undefined){
           var ok = chosen === q.ans;
-          h += '<div class="why show' + (ok ? "" : " no") + '" tabindex="-1"><b>' + esc(ok ? s.qRight : s.qWrong) + "</b> " + furifyMixed(pick(q,"why")) + "</div>";
+          h += '<div class="why show' + (ok ? "" : " no") + '" tabindex="-1"><b>' + esc(ok ? s.qRight : s.qWrong) + "</b>" + gap() + furifyMixed(pick(q,"why")) + "</div>";
         }
         h += "</div>";
       });
@@ -2504,7 +2505,7 @@
         h += "</div>";
         if(chosen !== undefined){
           var ok = chosen === q.a;
-          h += '<div class="why show' + (ok ? "" : " no") + '"><b>' + esc(ok ? s.qRight : s.qWrong) + "</b> " + esc(s.kanaWhy.replace("{k}", q.k).replace("{r}", q.o[q.a]) + (q.k === "を" || q.k === "ヲ" ? " " + s.kanaWo : "")) + "</div>";
+          h += '<div class="why show' + (ok ? "" : " no") + '"><b>' + esc(ok ? s.qRight : s.qWrong) + "</b>" + gap() + esc(s.kanaWhy.replace("{k}", q.k).replace("{r}", q.o[q.a]) + (q.k === "を" || q.k === "ヲ" ? gap() + s.kanaWo : "")) + "</div>";
         } else h += '<div class="why"></div>';
         h += "</div>";
       });
@@ -2557,7 +2558,7 @@
       });
       var why = box.querySelector(".why"), ok = oi === q.a;
       why.className = "why show" + (ok ? "" : " no");
-      why.innerHTML = "<b>" + esc(ok ? s.qRight : s.qWrong) + "</b> " + esc(s.kanaWhy.replace("{k}", q.k).replace("{r}", q.o[q.a]) + (q.k === "を" || q.k === "ヲ" ? " " + s.kanaWo : ""));
+      why.innerHTML = "<b>" + esc(ok ? s.qRight : s.qWrong) + "</b>" + gap() + esc(s.kanaWhy.replace("{k}", q.k).replace("{r}", q.o[q.a]) + (q.k === "を" || q.k === "ヲ" ? gap() + s.kanaWo : ""));
       updateKanaScore(g); updateGjDone();
       if(why) try{ why.setAttribute("tabindex", "-1"); why.focus({preventScroll:true}); }catch(e){}
     }
