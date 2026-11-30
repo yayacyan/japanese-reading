@@ -1,13 +1,13 @@
 /* 讀日文小工程 service worker：重複造訪秒開、離線也能讀 */
 var PREFIX = "drw-";
-var CACHE = PREFIX + "a21fc878";
+var CACHE = PREFIX + "540b0718";
 var CORE = [
   "./",
-  "assets/fonts/mplus-400.woff2?v=b94a9e47f5",
-  "assets/fonts/mplus-700.woff2?v=83a3abef15",
-  "assets/fonts/mplus-800.woff2?v=f5957e1473",
-  "assets/fonts/mplus-900.woff2?v=0d408f82cf",
-  "assets/fonts/notosanstc.woff2?v=7adaa22b13",
+  "assets/fonts/mplus-400.woff2?v=d323bfde45",
+  "assets/fonts/mplus-700.woff2?v=693d6892a5",
+  "assets/fonts/mplus-800.woff2?v=84aa865f30",
+  "assets/fonts/mplus-900.woff2?v=b50390fad1",
+  "assets/fonts/notosanstc.woff2?v=464f356610",
   "assets/mascot.webp",
   "assets/mascot-128.webp"
 ];
