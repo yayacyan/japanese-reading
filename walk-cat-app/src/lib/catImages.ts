@@ -9,7 +9,7 @@ import type { ImageSourcePropType } from 'react-native';
 export const CAT_IMAGES: Partial<Record<number, ImageSourcePropType>> = {
   1: require('../../assets/cats/cat-01.png'),
   2: require('../../assets/cats/cat-02.png'),
-  // 3: require('../../assets/cats/cat-03.png'),
+  3: require('../../assets/cats/cat-03.png'),
   // 4: require('../../assets/cats/cat-04.png'),
   // 5: require('../../assets/cats/cat-05.png'),
   // 6: require('../../assets/cats/cat-06.png'),
