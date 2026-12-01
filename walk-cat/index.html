@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff7ef">
+<title>散步貓貓</title>
+<style>
+:root {
+  --bg: #fff7ef; --card: #ffffff; --ink: #3b2f2a; --sub: #8a7a70; --line: #f0e2d6;
+  --accent: #ff8a5b; --accent2: #ffc36b; --ring-bg: #f6e6d8; --lock: #d9cbbf; --ok: #59b37c;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1f1a17; --card: #2a2420; --ink: #f5ebe3; --sub: #b3a399; --line: #3a312b;
+    --accent: #ff9a70; --accent2: #ffcf85; --ring-bg: #3a302a; --lock: #4a403a; --ok: #6cc690; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink);
+  font-family: system-ui, -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  padding: max(16px, env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom)); }
+main { max-width: 520px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 4px 0 16px; display: flex; align-items: center; gap: 8px; }
+h2 { font-size: 17px; margin: 0 0 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px; margin-bottom: 16px; }
+.today { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.ring { position: relative; width: 220px; height: 220px; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.steps { font-size: 46px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+.goal { color: var(--sub); font-size: 14px; margin-top: 6px; }
+.status { color: var(--sub); font-size: 14px; min-height: 20px; margin: 10px 0 4px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; width: 100%; }
+button { font: inherit; border: 0; border-radius: 999px; padding: 12px 22px; cursor: pointer; font-weight: 700; }
+.primary { background: var(--accent); color: #fff; font-size: 17px; min-width: 160px; }
+.primary.on { background: var(--ok); }
+.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.next { display: flex; gap: 14px; align-items: center; }
+.next .mini { width: 72px; height: 72px; flex: none; }
+.bar { height: 10px; background: var(--ring-bg); border-radius: 99px; overflow: hidden; margin-top: 8px; }
+.bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent2), var(--accent)); width: 0; transition: width .4s; }
+.small { color: var(--sub); font-size: 13px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.cat { background: var(--bg); border-radius: 16px; padding: 8px 4px 10px; text-align: center; border: 0; color: var(--ink); font-weight: 400; }
+.cat .pic { width: 100%; aspect-ratio: 1; display: block; }
+.cat .pic img, .cat .pic svg { width: 100%; height: 100%; object-fit: contain; }
+.cat.locked .pic { filter: brightness(0) opacity(.18); }
+@media (prefers-color-scheme: dark) { .cat.locked .pic { filter: brightness(0) invert(1) opacity(.15); } }
+.cat .name { font-size: 14px; font-weight: 700; margin-top: 2px; }
+.cat .req { font-size: 12px; color: var(--sub); }
+details summary { cursor: pointer; font-weight: 700; }
+label { display: block; margin: 12px 0 4px; font-size: 14px; }
+input[type=number] { font: inherit; width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+input[type=range] { width: 100%; }
+.inline { display: flex; gap: 8px; }
+.inline input { flex: 1; }
+dialog { border: 0; border-radius: 24px; padding: 24px; width: min(92vw, 380px); background: var(--card); color: var(--ink); text-align: center; }
+dialog::backdrop { background: rgba(30, 20, 15, .55); }
+dialog .pic { width: 220px; height: 220px; margin: 0 auto; display: block; }
+dialog .pic img, dialog .pic svg { width: 100%; height: 100%; object-fit: contain; }
+dialog h3 { margin: 6px 0 4px; font-size: 22px; }
+dialog p { color: var(--sub); margin: 4px 0 16px; }
+.pop { animation: pop .6s cubic-bezier(.2,1.6,.4,1); }
+@keyframes pop { from { transform: scale(.3) rotate(-10deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.week { display: flex; gap: 6px; align-items: flex-end; height: 90px; }
+.week div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; }
+.week b { display: block; width: 100%; border-radius: 6px 6px 2px 2px; background: var(--ring-bg); min-height: 3px; }
+.week b.hit { background: var(--accent); }
+.week span { font-size: 11px; color: var(--sub); }
+</style>
+</head>
+<body>
+<main>
+  <h1><span aria-hidden="true">🐾</span>散步貓貓</h1>
+
+  <section class="card today">
+    <div class="ring">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="52" fill="none" stroke="var(--ring-bg)" stroke-width="12"/>
+        <circle id="ringFg" cx="60" cy="60" r="52" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition: stroke-dashoffset .4s"/>
+      </svg>
+      <div class="center">
+        <div class="steps" id="todaySteps">0</div>
+        <div class="goal">今天／目標 <span id="goalText">6,000</span> 步</div>
+      </div>
+    </div>
+    <div class="status" id="status">按下「開始散步」，手機放口袋就會開始數步數</div>
+    <div class="row">
+      <button class="primary" id="toggle">開始散步</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>下一隻貓貓</h2>
+    <div class="next" id="next"></div>
+  </section>
+
+  <section class="card">
+    <h2>最近 7 天</h2>
+    <div class="week" id="week"></div>
+  </section>
+
+  <section class="card">
+    <h2>貓貓圖鑑 <span class="small" id="count"></span></h2>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="card">
+    <details>
+      <summary>補登步數與設定</summary>
+      <p class="small">瀏覽器只能在這個畫面開著時數步。關掉螢幕或切到別的 App 的步數，可以從手機「健康」或 Google Fit 看了再補登到今天。</p>
+      <label for="addSteps">補登今天的步數</label>
+      <div class="inline"><input type="number" id="addSteps" inputmode="numeric" min="1" placeholder="例如 2500"><button class="ghost" id="addBtn">加上</button></div>
+      <label for="goalInput">每日目標</label>
+      <div class="inline"><input type="number" id="goalInput" inputmode="numeric" min="500" step="500"><button class="ghost" id="goalBtn">儲存</button></div>
+      <label for="sens">靈敏度：<span id="sensText"></span></label>
+      <input type="range" id="sens" min="1" max="10" step="1">
+      <p class="small">走 20 步看看數字準不準：數太少就往右調，沒走路也在跳就往左調。</p>
+      <p class="small">累積總步數：<b id="total">0</b> 步</p>
+    </details>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <div class="pic pop" id="dlgPic"></div>
+  <h3 id="dlgName"></h3>
+  <p id="dlgText"></p>
+  <button class="primary" id="dlgClose">好可愛！</button>
+</dialog>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- 貓貓資料：need = 累積總步數 ---------- */
+  var CATS = [
+    { id: 1,  name: "小麻糬",   need: 1000,   desc: "軟綿綿的白貓，最喜歡曬太陽。",           fur: "#fbf7f2", dark: "#e9dfd4", eye: "#6fb7e8" },
+    { id: 2,  name: "橘子",     need: 3000,   desc: "愛吃的橘虎斑，散步完要吃點心。",         fur: "#f6a54a", dark: "#d97a22", eye: "#7cb342", pattern: "tabby" },
+    { id: 3,  name: "黑豆",     need: 6000,   desc: "神秘的黑貓，晚上散步時會出現。",         fur: "#2e2a2b", dark: "#1b1819", eye: "#f2c84b", innerEar: "#7a5a60" },
+    { id: 4,  name: "西裝先生", need: 10000,  desc: "穿著燕尾服的紳士，萬步達成賀喜！",       fur: "#2f2b2c", dark: "#1b1819", eye: "#9ccc65", pattern: "tux", acc: "bowtie" },
+    { id: 5,  name: "阿虎",     need: 15000,  desc: "鯖魚虎斑，覺得自己是一隻老虎。",         fur: "#b39a7c", dark: "#5e4a3a", eye: "#c5a020", pattern: "tabby" },
+    { id: 6,  name: "三花",     need: 25000,  desc: "有三種顏色的幸運貓，帶來好運。",         fur: "#fbf7f2", dark: "#e9dfd4", eye: "#d4a017", pattern: "calico" },
+    { id: 7,  name: "奶茶",     need: 35000,  desc: "暹羅貓，臉和腳像沾了巧克力。",           fur: "#f3e6d3", dark: "#5b4234", eye: "#4aa3e0", pattern: "point" },
+    { id: 8,  name: "灰灰",     need: 50000,  desc: "優雅的藍灰貓，五萬步的好朋友。",         fur: "#8e9aa6", dark: "#6c7884", eye: "#58c27d" },
+    { id: 9,  name: "芝麻",     need: 70000,  desc: "白底黑點點，像一顆芝麻湯圓。",           fur: "#fbf7f2", dark: "#e9dfd4", eye: "#e0a030", pattern: "spots" },
+    { id: 10, name: "布丁",     need: 100000, desc: "奶油色的貓，圍著溫暖的圍巾。十萬步！",   fur: "#f4d9a6", dark: "#dcb578", eye: "#a0703a", pattern: "belly", acc: "scarf" },
+    { id: 11, name: "星空",     need: 150000, desc: "身上有星星的夜空貓，只在走很遠的人面前現身。", fur: "#3c4a8a", dark: "#2a3466", eye: "#ffe27a", pattern: "stars" },
+    { id: 12, name: "貓咪國王", need: 200000, desc: "散步王國的國王，恭喜你走完二十萬步！",   fur: "#f6a54a", dark: "#d97a22", eye: "#4aa3e0", pattern: "tabby", acc: "crown" }
+  ];
+
+  /* ---------- 畫貓（SVG）。若 cats/cat-01.png 這類檔案存在，會優先用圖片 ---------- */
+  function catSVG(c) {
+    var p = "c" + c.id + "-" + Math.random().toString(36).slice(2, 7);
+    var fur = c.fur, dark = c.dark, white = "#fffdf9";
+    var inner = c.innerEar || "#f7b8c2";
+    var s = '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + c.name + '">';
+    s += '<defs><clipPath id="' + p + 'b"><ellipse cx="100" cy="145" rx="50" ry="45"/><path d="M62 70 L55 24 L92 50 Z M138 70 L145 24 L108 50 Z"/><ellipse cx="100" cy="88" rx="52" ry="42"/></clipPath></defs>';
+    // 尾巴
+    var tail = (c.pattern === "point") ? dark : fur;
+    var ol = lum(fur) > 0.85 ? "#cdbcae" : dark; // 輪廓線，白貓才不會和背景混在一起
+    s += '<path d="M145 165 C185 160 182 115 165 105" fill="none" stroke="' + ol + '" stroke-width="21" stroke-linecap="round"/>';
+    s += '<g fill="' + ol + '" stroke="' + ol + '" stroke-width="5" stroke-linejoin="round"><ellipse cx="100" cy="145" rx="50" ry="45"/><path d="M62 70 L55 24 L92 50 Z M138 70 L145 24 L108 50 Z"/><ellipse cx="100" cy="88" rx="52" ry="42"/></g>';
+    s += '<path d="M145 165 C185 160 182 115 165 105" fill="none" stroke="' + tail + '" stroke-width="16" stroke-linecap="round"/>';
+    if (c.pattern === "tabby") s += '<path d="M176 128 l-14 2 M174 145 l-14 -2" stroke="' + dark + '" stroke-width="5" stroke-linecap="round"/>';
+    // 身體、耳朵、頭
+    s += '<g clip-path="url(#' + p + 'b)">';
+    s += '<rect x="0" y="0" width="200" height="200" fill="' + fur + '"/>';
+    if (c.pattern === "tabby") {
+      s += '<g stroke="' + dark + '" stroke-width="6" stroke-linecap="round" fill="none">' +
+        '<path d="M100 50 v16 M88 52 l3 13 M112 52 l-3 13"/>' +
+        '<path d="M50 130 q12 4 18 0 M48 150 q12 4 20 0 M150 130 q-12 4 -18 0 M152 150 q-12 4 -20 0"/>' +
+        '<path d="M50 88 l12 2 M150 88 l-12 2"/></g>';
+    }
+    if (c.pattern === "tux" || c.pattern === "belly") {
+      s += '<ellipse cx="100" cy="155" rx="28" ry="40" fill="' + white + '"/>';
+      if (c.pattern === "tux") s += '<path d="M100 82 C80 92 74 118 100 124 C126 118 120 92 100 82 Z" fill="' + white + '"/>';
+    }
+    if (c.pattern === "calico") {
+      s += '<path d="M40 40 C70 30 95 55 92 80 C80 95 50 90 40 75 Z" fill="#f29a3d"/>' +
+        '<path d="M160 38 C130 40 112 60 120 76 C135 86 158 78 165 64 Z" fill="#3a3233"/>' +
+        '<path d="M140 125 C160 115 175 140 160 160 C140 165 128 145 140 125 Z" fill="#f29a3d"/>' +
+        '<path d="M45 150 C60 140 75 160 62 178 C48 182 38 165 45 150 Z" fill="#3a3233"/>';
+    }
+    if (c.pattern === "point") {
+      s += '<ellipse cx="100" cy="102" rx="26" ry="20" fill="' + dark + '" opacity=".85"/>' +
+        '<path d="M62 70 L55 24 L92 50 Z M138 70 L145 24 L108 50 Z" fill="' + dark + '"/>';
+    }
+    if (c.pattern === "spots") {
+      s += '<g fill="#2f2b2c"><circle cx="72" cy="62" r="9"/><circle cx="134" cy="72" r="6"/><circle cx="60" cy="140" r="10"/><circle cx="140" cy="150" r="8"/><circle cx="118" cy="172" r="5"/><circle cx="78" cy="170" r="6"/></g>';
+    }
+    if (c.pattern === "stars") {
+      s += '<g fill="#ffe27a">' + star(70, 60, 5) + star(140, 150, 6) + star(60, 150, 4) + star(128, 60, 3.5) + star(100, 175, 4) + '</g>' +
+        '<g fill="#fff" opacity=".7"><circle cx="85" cy="135" r="1.8"/><circle cx="120" cy="125" r="1.5"/><circle cx="150" cy="95" r="1.5"/><circle cx="50" cy="100" r="1.5"/></g>';
+    }
+    s += '</g>';
+    // 內耳
+    s += '<path d="M65 62 L61 34 L84 52 Z M135 62 L139 34 L116 52 Z" fill="' + inner + '"/>';
+    // 嘴邊白色
+    var muzzle = (c.pattern === "tux") ? white : null;
+    if (muzzle) s += '<ellipse cx="100" cy="108" rx="20" ry="13" fill="' + muzzle + '"/>';
+    // 眼睛
+    s += eye(78, 90, c.eye) + eye(122, 90, c.eye);
+    // 腮紅
+    s += '<ellipse cx="66" cy="106" rx="8" ry="5" fill="#ff8fa3" opacity=".35"/><ellipse cx="134" cy="106" rx="8" ry="5" fill="#ff8fa3" opacity=".35"/>';
+    // 鼻子、嘴巴
+    var line = (lum(c.fur) < 0.25 && c.pattern !== "tux") ? "#e8d8cc" : "#5a3f36";
+    s += '<path d="M95 101 h10 l-5 6 Z" fill="#f08a9b"/>';
+    s += '<path d="M100 107 q-5 7 -10 2 M100 107 q5 7 10 2" fill="none" stroke="' + line + '" stroke-width="2.2" stroke-linecap="round"/>';
+    // 鬍鬚
+    s += '<g stroke="' + line + '" stroke-width="1.6" stroke-linecap="round" opacity=".55"><path d="M70 104 l-24 -4 M70 109 l-24 3 M130 104 l24 -4 M130 109 l24 3"/></g>';
+    // 前腳
+    var paw = (c.pattern === "tux") ? white : (c.pattern === "point" ? dark : fur);
+    s += '<ellipse cx="84" cy="186" rx="13" ry="9" fill="' + paw + '" stroke="' + shade(c) + '" stroke-width="1.5"/>';
+    s += '<ellipse cx="116" cy="186" rx="13" ry="9" fill="' + paw + '" stroke="' + shade(c) + '" stroke-width="1.5"/>';
+    // 配件
+    if (c.acc === "bowtie") s += '<path d="M100 128 L82 119 L82 137 Z M100 128 L118 119 L118 137 Z" fill="#e04b5a"/><circle cx="100" cy="128" r="5" fill="#b83242"/>';
+    if (c.acc === "scarf") s += '<path d="M58 122 Q100 140 142 122 L144 134 Q100 152 56 134 Z" fill="#e2574c"/><path d="M122 136 l6 30 l12 -3 l-6 -30 Z" fill="#e2574c"/><path d="M60 128 Q100 145 140 128" stroke="#fff" stroke-width="2" fill="none" stroke-dasharray="4 5" opacity=".7"/>';
+    if (c.acc === "crown") s += '<path d="M72 50 L76 22 L88 38 L100 16 L112 38 L124 22 L128 50 Z" fill="#ffcc33" stroke="#d99a00" stroke-width="2" stroke-linejoin="round"/><circle cx="100" cy="40" r="4" fill="#e04b5a"/><circle cx="84" cy="44" r="3" fill="#4aa3e0"/><circle cx="116" cy="44" r="3" fill="#4aa3e0"/>';
+    return s + '</svg>';
+  }
+  function eye(x, y, col) {
+    return '<ellipse cx="' + x + '" cy="' + y + '" rx="8" ry="10" fill="' + col + '"/>' +
+      '<ellipse cx="' + x + '" cy="' + (y + 1) + '" rx="4.5" ry="7.5" fill="#1d1717"/>' +
+      '<circle cx="' + (x + 2.5) + '" cy="' + (y - 4) + '" r="2.6" fill="#fff"/>';
+  }
+  function star(x, y, r) {
+    var pts = [];
+    for (var i = 0; i < 10; i++) { var a = Math.PI / 5 * i - Math.PI / 2, rr = i % 2 ? r * 0.45 : r; pts.push((x + rr * Math.cos(a)).toFixed(1) + "," + (y + rr * Math.sin(a)).toFixed(1)); }
+    return '<polygon points="' + pts.join(" ") + '"/>';
+  }
+  function lum(hex) { var n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255; }
+  function shade(c) { return lum(c.fur) < 0.25 ? "#000" : "rgba(90,63,54,.25)"; }
+
+  function catPic(c) {
+    // 有 cats/cat-01.png 就用圖片，沒有就用上面畫的 SVG
+    var file = "cats/cat-" + String(c.id).padStart(2, "0") + ".png";
+    var wrap = document.createElement("span");
+    wrap.className = "pic";
+    wrap.innerHTML = catSVG(c);
+    var img = new Image();
+    img.alt = c.name;
+    img.onload = function () { wrap.innerHTML = ""; wrap.appendChild(img); };
+    img.src = file;
+    return wrap;
+  }
+
+  /* ---------- 存檔 ---------- */
+  var KEY = "walk-cat-v1";
+  var data = { total: 0, days: {}, goal: 6000, sens: 5, seen: [] };
+  try { var raw = localStorage.getItem(KEY); if (raw) Object.assign(data, JSON.parse(raw)); } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} }
+  function dayKey(d) { d = d || new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function today() { return data.days[dayKey()] || 0; }
+
+  function addSteps(n) {
+    if (!(n > 0)) return;
+    var k = dayKey();
+    data.days[k] = (data.days[k] || 0) + n;
+    data.total += n;
+    saveSoon();
+    render();
+    checkUnlock();
+  }
+  var saveTimer = null;
+  function saveSoon() { if (!saveTimer) saveTimer = setTimeout(function () { saveTimer = null; save(); }, 1500); }
+  addEventListener("pagehide", save);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) save(); });
+
+  /* ---------- 畫面 ---------- */
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = function (n) { return n.toLocaleString("zh-TW"); };
+  var gridBuilt = false;
+
+  function render() {
+    var t = today(), goal = data.goal;
+    $("todaySteps").textContent = fmt(t);
+    $("goalText").textContent = fmt(goal);
+    $("ringFg").setAttribute("stroke-dashoffset", (326.7 * (1 - Math.min(1, t / goal))).toFixed(1));
+    $("total").textContent = fmt(data.total);
+
+    var unlocked = CATS.filter(function (c) { return data.total >= c.need; }).length;
+    $("count").textContent = unlocked + " / " + CATS.length;
+
+    var nx = CATS.find(function (c) { return data.total < c.need; });
+    var nextEl = $("next");
+    if (!("_cat" in nextEl) || nx !== nextEl._cat) {
+      nextEl._cat = nx;
+      nextEl.innerHTML = "";
+      if (nx) {
+        var mini = catPic(nx); mini.classList.add("mini"); mini.style.filter = "brightness(0) opacity(.2)";
+        var info = document.createElement("div"); info.style.flex = "1";
+        info.innerHTML = '<div><b>？？？</b></div><div class="small" id="nextLeft"></div><div class="bar"><i id="nextBar"></i></div>';
+        nextEl.appendChild(mini); nextEl.appendChild(info);
+      } else {
+        nextEl.innerHTML = '<p>全部貓貓都收集完了！你是散步大師 👑</p>';
+      }
+    }
+    if (nx) {
+      var prev = CATS[CATS.indexOf(nx) - 1]; var from = prev ? prev.need : 0;
+      $("nextLeft").textContent = "累積再走 " + fmt(nx.need - data.total) + " 步就能見到牠";
+      $("nextBar").style.width = (100 * (data.total - from) / (nx.need - from)).toFixed(1) + "%";
+    }
+
+    if (!gridBuilt) buildGrid();
+    CATS.forEach(function (c) {
+      var el = c._el, on = data.total >= c.need;
+      if (el._on === on) return;
+      el._on = on;
+      el.classList.toggle("locked", !on);
+      el.querySelector(".name").textContent = on ? c.name : "？？？";
+      el.disabled = !on;
+    });
+    renderWeek();
+  }
+
+  function buildGrid() {
+    gridBuilt = true;
+    var g = $("grid");
+    CATS.forEach(function (c) {
+      var b = document.createElement("button");
+      b.className = "cat";
+      b.appendChild(catPic(c));
+      b.insertAdjacentHTML("beforeend", '<div class="name"></div><div class="req">' + fmt(c.need) + ' 步</div>');
+      b.addEventListener("click", function () { showCat(c, false); });
+      c._el = b;
+      g.appendChild(b);
+    });
+  }
+
+  var lastWeek = "";
+  function renderWeek() {
+    var days = [], max = data.goal;
+    for (var i = 6; i >= 0; i--) { var d = new Date(); d.setDate(d.getDate() - i); var v = data.days[dayKey(d)] || 0; days.push({ d: d, v: v }); if (v > max) max = v; }
+    var sig = days.map(function (x) { return x.v; }).join() + "|" + data.goal;
+    if (sig === lastWeek) return; lastWeek = sig;
+    var w = "日一二三四五六";
+    $("week").innerHTML = days.map(function (x, i) {
+      return '<div><b class="' + (x.v >= data.goal ? "hit" : "") + '" style="height:' + Math.max(3, 70 * x.v / max).toFixed(0) + 'px" title="' + fmt(x.v) + ' 步"></b><span>' + (i === 6 ? "今天" : w[x.d.getDay()]) + '</span></div>';
+    }).join("");
+  }
+
+  /* ---------- 解鎖 ---------- */
+  var queue = [];
+  function checkUnlock() {
+    CATS.forEach(function (c) {
+      if (data.total >= c.need && data.seen.indexOf(c.id) < 0) { data.seen.push(c.id); queue.push(c); save(); }
+    });
+    if (!$("dlg").open && queue.length) showCat(queue.shift(), true);
+  }
+  function showCat(c, isNew) {
+    var pic = $("dlgPic"); pic.innerHTML = ""; pic.appendChild(catPic(c));
+    pic.classList.remove("pop"); void pic.offsetWidth; pic.classList.add("pop");
+    $("dlgName").textContent = (isNew ? "新貓貓！" : "") + c.name;
+    $("dlgText").textContent = c.desc;
+    $("dlgClose").textContent = isNew ? "好可愛！" : "關閉";
+    if (isNew && navigator.vibrate) navigator.vibrate([80, 60, 80]);
+    $("dlg").showModal();
+  }
+  $("dlgClose").addEventListener("click", function () { $("dlg").close(); });
+  $("dlg").addEventListener("close", function () { if (queue.length) setTimeout(function () { showCat(queue.shift(), true); }, 250); });
+
+  /* ---------- 計步：加速度計 + 峰值偵測 ---------- */
+  var walking = false, wakeLock = null;
+  var grav = 9.8, smooth = 0, above = false, lastStep = 0, pending = 0;
+  function threshold() { return 2.6 - data.sens * 0.2; } // sens 1→2.4, 10→0.6 (m/s²)
+
+  function onMotion(e) {
+    var a = e.accelerationIncludingGravity;
+    if (!a || a.x == null) return;
+    var mag = Math.sqrt(a.x * a.x + a.y * a.y + a.z * a.z);
+    grav = grav * 0.92 + mag * 0.08;           // 估計重力（慢）
+    smooth = smooth * 0.6 + (mag - grav) * 0.4; // 去掉重力後的晃動（快）
+    var now = e.timeStamp || performance.now(), th = threshold();
+    if (!above && smooth > th) {
+      above = true;
+      var gap = now - lastStep;
+      if (gap > 280) {
+        // 連續 4 步、節奏正常才開始算，避免拿起手機搖一下就加步數
+        if (gap > 2000) pending = 0;
+        lastStep = now;
+        pending++;
+        if (pending === 4) addSteps(4);
+        else if (pending > 4) addSteps(1);
+      }
+    } else if (above && smooth < th * 0.3) {
+      above = false;
+    }
+  }
+
+  async function start() {
+    if (typeof DeviceMotionEvent === "undefined") { setStatus("這台裝置的瀏覽器不支援動作感測，可以用下面的「補登步數」"); return; }
+    if (typeof DeviceMotionEvent.requestPermission === "function") {
+      try { var r = await DeviceMotionEvent.requestPermission(); if (r !== "granted") { setStatus("需要允許「動作與方向」權限才能數步數喔"); return; } }
+      catch (e) { setStatus("無法取得動作感測權限：" + e.message); return; }
+    }
+    walking = true; pending = 0;
+    addEventListener("devicemotion", onMotion);
+    try { if ("wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen"); } catch (e) {}
+    $("toggle").textContent = "散步中…（按此結束）"; $("toggle").classList.add("on");
+    setStatus("計步中！請讓這個畫面保持開著");
+    var got = false; var probe = function () { got = true; removeEventListener("devicemotion", probe); };
+    addEventListener("devicemotion", probe);
+    setTimeout(function () { if (walking && !got) setStatus("沒有收到感測資料：請用手機開啟，而且網址要是 https"); }, 2000);
+  }
+  function stop() {
+    walking = false;
+    removeEventListener("devicemotion", onMotion);
+    if (wakeLock) { wakeLock.release().catch(function () {}); wakeLock = null; }
+    $("toggle").textContent = "開始散步"; $("toggle").classList.remove("on");
+    setStatus("辛苦了！今天走了 " + fmt(today()) + " 步");
+    save();
+  }
+  document.addEventListener("visibilitychange", async function () {
+    if (!document.hidden && walking && "wakeLock" in navigator) { try { wakeLock = await navigator.wakeLock.request("screen"); } catch (e) {} }
+  });
+  function setStatus(t) { $("status").textContent = t; }
+  $("toggle").addEventListener("click", function () { walking ? stop() : start(); });
+
+  /* ---------- 設定 ---------- */
+  $("goalInput").value = data.goal;
+  $("sens").value = data.sens;
+  function sensLabel() { $("sensText").textContent = data.sens + " / 10"; }
+  sensLabel();
+  $("sens").addEventListener("input", function () { data.sens = +this.value; sensLabel(); save(); });
+  $("goalBtn").addEventListener("click", function () {
+    var g = Math.round(+$("goalInput").value);
+    if (g >= 500) { data.goal = g; save(); render(); setStatus("每日目標改成 " + fmt(g) + " 步"); }
+  });
+  $("addBtn").addEventListener("click", function () {
+    var n = Math.round(+$("addSteps").value);
+    if (n > 0 && n < 100000) { addSteps(n); $("addSteps").value = ""; setStatus("已補登 " + fmt(n) + " 步"); }
+  });
+
+  // 換日時更新畫面
+  setInterval(render, 60000);
+  render();
+  checkUnlock();
+})();
+</script>
+</body>
+</html>
