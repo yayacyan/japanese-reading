@@ -7,7 +7,7 @@ import type { ImageSourcePropType } from 'react-native';
  * 沒有設定的貓會繼續用 SVG。
  */
 export const CAT_IMAGES: Partial<Record<number, ImageSourcePropType>> = {
-  // 1: require('../../assets/cats/cat-01.png'),
+  1: require('../../assets/cats/cat-01.png'),
   // 2: require('../../assets/cats/cat-02.png'),
   // 3: require('../../assets/cats/cat-03.png'),
   // 4: require('../../assets/cats/cat-04.png'),
