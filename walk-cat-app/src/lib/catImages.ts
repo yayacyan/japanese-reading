@@ -18,5 +18,5 @@ export const CAT_IMAGES: Partial<Record<number, ImageSourcePropType>> = {
   9: require('../../assets/cats/cat-09.png'),
   10: require('../../assets/cats/cat-10.png'),
   11: require('../../assets/cats/cat-11.png'),
-  // 12: require('../../assets/cats/cat-12.png'),
+  12: require('../../assets/cats/cat-12.png'),
 };
