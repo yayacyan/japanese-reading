@@ -93,7 +93,7 @@ export default function Today() {
           <TextInput value={add} onChangeText={setAdd} keyboardType="number-pad" placeholder="補登今天的步數" placeholderTextColor={c.sub}
             style={[s.input, { color: c.ink, borderColor: c.line, backgroundColor: c.bg }]} />
           <Button kind="ghost" label="加上" onPress={() => {
-            const n = Math.round(Number(add));
+            const n = /^\d+$/.test(add.trim()) ? Number(add.trim()) : 0;
             if (n > 0 && n < 100000) { st.addManual(n); setAdd(''); notify(`已補登 ${fmt(n)} 步`); }
           }} />
         </View>
@@ -101,7 +101,7 @@ export default function Today() {
           <TextInput value={goal} onChangeText={setGoal} keyboardType="number-pad" placeholder="每日目標"
             style={[s.input, { color: c.ink, borderColor: c.line, backgroundColor: c.bg }]} />
           <Button kind="ghost" label="設為目標" onPress={() => {
-            const n = Math.round(Number(goal));
+            const n = /^\d+$/.test(goal.trim()) ? Number(goal.trim()) : 0;
             if (n >= 500 && n <= 100000) { st.setGoal(n); notify(`每日目標改成 ${fmt(n)} 步`); }
           }} />
         </View>
