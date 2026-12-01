@@ -1,0 +1,56 @@
+{
+  "expo": {
+    "name": "散步貓貓",
+    "slug": "walk-cat",
+    "scheme": "walkcat",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": false,
+      "infoPlist": {
+        "CFBundleDevelopmentRegion": "zh_TW"
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FFF7EF",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-sensors",
+        {
+          "motionPermission": "散步貓貓需要讀取步數，才能幫你累積步數、解鎖貓貓。"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "拍下散步途中的風景，做成明信片。",
+          "photosPermission": "從相簿選一張散步時拍的照片，做成明信片。",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "在明信片上標記你在哪個城市散步（只記城市名稱，不記精確位置）。"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
