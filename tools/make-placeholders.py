@@ -80,10 +80,10 @@ def card(name, code, no, title, colour, scene):
     # rail along the bottom of the plate
     fr = ImageFont.truetype(FONT_B, 30)
     d.text(((x0 + x1) // 2, y1 - 48), "熊本線  くまもとせん", font=fr, fill="#FFFFFF", anchor="mm")
-    # the mascot standing on the platform edge
-    m = Image.open(os.path.join(ROOT, "assets", "mascot.webp")).convert("RGBA")
-    m = m.resize((210, int(210 * m.height / m.width)))
-    im.paste(m, (x1 - 230, y1 - 96 - m.height + 30), m)
+    # the tram mascot standing on the platform edge
+    m = Image.open(os.path.join(ROOT, "assets", "tram.webp")).convert("RGBA")
+    m = m.resize((180, int(180 * m.height / m.width)), Image.LANCZOS)
+    im.paste(m, (x1 - 200, y1 - 96 - m.height + 30), m)
     # track under the plate
     d.rectangle((0, H - 92, W, H - 80), fill=colour)
     for x in range(20, W, 70):

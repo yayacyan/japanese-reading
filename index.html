@@ -4,20 +4,20 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="assets/favicon.ico" sizes="any" />
-    <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
-    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="icon" href="assets/favicon.ico?v=2" sizes="any" />
+    <link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2" />
     <meta name="theme-color" content="#FFE1E7" />
     <meta name="description" content="從 N5 開始的分級日文閱讀：讀短文、點字查意思、看懂文法、做測驗，生詞自動收進單字本。還有五十音圖與小練習。" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="讀日文小工程｜一篇一篇，慢慢讀上去" />
     <meta property="og:description" content="從 N5 開始的分級日文閱讀：讀短文、點字查意思、看懂文法、做測驗，生詞自動收進單字本。" />
     <meta property="og:url" content="https://yayacyan.github.io/japanese-reading/" />
-    <meta property="og:image" content="https://yayacyan.github.io/japanese-reading/assets/og-image.png" />
+    <meta property="og:image" content="https://yayacyan.github.io/japanese-reading/assets/og-image.png?v=2" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://yayacyan.github.io/japanese-reading/assets/og-image.png" />
+    <meta name="twitter:image" content="https://yayacyan.github.io/japanese-reading/assets/og-image.png?v=2" />
     <title>讀日文小工程</title>
     <link rel="preload" href="assets/fonts/mplus-400.woff2?v=79f0084b47" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/mplus-800.woff2?v=8f31f88257" as="font" type="font/woff2" crossorigin />
@@ -359,7 +359,7 @@
       .fl.flipping{color:var(--board-amber)}
       :lang(en) .fl{min-width:.62em}
       :lang(en) .flap-h{font-size:clamp(1.8rem,5.4vw,4.2rem)}
-      .mascot2{position:absolute;right:22px;top:-10px;width:150px;height:auto;z-index:2;filter:drop-shadow(0 12px 12px rgba(0,0,0,.28))}
+      .mascot2{position:absolute;right:26px;top:-2px;width:136px;height:auto;z-index:2;filter:drop-shadow(0 12px 12px rgba(0,0,0,.28))}
       .hero-sub{margin:0;color:var(--ink2);font-size:1.02rem;max-width:30em;text-wrap:pretty}
       .hero-cta{display:flex;flex-direction:column;gap:10px}
       .ticket-btn{position:relative;min-height:56px;padding:10px 26px;border-radius:10px;font-weight:900;font-size:1rem;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -647,7 +647,7 @@
     <a class="skip" id="skip" href="#content">跳到主要內容</a>
     <div class="topbar">
       <div class="topbar-in">
-        <button class="brand" id="brand" aria-label="讀日文小工程"><img src="assets/mascot-128.webp" alt="" width="38" height="30"><span id="brand-name">讀日文小工程</span></button>
+        <button class="brand" id="brand" aria-label="讀日文小工程"><img src="assets/tram-128.webp" alt="" width="30" height="38"><span id="brand-name">讀日文小工程</span></button>
         <nav class="tabs" aria-label="Main">
           <button class="tab" id="tab-home" aria-current="page"></button>
           <button class="tab" id="tab-book"></button>
@@ -2097,7 +2097,7 @@
       document.getElementById("kofi").setAttribute("aria-label", s.kofiAria);
       document.getElementById("kofi").setAttribute("title", s.kofi + " (Ko-fi)");
       document.getElementById("skip").textContent = s.skip;
-      document.getElementById("foot").innerHTML = '<img src="assets/mascot-128.webp" alt="" width="48" height="40" loading="lazy">' + '<a class="kofi-foot" href="https://ko-fi.com/kanjicoffee" target="_blank" rel="noopener">' + esc(s.kofiFoot) + ' <span aria-hidden="true">☕</span></a>' + '<span>' + esc(s.foot) + '</span>';
+      document.getElementById("foot").innerHTML = '<img src="assets/tram-128.webp" alt="" width="32" height="40" loading="lazy">' + '<a class="kofi-foot" href="https://ko-fi.com/kanjicoffee" target="_blank" rel="noopener">' + esc(s.kofiFoot) + ' <span aria-hidden="true">☕</span></a>' + '<span>' + esc(s.foot) + '</span>';
       document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
       document.title = s.pageTitle;
     }
@@ -2127,7 +2127,7 @@
       var list = levelArticles(selLevel);
       if(!list.length){
         var lvObj = LEVELS.filter(function(l){ return l.id === selLevel; })[0] || LEVELS[2];
-        return '<div class="soon-panel"><img src="assets/mascot-sleep.webp" alt="" width="92" height="92"><div class="big">' + esc(levelName(lvObj)) + " · " + esc(s.soonTitle) + '</div><p>' + esc(s.soonBody) + '</p><button class="nextbtn" id="soon-back" style="max-width:320px;margin:16px auto 0">' + esc(s.soonBack) + "</button></div>";
+        return '<div class="soon-panel"><img src="assets/tram-sleep.webp" alt="" width="92" height="92"><div class="big">' + esc(levelName(lvObj)) + " · " + esc(s.soonTitle) + '</div><p>' + esc(s.soonBody) + '</p><button class="nextbtn" id="soon-back" style="max-width:320px;margin:16px auto 0">' + esc(s.soonBack) + "</button></div>";
       }
       var lead = list.filter(function(a){ return !isDone(a.id); })[0] || list[list.length - 1];
       var h = '<ol class="branch" id="branch" style="--lc:' + LINE_COLOR[selLevel] + '"><span class="branch-rail" aria-hidden="true"><span class="branch-fill"></span></span>';
@@ -2148,7 +2148,7 @@
       var s = S(), done = ARTICLES.filter(function(a){ return isDone(a.id); }).length, nxt = nextArticle();
       var h = '<section class="hero2"><div class="board"><div class="board-row"><span class="board-k">' + esc(nxt ? s.boardNext : s.boardDone) + "</span>" + (nxt ? '<span class="board-dest jp">' + esc(nxt.titleJp) + '</span><span class="board-zh">' + esc(pick(nxt, "t")) + "</span>" : "") + "</div>";
       h += '<h1 class="flap-h maru"><span class="sr">' + esc(s.heroLines.join(lang === "zh" ? "" : " ")) + '</span><span aria-hidden="true">' + s.heroLines.map(flapLine).join("") + "</span></h1></div>";
-      h += '<img class="mascot2" src="assets/mascot.webp" alt="" width="170" height="134" fetchpriority="high">';
+      h += '<img class="mascot2" src="assets/tram.webp" alt="" width="170" height="174" fetchpriority="high">';
       h += '<p class="hero-sub">' + esc(s.heroSub) + "</p>";
       var dueN = dueCards().length;
       h += '<div class="hero-cta"><button type="button" class="ticket-btn primary" id="cta-kana">' + esc(s.heroKana.replace(/\s*→$/, "")) + ' <span class="arr" aria-hidden="true">→</span></button><button type="button" class="ticket-btn" id="cta-read">' + esc(done === 0 ? s.heroRead : (nxt ? s.heroContinue.replace("{n}", levelCode(nxt.level) + " " + stationNo(nxt)).replace("{t}", nxt.titleJp) : s.heroAgain)) + ' <span class="arr" aria-hidden="true">→</span></button>' + (dueN ? '<button type="button" class="ticket-btn" id="cta-rev">' + esc(s.heroReview.replace("{n}", dueN)) + ' <span class="arr" aria-hidden="true">→</span></button>' : "") + "</div></section>";
@@ -2352,7 +2352,7 @@
         var score = a.quiz.reduce(function(n, q, qi){ return n + (quizAns[a.id][qi] === q.ans ? 1 : 0); }, 0);
         var msg = score === a.quiz.length ? s.resultPerfect : (score >= a.quiz.length - 1 ? s.resultGood.replace("{n}", score) : s.resultLow.replace("{n}", score));
         var passed = score * 2 >= a.quiz.length;
-        h += '<div class="quiz-result show ticket' + (passed ? "" : " unpunched") + (passed && justPunched === a.id ? " punch-now" : "") + '" id="quiz-result" tabindex="-1">' + (passed ? '<span class="hole" aria-hidden="true"></span>' : "") + (score === a.quiz.length ? '<img class="res-mascot" src="assets/mascot-party.webp" alt="" width="96" height="92">' : "") + '<span class="score">' + score + " / " + a.quiz.length + "</span>" + esc(msg) + '<span class="ticket-note">' + esc(passed ? s.punched : s.notPunched) + "</span></div>";
+        h += '<div class="quiz-result show ticket' + (passed ? "" : " unpunched") + (passed && justPunched === a.id ? " punch-now" : "") + '" id="quiz-result" tabindex="-1">' + (passed ? '<span class="hole" aria-hidden="true"></span>' : "") + (score === a.quiz.length ? '<img class="res-mascot" src="assets/tram-party.webp" alt="" width="96" height="92">' : "") + '<span class="score">' + score + " / " + a.quiz.length + "</span>" + esc(msg) + '<span class="ticket-note">' + esc(passed ? s.punched : s.notPunched) + "</span></div>";
         var idx = ARTICLES.indexOf(a);
         if(idx < ARTICLES.length - 1) h += '<button class="nextbtn" id="rd-next">' + esc(s.nextArticle) + "</button>";
         else h += '<button class="nextbtn" id="rd-list">' + esc(s.backList) + "</button>";
@@ -2539,7 +2539,7 @@
       var h = '<div class="sign" style="--c:var(--blue-ink);margin-top:22px"><div class="sign-main"><span class="sign-code" aria-hidden="true">' + esc(s.bookCode) + "<b>" + wordbook.length + '</b></span><div><h1 class="maru">' + esc(s.bookTitle) + "</h1></div></div></div>";
       h += '<div class="reader-head"><p>' + esc(s.bookSub) + "</p></div>";
       if(!wordbook.length){
-        h += '<div class="empty"><img src="assets/mascot-sleep.webp" alt=""><div class="big">' + esc(s.bookEmptyT) + '</div><p>' + esc(s.bookEmptyB) + '</p><button class="nextbtn" id="bk-go" style="max-width:320px;margin:18px auto 0">' + esc(s.bookGo) + "</button></div>";
+        h += '<div class="empty"><img src="assets/tram-sleep.webp" alt=""><div class="big">' + esc(s.bookEmptyT) + '</div><p>' + esc(s.bookEmptyB) + '</p><button class="nextbtn" id="bk-go" style="max-width:320px;margin:18px auto 0">' + esc(s.bookGo) + "</button></div>";
       } else {
         h += reviewBannerHtml();
         h += '<p class="sec-sub" style="margin-top:14px">' + esc((wordbook.length === 1 && s.bookCount1 ? s.bookCount1 : s.bookCount).replace("{n}", wordbook.length)) + "</p>";
@@ -2622,12 +2622,12 @@
       if(!rev.queue.length){
         if(rev.total){
           var miss = Object.keys(rev.missed).length;
-          h += '<div class="empty rv-end"><img src="assets/mascot-party.webp" alt="" width="96" height="92"><div class="big">' + esc(s.revDoneT) + "</div><p>" + esc((miss ? s.revDoneB.replace("{f}", miss) : s.revDoneAll).replace("{n}", rev.total)) + "</p>";
+          h += '<div class="empty rv-end"><img src="assets/tram-party.webp" alt="" width="96" height="92"><div class="big">' + esc(s.revDoneT) + "</div><p>" + esc((miss ? s.revDoneB.replace("{f}", miss) : s.revDoneAll).replace("{n}", rev.total)) + "</p>";
         } else if(!wordbook.length){
-          h += '<div class="empty"><img src="assets/mascot-sleep.webp" alt=""><div class="big">' + esc(s.revEmptyT) + "</div><p>" + esc(s.revEmptyB) + "</p>";
+          h += '<div class="empty"><img src="assets/tram-sleep.webp" alt=""><div class="big">' + esc(s.revEmptyT) + "</div><p>" + esc(s.revEmptyB) + "</p>";
         } else {
           var nb = nextBatch();
-          h += '<div class="empty"><img src="assets/mascot-sleep.webp" alt=""><div class="big">' + esc(s.revNone) + "</div><p>" + esc(nb ? s.revNext.replace("{d}", whenText(nb.day)).replace("{n}", nb.n) : "") + "</p>";
+          h += '<div class="empty"><img src="assets/tram-sleep.webp" alt=""><div class="big">' + esc(s.revNone) + "</div><p>" + esc(nb ? s.revNext.replace("{d}", whenText(nb.day)).replace("{n}", nb.n) : "") + "</p>";
         }
         h += '<button class="nextbtn rv-focus" id="rv-book" style="max-width:320px;margin:18px auto 0">' + esc(s.revBack) + "</button></div>";
       } else {
@@ -3358,9 +3358,9 @@
       var n = 0;
       [["h", KANA_QUIZ_H], ["k", KANA_QUIZ_K]].forEach(function(p){ p[1].forEach(function(q, qi){ if(kanaAns[p[0]][qi] === q.a) n++; }); });
       var t, b, img;
-      if(answered < total){ t = s.gjTodoT; b = s.gjTodoB; img = "mascot.webp"; }
-      else if(n >= Math.ceil(total * 0.9)){ t = s.gjDoneT; b = s.gjDoneB; img = "mascot-cheer.webp"; }
-      else { t = s.gjMidT; b = s.gjMidB; img = "mascot-sleep.webp"; }
+      if(answered < total){ t = s.gjTodoT; b = s.gjTodoB; img = "tram.webp"; }
+      else if(n >= Math.ceil(total * 0.9)){ t = s.gjDoneT; b = s.gjDoneB; img = "tram-cheer.webp"; }
+      else { t = s.gjMidT; b = s.gjMidB; img = "tram-sleep.webp"; }
       b = b.replace("{n}", n).replace("{t}", total);
       var h = '<img src="assets/' + img + '" alt=""><div class="big">' + esc(t) + '</div><p>' + esc(b) + '</p><button class="nextbtn" id="gj-first" style="max-width:340px;margin:14px auto 0">' + esc(s.gjDoneBtn) + "</button>";
       if(answered) h += '<button class="retrybtn" id="gj-retry" style="max-width:340px;display:block;margin:10px auto 0">' + esc(s.gjRetry) + "</button>";

@@ -8,8 +8,8 @@ var CORE = [
   "assets/fonts/mplus-800.woff2?v=8f31f88257",
   "assets/fonts/mplus-900.woff2?v=2b75acede9",
   "assets/fonts/notosanstc.woff2?v=8cfccdbdad",
-  "assets/mascot.webp",
-  "assets/mascot-128.webp"
+  "assets/tram.webp",
+  "assets/tram-128.webp"
 ];
 var SCOPE = new URL("./", self.location).pathname;   // e.g. /japanese-reading/
 
