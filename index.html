@@ -275,6 +275,7 @@
       .sheet .lbl{font-size:.8rem;font-weight:900;color:var(--ink2);margin:18px 0 4px;letter-spacing:.05em}
       .sheet .lbl::before{content:"● ";color:var(--teal-ink)}
       .sheet .ex{font-size:1.08rem;line-height:1.9}
+      .sheet .ex-art b{background:var(--gram-bg);border-bottom:2.5px solid var(--plum);font-weight:700}
       .sheet .exzh{color:var(--ink2);font-size:.94rem}
       .sheet .body{font-size:1rem;line-height:1.8;margin-top:8px;white-space:pre-line}
       .saved-note{margin-top:18px;display:flex;gap:9px;align-items:center;background:var(--teal-t);color:var(--teal-ink);font-weight:800;border-radius:14px;padding:11px 14px;font-size:.94rem}
@@ -2285,11 +2286,11 @@
       if(/^[、。」「]/.test(t.s)) return false;
       return !/[、。「]$/.test(prev.s);
     }
-    function tokHtml(a, t){
+    function tokHtml(a, t, pos){
       var inner = ruby(t.s, t.r);
       if(t.v || t.g){
         var cls = "tok" + (t.v ? " tok-v" : "") + (t.g ? " tok-g" : "") + (t.v && looked[a.id][t.v] ? " seen" : "") + (t.s.length === 1 && !KANJI.test(t.s) ? " tok-1" : "");
-        return '<button type="button" class="' + cls + ' jp" data-v="' + (t.v||"") + '" data-g="' + (t.g||"") + '">' + inner + "</button>";
+        return '<button type="button" class="' + cls + ' jp" data-v="' + (t.v||"") + '" data-g="' + (t.g||"") + '"' + (pos ? ' data-pos="' + pos + '"' : "") + ">" + inner + "</button>";
       }
       return '<span class="tok jp">' + inner + "</span>";
     }
@@ -2307,7 +2308,7 @@
       h += '<div class="progress-strip" id="pstrip"></div>';
       if(lsOn) h += lsCoverHtml();
       h += '<div class="passage jp" id="passage"' + (lsOn ? " hidden" : "") + ">";
-      a.paragraphs.forEach(function(p){
+      a.paragraphs.forEach(function(p, pi){
         // group tokens into phrases; a line may only break at the space between phrases
         var out = "", open = false;
         p.forEach(function(t, i){
@@ -2315,7 +2316,7 @@
           // a new phrase starts at a space, after 、。」 and before 「 (no space is added there)
           var brk = i > 0 && !sp && !/^[、。」）？！]/.test(t.s) && (/[、。」？！]$/.test(p[i-1].s) || /^「/.test(t.s));
           if(i === 0 || sp || brk){ out += (open ? "</span>" + (sp ? " " : "") : "") + '<span class="ph">'; open = true; }
-          out += tokHtml(a, t);
+          out += tokHtml(a, t, pi + "-" + i);
         });
         h += "<p>" + out + (open ? "</span>" : "") + "</p>";
       });
@@ -2394,7 +2395,7 @@
         b.addEventListener("click", function(){
           var v = b.getAttribute("data-v"), g = b.getAttribute("data-g");
           if(v){ b.classList.add("seen"); openVocab(a, v, g); }
-          else if(g) openGrammar(g);
+          else if(g) openGrammar(g, b.getAttribute("data-pos"));
         });
       });
       Array.prototype.forEach.call(document.querySelectorAll("[data-grammar]"), function(b){
@@ -2520,14 +2521,34 @@
       h += '<div class="saved-note">✓ ' + esc(s.savedNote) + "</div>";
       openSheet(h); updateStrip();
     }
-    function openGrammar(gid){
+    /* The sentence of the article that uses this grammar point, exactly as written there.
+       pos = "paragraph-token" of the tapped word; without it, the first use in the article. */
+    function articleSentence(a, gid, pos){
+      var pi = -1, ti = -1, m = /^(\d+)-(\d+)$/.exec(pos || "");
+      if(m && a.paragraphs[+m[1]] && a.paragraphs[+m[1]][+m[2]] && a.paragraphs[+m[1]][+m[2]].g === gid){ pi = +m[1]; ti = +m[2]; }
+      else a.paragraphs.some(function(p, i){ var j = p.findIndex(function(t){ return t.g === gid; }); if(j >= 0){ pi = i; ti = j; return true; } return false; });
+      if(pi < 0) return "";
+      var p = a.paragraphs[pi], end = /[。！？]$/;
+      var from = ti; while(from > 0 && !end.test(p[from - 1].s)) from--;
+      var to = ti; while(to < p.length - 1 && !end.test(p[to].s)) to++;
+      var h = "";
+      for(var i = from; i <= to; i++){
+        if(i > from && spaceBefore(p[i - 1], p[i])) h += " ";
+        var r = ruby(p[i].s, p[i].r);
+        h += p[i].g === gid ? "<b>" + r + "</b>" : r;
+      }
+      return h;
+    }
+    function openGrammar(gid, pos){
       var g = GRAMMAR[gid]; if(!g || !curArticle) return;
       viewedG[curArticle.id][gid] = true;
       saveState();
       var s = S();
       var h = '<span class="kind g">' + esc(s.kindGrammar) + '</span><h3 class="jp" id="sheet-title">' + furify(patternText(g)) + '</h3><div class="pos">' + esc(pick(g,"t")) + "</div>";
       h += '<div class="lbl">' + esc(s.lblHow) + '</div><div class="body">' + furifyMixed(pick(g,"b")) + "</div>";
-      h += '<div class="lbl">' + esc(s.lblInText) + '</div><div class="ex jp">' + furify(g.exJp) + '</div><div class="exzh">' + esc(pick(g,"ex")) + "</div>";
+      var line = articleSentence(curArticle, gid, pos);
+      if(line) h += '<div class="lbl">' + esc(s.lblInText) + '</div><div class="ex jp ex-art">' + line + "</div>";
+      h += '<div class="lbl">' + esc(s.lblExample) + '</div><div class="ex jp">' + furify(g.exJp) + '</div><div class="exzh">' + esc(pick(g,"ex")) + "</div>";
       h += '<button type="button" class="linkbtn" id="sheet-gidx">' + esc(s.grOpenIndex) + "</button>";
       openSheet(h); updateStrip();
       document.getElementById("sheet-gidx").addEventListener("click", function(){ openGrammarIndex(gid); });

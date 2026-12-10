@@ -19,4 +19,5 @@ mkdir -p /tmp/swroot && ln -sfn "$PWD" /tmp/swroot/japanese-reading
 | `contrast2.js` | 文字對比是否達 WCAG AA |
 | `lv.js` | 各級別站數，用「下一站」走完整條路線 |
 | `features.js` | 單字複習卡、文法總覽、學習紀錄、聽力模式 |
+| `gsheet.js` | 文法卡的「文中句子」是否和文章一字不差 |
 | `cov2.js` | 振假名覆蓋：列出沒有讀音的漢字 |
