@@ -1940,7 +1940,9 @@
 
     function S(){ return UI[lang]; }
     function pick(o, base){ return o[base + "_" + lang]; }
-    function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
+    /* English plurals: strings say "{n} words"; with n = 1 that must read "1 word" */
+    function one(s){ return String(s).replace(/(^|[^\w.])1 (word|day|stop|article|point|card)s\b/g, "$11 $2"); }
+    function esc(s){ return one(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
     /* grammar heading: in English, use pattern_en if given, otherwise drop the Chinese hint in （） */
     function patternText(g){ return lang === "en" ? (g.pattern_en || g.pattern.replace(/（[^）]*）/g, "")) : g.pattern; }
     function gap(){ return lang === "zh" ? "" : " "; }   // Chinese needs no space after full-width punctuation
