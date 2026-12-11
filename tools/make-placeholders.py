@@ -38,6 +38,11 @@ CARDS = [
     ("n3-3", "N3", "03", "熊本ラーメン", "#A4520C", "豚骨・マー油"),
     ("n3-4", "N3", "04", "防災訓練", "#1D7562", "消火器・避難所"),
     ("n3-5", "N3", "05", "卒業の あとで", "#C42E52", "就職・家族"),
+    ("n2-1", "N2", "01", "社会人一年目", "#3B7A1F", "旅行会社・根回し"),
+    ("n2-2", "N2", "02", "阿蘇の 野焼き", "#C42E52", "草原・火・ボランティア"),
+    ("n2-3", "N2", "03", "人吉への ツアー", "#2463BD", "温泉・球磨川・復興"),
+    ("n2-4", "N2", "04", "敬語と 熊本弁", "#6F4CC4", "敬語・方言"),
+    ("n2-5", "N2", "05", "五年後の 私へ", "#A4520C", "手紙・未来"),
 ]
 
 
@@ -75,10 +80,10 @@ def card(name, code, no, title, colour, scene):
     # rail along the bottom of the plate
     fr = ImageFont.truetype(FONT_B, 30)
     d.text(((x0 + x1) // 2, y1 - 48), "熊本線  くまもとせん", font=fr, fill="#FFFFFF", anchor="mm")
-    # the mascot standing on the platform edge
-    m = Image.open(os.path.join(ROOT, "assets", "mascot.webp")).convert("RGBA")
-    m = m.resize((210, int(210 * m.height / m.width)))
-    im.paste(m, (x1 - 230, y1 - 96 - m.height + 30), m)
+    # the tram mascot standing on the platform edge
+    m = Image.open(os.path.join(ROOT, "assets", "tram.webp")).convert("RGBA")
+    m = m.resize((180, int(180 * m.height / m.width)), Image.LANCZOS)
+    im.paste(m, (x1 - 200, y1 - 96 - m.height + 30), m)
     # track under the plate
     d.rectangle((0, H - 92, W, H - 80), fill=colour)
     for x in range(20, W, 70):

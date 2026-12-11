@@ -4,49 +4,49 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="assets/favicon.ico" sizes="any" />
-    <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
-    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="icon" href="assets/favicon.ico?v=2" sizes="any" />
+    <link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2" />
     <meta name="theme-color" content="#FFE1E7" />
     <meta name="description" content="從 N5 開始的分級日文閱讀：讀短文、點字查意思、看懂文法、做測驗，生詞自動收進單字本。還有五十音圖與小練習。" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="讀日文小工程｜一篇一篇，慢慢讀上去" />
     <meta property="og:description" content="從 N5 開始的分級日文閱讀：讀短文、點字查意思、看懂文法、做測驗，生詞自動收進單字本。" />
     <meta property="og:url" content="https://yayacyan.github.io/japanese-reading/" />
-    <meta property="og:image" content="https://yayacyan.github.io/japanese-reading/assets/og-image.png" />
+    <meta property="og:image" content="https://yayacyan.github.io/japanese-reading/assets/og-image.png?v=2" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://yayacyan.github.io/japanese-reading/assets/og-image.png" />
+    <meta name="twitter:image" content="https://yayacyan.github.io/japanese-reading/assets/og-image.png?v=2" />
     <title>讀日文小工程</title>
-    <link rel="preload" href="assets/fonts/mplus-400.woff2?v=d323bfde45" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="assets/fonts/mplus-800.woff2?v=84aa865f30" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/mplus-400.woff2?v=79f0084b47" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/mplus-800.woff2?v=8f31f88257" as="font" type="font/woff2" crossorigin />
     <style>
       /* 自架字型：只含本站用到的字，改文字後請跑 tools/build-fonts.py 重新產生 */
-      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/mplus-400.woff2?v=d323bfde45) format("woff2")}
-      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/mplus-700.woff2?v=693d6892a5) format("woff2")}
-      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/mplus-800.woff2?v=84aa865f30) format("woff2")}
-      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:900;font-display:swap;src:url(assets/fonts/mplus-900.woff2?v=b50390fad1) format("woff2")}
-      @font-face{font-family:"Noto Sans TC";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/notosanstc.woff2?v=464f356610) format("woff2")}
+      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/mplus-400.woff2?v=79f0084b47) format("woff2")}
+      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/mplus-700.woff2?v=4434bd1101) format("woff2")}
+      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/mplus-800.woff2?v=8f31f88257) format("woff2")}
+      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:900;font-display:swap;src:url(assets/fonts/mplus-900.woff2?v=2b75acede9) format("woff2")}
+      @font-face{font-family:"Noto Sans TC";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/notosanstc.woff2?v=8cfccdbdad) format("woff2")}
       :root{
         /* Layout concept: a printed railway route map. Paper ground, white station plates, one coloured line per level. */
         --bg:#F4F5F0; --surface:#FFFFFF; --surface2:#ECEFE8; --ink:#1E2A32; --ink2:#55616A; --line:#D9DED5;
         --board:#1B242E; --board-2:#26313C; --board-ink:#F3F0E6; --board-amber:#FFC24B; --night:#1B242E;
         --coral:#EE6A86; --blue:#4F8FE3; --orange:#EF8F3C; --plum:#9070DA; --teal:#2FA78C;
-        --coral-t:#FFE9EF; --blue-t:#E7F1FF; --orange-t:#FFF0E3; --plum-t:#F2ECFF; --teal-t:#E1F6EF;
+        --green:#5FA83A; --green-t:#E8F5DE; --coral-t:#FFE9EF; --blue-t:#E7F1FF; --orange-t:#FFF0E3; --plum-t:#F2ECFF; --teal-t:#E1F6EF;
         --gram-bg:#F2ECFF; --shadow:0 1px 2px rgba(30,42,50,.06),0 6px 18px rgba(30,42,50,.07); --shadow-lg:0 2px 4px rgba(30,42,50,.08),0 14px 34px rgba(30,42,50,.12);
         --radius:24px; --top-h:66px;
         /* text and filled-button colors that pass WCAG AA contrast */
-        --coral-ink:#C42E52; --teal-ink:#1D7562; --orange-ink:#A4520C; --blue-ink:#2463BD; --plum-ink:#6F4CC4; --on-accent:#FFFFFF;
+        --coral-ink:#C42E52; --teal-ink:#1D7562; --orange-ink:#A4520C; --blue-ink:#2463BD; --plum-ink:#6F4CC4; --green-ink:#3B7A1F; --on-accent:#FFFFFF;
       }
       @media (prefers-color-scheme: dark){
         :root{
           --bg:#11161C; --surface:#1A222B; --surface2:#222C36; --ink:#EEF2F4; --ink2:#AEB8C0; --line:#2E3A45;
           --board:#0A0F14; --board-2:#151C24; --board-ink:#F3F0E6; --board-amber:#FFC24B; --night:#203043;
           --coral:#FF9AB0; --blue:#8DBBFF; --orange:#FFB878; --plum:#C7AEFF; --teal:#7FDCC4;
-          --coral-t:#4A2C36; --blue-t:#25344D; --orange-t:#4A3526; --plum-t:#372D52; --teal-t:#1F4239;
+          --green:#A6DB86; --green-t:#24391B; --coral-t:#4A2C36; --blue-t:#25344D; --orange-t:#4A3526; --plum-t:#372D52; --teal-t:#1F4239;
           --gram-bg:#372D52; --shadow:0 10px 30px rgba(0,0,0,.4); --shadow-lg:0 14px 34px rgba(0,0,0,.5);
-          --coral-ink:#FF9AB0; --teal-ink:#7FDCC4; --orange-ink:#FFB878; --blue-ink:#8DBBFF; --plum-ink:#C7AEFF; --on-accent:#1D1B26;
+          --coral-ink:#FF9AB0; --teal-ink:#7FDCC4; --orange-ink:#FFB878; --blue-ink:#8DBBFF; --plum-ink:#C7AEFF; --green-ink:#A6DB86; --on-accent:#1D1B26;
         }
       }
       *{box-sizing:border-box}
@@ -59,7 +59,7 @@
       button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
       img{display:block;max-width:100%}
       .wrap{max-width:1080px;margin:0 auto;padding:0 16px 96px}
-      #view-reader,#view-book,#view-gojuon{max-width:900px;margin:0 auto}
+      #view-reader,#view-book,#view-gojuon,#view-review,#view-grammar,#view-stats{max-width:900px;margin:0 auto}
       @keyframes pop{0%{transform:scale(.96);opacity:0}100%{transform:none;opacity:1}}
       @keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
       @keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
@@ -275,6 +275,7 @@
       .sheet .lbl{font-size:.8rem;font-weight:900;color:var(--ink2);margin:18px 0 4px;letter-spacing:.05em}
       .sheet .lbl::before{content:"● ";color:var(--teal-ink)}
       .sheet .ex{font-size:1.08rem;line-height:1.9}
+      .sheet .ex-art b{background:var(--gram-bg);border-bottom:2.5px solid var(--plum);font-weight:700}
       .sheet .exzh{color:var(--ink2);font-size:.94rem}
       .sheet .body{font-size:1rem;line-height:1.8;margin-top:8px;white-space:pre-line}
       .saved-note{margin-top:18px;display:flex;gap:9px;align-items:center;background:var(--teal-t);color:var(--teal-ink);font-weight:800;border-radius:14px;padding:11px 14px;font-size:.94rem}
@@ -359,7 +360,7 @@
       .fl.flipping{color:var(--board-amber)}
       :lang(en) .fl{min-width:.62em}
       :lang(en) .flap-h{font-size:clamp(1.8rem,5.4vw,4.2rem)}
-      .mascot2{position:absolute;right:22px;top:-10px;width:150px;height:auto;z-index:2;filter:drop-shadow(0 12px 12px rgba(0,0,0,.28))}
+      .mascot2{position:absolute;right:26px;top:-2px;width:136px;height:auto;z-index:2;filter:drop-shadow(0 12px 12px rgba(0,0,0,.28))}
       .hero-sub{margin:0;color:var(--ink2);font-size:1.02rem;max-width:30em;text-wrap:pretty}
       .hero-cta{display:flex;flex-direction:column;gap:10px}
       .ticket-btn{position:relative;min-height:56px;padding:10px 26px;border-radius:10px;font-weight:900;font-size:1rem;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -384,7 +385,7 @@
       .route-head h2{margin:0;font-size:clamp(1.7rem,3.6vw,2.6rem);font-weight:900;line-height:1.2}
       .ride{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;font-weight:800;font-size:.88rem;color:var(--ink2);background:var(--surface);border:1.5px dashed var(--line);border-radius:10px;padding:8px 14px}
       .ride-k{color:var(--ink)}
-      .punches{display:inline-flex;gap:6px}
+      .punches{display:inline-flex;flex-wrap:wrap;gap:6px;max-width:100%}
       .punches i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);display:inline-block}
       .punches i.on{background:var(--ink);border-color:var(--ink)}
       .strip{position:sticky;top:var(--top-h);z-index:6;background:var(--bg);margin:14px -16px 0;padding:0 16px;border-bottom:1px solid var(--line)}
@@ -522,16 +523,137 @@
       @keyframes punch{0%{transform:scale(0)}100%{transform:scale(1)}}
       .quiz-result .res-mascot{animation:none}
       @media (max-width:560px){ .sign-main{padding:14px 14px 10px;gap:12px} .sign-code{width:50px;height:50px} .ride5 .t{font-size:.7rem} .sign-nb{font-size:.8rem} }
+      /* ---- four tabs: icons; on phones they become a bottom bar ---- */
+      .tab svg{width:18px;height:18px;flex:none}
+      :root{--heat0:#E6EAE2;--heat1:#B9E3D6;--heat2:#4DB394;--heat3:#1D7562}
+      @media (prefers-color-scheme: dark){ :root{--heat0:#26303A;--heat1:#285A4C;--heat2:#3E9F85;--heat3:#8FE3CC} }
+      @media (max-width:640px){
+        .topbar-in{justify-content:flex-start}
+        .topbar .brand{display:flex} .topbar .brand span{display:inline;font-size:.98rem}
+        .topbar .kofi{margin-left:auto}
+        .tabs{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--surface);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(30,42,50,.08)}
+        .tabs .tab{position:relative;flex-direction:column;justify-content:center;gap:1px;min-height:56px;padding:4px 2px;border:none;border-radius:14px;background:none;font-size:.74rem;color:var(--ink2);box-shadow:none}
+        .tabs .tab svg{width:40px;height:26px;padding:2px 9px;border-radius:999px;box-sizing:border-box}
+        .tabs .tab:hover{transform:none}
+        .tabs .tab[aria-current="page"]{background:none;color:var(--coral-ink);box-shadow:none}
+        .tabs .tab[aria-current="page"] svg{background:var(--coral-t)}
+        .tabs .tab .badge{position:absolute;top:2px;left:calc(50% + 8px);min-width:19px;height:19px;padding:0 5px;font-size:.7rem;background:var(--coral-ink);color:var(--on-accent);box-shadow:0 0 0 2px var(--surface)}
+        .wrap{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+        .toast{bottom:calc(86px + env(safe-area-inset-bottom))}
+      }
+      @media (max-width:340px){ .topbar .brand span{display:none} }
+      .linkbtn{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:var(--surface);font-weight:800;font-size:.9rem;color:var(--plum-ink)}
+      .linkbtn:hover{border-color:var(--plum)}
+
+      /* ---- word review ---- */
+      .rv-banner{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--surface);border:2px solid var(--line);border-left:8px solid var(--blue-ink);border-radius:18px;padding:14px 16px;margin:16px 0 0;box-shadow:var(--shadow)}
+      .rv-banner.done{border-left-color:var(--teal-ink)}
+      .rv-banner b{font-size:1.05rem} .rv-banner p{margin:2px 0 0;color:var(--ink2);font-size:.9rem}
+      .rv-banner .ticket-btn{min-height:50px}
+      @media (max-width:560px){ .rv-banner .ticket-btn{width:100%} }
+      .rv-prog{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin:20px 0 6px}
+      .rv-prog i{display:block;height:100%;background:var(--blue-ink);border-radius:99px;transition:width .3s}
+      .rv-count{color:var(--ink2);font-weight:800;font-size:.88rem}
+      .rcard{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:30px 20px 24px;margin-top:10px;text-align:center}
+      .rc-w{font-size:clamp(2.1rem,9vw,3.1rem);font-weight:800;line-height:1.35;word-break:keep-all}
+      .rc-pos{color:var(--ink2);font-weight:700;font-size:.85rem;margin-top:2px}
+      .rc-back{border-top:2px dashed var(--line);margin-top:16px;padding-top:4px;animation:pop .22s cubic-bezier(.2,.8,.2,1)}
+      .rc-w rt{font-size:.36em;font-weight:700}
+      .rc-r{font-size:1.45rem;font-weight:800}
+      .rc-mean{font-size:1.2rem;font-weight:900;color:var(--coral-ink);margin-top:10px}
+      .rc-ex{margin-top:12px;font-size:1.04rem;line-height:1.9}
+      .rc-exzh{color:var(--ink2);font-size:.92rem}
+      .rc-src{color:var(--ink2);font-size:.8rem;font-weight:700;margin-top:10px}
+      .rv-grade{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+      .rv-grade button{min-height:66px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 8px;transition:transform .15s}
+      .rv-grade button:active{transform:scale(.97)}
+      .rv-grade b{font-size:1.08rem;font-weight:900} .rv-grade small{font-weight:700;font-size:.76rem;line-height:1.3}
+      .rv-no{background:var(--surface);border:2px solid var(--coral-ink);color:var(--coral-ink)}
+      .rv-yes{background:var(--teal-ink);color:var(--on-accent);border:2px solid var(--teal-ink)}
+      .rv-end img{width:96px;height:auto;margin:0 auto 8px}
+      .srs-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.8rem;color:var(--ink2);font-weight:700;margin-top:4px}
+      .chip-m{background:var(--teal-t);color:var(--teal-ink);border-radius:99px;padding:1px 9px;font-weight:900}
+
+      /* ---- grammar index ---- */
+      .gr-search{width:100%;min-height:50px;border-radius:16px;border:2px solid var(--line);background:var(--surface);padding:10px 16px;font:inherit;font-size:1rem;color:var(--ink);margin-top:16px}
+      .gr-search:focus{outline:3px solid var(--blue);outline-offset:1px}
+      .gr-chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+      .gr-chip{min-height:42px;padding:6px 15px;border-radius:999px;border:2px solid var(--line);background:var(--surface);font-weight:800;font-size:.88rem}
+      .gr-chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+      .gr-total{color:var(--ink2);font-weight:700;font-size:.9rem;margin:14px 0 0}
+      .gr-lv{margin-top:20px}
+      .gr-lv h2{font-size:1.12rem;display:flex;align-items:center;gap:10px;margin:0 0 10px}
+      .gr-lv h2 .dot{width:13px;height:13px;border-radius:50%;background:var(--surface);box-shadow:0 0 0 4px var(--c)}
+      .gr-lv h2 small{color:var(--ink2);font-weight:700;font-size:.82rem}
+      .gr-item{background:var(--surface);border:2px solid var(--line);border-left:6px solid var(--c);border-radius:16px;margin-bottom:8px}
+      .gr-item summary{list-style:none;cursor:pointer;display:flex;gap:4px 12px;align-items:baseline;flex-wrap:wrap;padding:12px 46px 12px 14px;position:relative;min-height:50px;border-radius:12px}
+      .gr-item summary::-webkit-details-marker{display:none}
+      .gr-item summary::after{content:"+";position:absolute;right:16px;top:10px;font-weight:900;font-size:1.3rem;color:var(--ink2);line-height:1.4}
+      .gr-item[open] summary::after{content:"−"}
+      .gr-item summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+      .gr-item .pat{font-weight:800;font-size:1.08rem}
+      .gr-item .tt{color:var(--ink2);font-weight:700;font-size:.9rem}
+      .seen-b{font-size:.72rem;font-weight:900;color:var(--teal-ink);background:var(--teal-t);border-radius:99px;padding:1px 8px;align-self:center}
+      .gr-body{padding:0 16px 16px;border-top:1px dashed var(--line)}
+      .gr-body .lbl{font-size:.78rem;font-weight:900;color:var(--ink2);margin:14px 0 4px;letter-spacing:.04em}
+      .gr-body .ex{font-size:1.05rem;line-height:1.9}
+      .gr-body .exzh{color:var(--ink2);font-size:.92rem}
+      .gr-arts{display:flex;flex-wrap:wrap;gap:8px}
+      .gr-art{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:4px 14px 4px 5px;border-radius:999px;border:2px solid var(--line);background:var(--surface);font-weight:800;font-size:.88rem;text-align:left}
+      .gr-art:hover{border-color:var(--c)}
+      .gr-art .code{background:var(--c);color:var(--on-accent);border-radius:99px;padding:3px 9px;font-size:.74rem;white-space:nowrap}
+
+      /* ---- learning record ---- */
+      .st-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+      @media (max-width:640px){ .st-tiles{grid-template-columns:repeat(2,minmax(0,1fr))} }
+      .st-tile{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow)}
+      .st-k{font-size:.82rem;font-weight:800;color:var(--ink2)}
+      .st-v{font-size:2.1rem;font-weight:900;line-height:1.25;font-variant-numeric:tabular-nums}
+      .st-v small{font-size:.9rem;color:var(--ink2);font-weight:800;margin-left:4px}
+      .st-s{font-size:.78rem;color:var(--ink2);font-weight:700}
+      .cal{display:grid;grid-template-columns:repeat(7,minmax(0,42px));gap:6px;margin-top:6px}
+      .cal .wd{font-size:.74rem;color:var(--ink2);text-align:center;font-weight:800}
+      .cal i{display:block;aspect-ratio:1;border-radius:7px;background:var(--heat0)}
+      .cal i.l1,.cal-leg i.l1{background:var(--heat1)} .cal i.l2,.cal-leg i.l2{background:var(--heat2)} .cal i.l3,.cal-leg i.l3{background:var(--heat3)}
+      .cal i.today{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink)}
+      .cal i.fut{visibility:hidden}
+      .cal-leg{display:flex;align-items:center;gap:5px;font-size:.76rem;color:var(--ink2);font-weight:700;margin-top:12px}
+      .cal-leg i{width:15px;height:15px;border-radius:4px;background:var(--heat0)}
+      .lvp{margin-top:16px}
+      .lvp-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:800}
+      .lvp-h span{color:var(--ink2);font-size:.88rem;font-variant-numeric:tabular-nums}
+      .bar{height:10px;border-radius:99px;background:var(--surface2);overflow:hidden;margin:6px 0 3px}
+      .bar i{display:block;height:100%;background:var(--c);border-radius:99px}
+      .lvp small{color:var(--ink2);font-weight:700;font-size:.8rem}
+
+      /* ---- read aloud / listening mode ---- */
+      .ls-tools{display:flex;gap:6px;flex-wrap:wrap}
+      .tool-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 13px;border-radius:999px;border:2px solid var(--line);background:var(--surface);font-weight:800;font-size:.85rem;white-space:nowrap}
+      .tool-btn svg{width:17px;height:17px;flex:none}
+      .tool-btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+      .tool-btn .tb-s{display:none}
+      @media (max-width:640px){ .toolbar{gap:6px 12px} .tool-btn{padding:4px 11px} .tool-btn .tb-l{display:none} .tool-btn .tb-s{display:inline} .toolbar .furi-state{display:none} }
+      .passage > p.speaking{background:var(--teal-t);border-radius:12px;box-shadow:0 0 0 8px var(--teal-t)}
+      .ls-cover{border:2.5px dashed var(--line);border-radius:var(--radius);padding:26px 18px;text-align:center;background:var(--surface);margin-top:14px}
+      .ls-cover .ls-ic svg{width:44px;height:44px;color:var(--teal-ink)}
+      .ls-cover b{display:block;font-size:1.15rem;margin-top:4px}
+      .ls-cover p{color:var(--ink2);margin:6px auto 16px;max-width:30em}
+      .ls-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+      .ls-row .ticket-btn{min-height:52px}
+      .ls-row .ticket-btn svg{width:18px;height:18px}
+      .ls-st{margin-top:12px;font-weight:800;color:var(--teal-ink);min-height:1.6em}
     </style>
   </head>
   <body>
     <a class="skip" id="skip" href="#content">跳到主要內容</a>
     <div class="topbar">
       <div class="topbar-in">
-        <button class="brand" id="brand" aria-label="讀日文小工程"><img src="assets/mascot-128.webp" alt="" width="38" height="30"><span id="brand-name">讀日文小工程</span></button>
+        <button class="brand" id="brand" aria-label="讀日文小工程"><img src="assets/tram-128.webp" alt="" width="30" height="38"><span id="brand-name">讀日文小工程</span></button>
         <nav class="tabs" aria-label="Main">
           <button class="tab" id="tab-home" aria-current="page"></button>
           <button class="tab" id="tab-book"></button>
+          <button class="tab" id="tab-grammar"></button>
+          <button class="tab" id="tab-stats"></button>
         </nav>
         <a class="kofi" id="kofi" href="https://ko-fi.com/kanjicoffee" target="_blank" rel="noopener" aria-label="贊助支持（在新分頁開啟 Ko-fi）" title="贊助支持（Ko-fi）"><span class="cup" aria-hidden="true">☕</span><span class="lbl" id="kofi-lbl">贊助支持</span></a>
         <div class="langseg" role="group" aria-label="Language">
@@ -545,6 +667,9 @@
       <main id="view-reader" hidden></main>
       <main id="view-gojuon" hidden></main>
       <main id="view-book" hidden></main>
+      <main id="view-review" hidden></main>
+      <main id="view-grammar" hidden></main>
+      <main id="view-stats" hidden></main>
       <footer id="foot"></footer>
     </div>
     <div id="sheet-root"></div>
@@ -554,7 +679,19 @@
     /* ============ i18n: UI strings ============ */
     var UI = {
       zh: {
-        tabHome:"閱讀清單", tabBook:"我的單字本",
+        tabHome:"閱讀", tabBook:"單字本", tabGrammar:"文法", tabStats:"紀錄", tabDue:"，{n} 個待複習",
+        heroReview:"複習單字：今天 {n} 個",
+        revCode:"複習", revTitle:"單字複習", revBack:"← 回單字本", revDue:"今天要複習 {n} 個單字", revBannerSub:"看單字，先想意思和讀音，再翻面對答案。", revStart:"開始複習",
+        revNone:"今天的複習都完成了", revNext:"下一批：{d}，{n} 個", revToday:"今天", revTomorrow:"明天", revInDays:"{n} 天後",
+        revFlip:"翻面看答案", revForgot:"忘了", revKnew:"記得", revForgotHint:"等一下再考一次", revKnewHint:"{d}再出現", revProg:"完成 {i} / {n}",
+        revDoneT:"今天的複習完成了！", revDoneB:"複習了 {n} 個單字，其中 {f} 個第一次沒想起來，明天會再出現。", revDoneAll:"複習了 {n} 個單字，全部一次就想起來了。",
+        revEmptyT:"還沒有要複習的單字", revEmptyB:"先去讀一篇文章，點文中藍色虛線的單字，它就會進到複習裡。",
+        bookMastered:"熟記", bookNextIn:"下次複習：{d}",
+        grCode:"文法", grTitle:"文法總覽", grSub:"所有文章裡的文法點都在這裡，依級別排好。點開看用法和例句，也能跳回用到它的文章。", grSearch:"搜尋：ても、應該、passive…", grSearchLbl:"搜尋文法", grLevelsLbl:"依級別篩選", grAll:"全部", grCount:"{n} 個文法點", grNone:"找不到符合的文法點，換個關鍵字試試。", grUsedIn:"出現在", grSeen:"看過", grOpenIndex:"在文法總覽看這個文法 →",
+        stCode:"紀錄", stTitle:"學習紀錄", stSub:"你的進度只存在這台裝置的瀏覽器裡，不用帳號。", stStreak:"連續學習", stDays:"天", stStreakSub:"最長 {n} 天", stStations:"讀完的站", stStationsSub:"答對一半以上才算", stAcc:"測驗答對率", stAccSub:"共作答 {n} 題", stWords:"單字本", stWordsSub:"熟記 {n} 個",
+        stCal:"最近五週", stCalSub:"一格是一天。顏色越深，那天作答和複習的量越多。", stWeek:["一","二","三","四","五","六","日"], stLess:"少", stMore:"多", stCellNone:"{d}：沒有練習", stCell:"{d}：作答 {a} 題、複習 {r} 個", stCalAria:"最近五週裡有 {n} 天有練習",
+        stLevels:"各級別進度", stLvDone:"{d} / {t} 站", stLvAcc:"答對率 {p}%（{n} 題）", stLvNoQ:"還沒作答", stGo:"從第一篇開始讀 →",
+        lsPlay:"朗讀", lsStop:"停止", lsSlow:"慢速", lsSlowS:"慢", lsMode:"聽力模式", lsCoverT:"聽力模式：先用耳朵聽", lsCoverB:"文字先藏起來。聽完直接做下面的測驗，再打開原文對答案。", lsShow:"顯示原文", lsPara:"正在唸第 {i} / {n} 段",
         heroTitle:'一篇一篇，<span style="white-space:nowrap"><span class="hl">慢慢讀</span>上去。</span>', heroLines:["一站一站，","慢慢讀上去。"],
         boardNext:"下一站", boardDone:"全線讀完", routeTitle:"選一站上車", ticketLabel:"乘車記錄", ticketDone:"讀完 {d}／{t} 站", ticketWords:"單字本 {n} 個", ticketWords1:"單字本 1 個", here:"你在這一站", heroContinue:"繼續：{n} 站 {t}", heroAgain:"全線讀完：從第 01 站再搭一次", qRightN:"答對 {n}/{t}", qDoneN:"已答 {n}/{t}", punched:"已剪票：這一站讀完了", notPunched:"答對一半以上才會剪票。再讀一次短文，然後重做測驗。", bookCode:"單字",
         heroSub:"從五十音出發，一級一級往上讀。每一篇都是熊本日常的小故事：點字查意思、看文法、做測驗，生詞自動收進你的單字本。",
@@ -567,20 +704,19 @@
           ["點單字查解釋","點文中藍色虛線的單字，看意思、讀音和例句。","var(--orange-ink)"],
           ["文法亮點","紫色標亮的是本篇重點文法，點了看白話說明。","var(--plum-ink)"],
           ["理解測驗","幾題選擇題，最後一題要把前後句連起來想。答完馬上看解說。","var(--teal-ink)"],
-          ["自動收進單字本","查過的單字自動收藏，之後隨時回來複習。","var(--coral-ink)"]
+          ["收進單字本、隔天複習","查過的單字自動收藏，用翻卡複習，記得的字隔越久才再出現。","var(--coral-ink)"]
         ],
-        levelsTitle:"升級路線", levelsSub:"入門五十音 ▶ 初級 ▶ N5 ▶ N4 ▶ N3 ▶ N2 ▶ N1，一級一級往上。先學五十音，再讀 N5 試作三篇。",
+        levelsTitle:"升級路線", levelsSub:"入門五十音 ▶ 初級 ▶ N5 ▶ N4 ▶ N3 ▶ N2 ▶ N1，一級一級往上。先學五十音，再從初級一站一站往上讀。",
         soon:"準備中", live:"已開放", articlesUnit:"篇",
-        soonTitle:"這個級別還在準備中", soonBody:"這個級別的文章還在寫，先讀已經開放的初級到 N3 吧。", soonBack:"回到你現在的級別",
+        soonTitle:"這個級別還在準備中", soonBody:"這個級別的文章還在寫，先讀已經開放的初級到 N2 吧。", soonBack:"回到你現在的級別",
         startRead:"上車閱讀", readAgain:"再搭一次", doneBadge:"已完成",
         metaChars:"字", metaGrammar:"個文法點", metaQuiz:"題測驗", metaMin:"分鐘",
         modsTitle:"還在蓋的路線", modsSub:"架構先留好位置，這一版還沒開放。",
         mods:[
-          ["文法加強","把文章裡的文法點抽出來做專項練習，再連回去看上下文。","var(--plum-t)","var(--plum-ink)"],
-          ["單字加強","用間隔複習幫你記住單字本裡的詞：今天查的，明天、三天後、七天後再考你。","var(--blue-t)","var(--blue-ink)"],
+          ["文法練習","把文法總覽裡的文法點做成專項練習題，再連回文章看上下文。","var(--plum-t)","var(--plum-ink)"],
           ["考前複習","照 JLPT 讀解的格式出限時測驗，考前集中衝刺。","var(--orange-t)","var(--orange-ink)"]
         ],
-        foot:"讀日文小工程 · 初級到 N3 共 23 篇 · 文章為原創內容",
+        foot:"讀日文小工程 · 初級到 N2 共 28 篇 · 文章為原創內容",
         back:"← 回清單",
         furi:"ふりがな 注音", furiOn:"開", furiOff:"關",
         legendV:"單字（點了查解釋）", legendG:"文法亮點（點了看說明）",
@@ -624,7 +760,19 @@
         listen:"聽發音", noVoice:"這台裝置沒有日文語音，暫時無法播放發音。", skip:"跳到主要內容", furiAria:"ふりがな 注音"
       },
       en: {
-        tabHome:"Articles", tabBook:"My Wordbook",
+        tabHome:"Read", tabBook:"Words", tabGrammar:"Grammar", tabStats:"Progress", tabDue:", {n} due for review",
+        heroReview:"Review words: {n} due today",
+        revCode:"REV", revTitle:"Word Review", revBack:"← Back to wordbook", revDue:"{n} words to review today", revBannerSub:"See the word, recall its meaning and reading, then flip to check.", revStart:"Start review",
+        revNone:"All done for today", revNext:"Next batch: {d}, {n} words", revToday:"today", revTomorrow:"tomorrow", revInDays:"in {n} days",
+        revFlip:"Flip to see the answer", revForgot:"Forgot", revKnew:"Got it", revForgotHint:"Comes back later in this session", revKnewHint:"Back {d}", revProg:"{i} of {n} done",
+        revDoneT:"Review complete!", revDoneB:"You reviewed {n} words; {f} needed a second try and will come back tomorrow.", revDoneAll:"You reviewed {n} words and remembered every one first time.",
+        revEmptyT:"Nothing to review yet", revEmptyB:"Read an article and tap the words with a blue dotted line; they'll show up here for review.",
+        bookMastered:"Mastered", bookNextIn:"Next review: {d}",
+        grCode:"GR", grTitle:"Grammar Index", grSub:"Every grammar point from the articles, sorted by level. Open one for the explanation and an example, or jump to the articles that use it.", grSearch:"Search: ても, should, passive…", grSearchLbl:"Search grammar", grLevelsLbl:"Filter by level", grAll:"All", grCount:"{n} grammar points", grNone:"No grammar points match. Try another word.", grUsedIn:"Used in", grSeen:"Seen", grOpenIndex:"See this in the Grammar Index →",
+        stCode:"LOG", stTitle:"Your Progress", stSub:"Your progress lives only in this device's browser. No account needed.", stStreak:"Day streak", stDays:"days", stStreakSub:"Longest: {n} days", stStations:"Stations done", stStationsSub:"Half the quiz right or better", stAcc:"Quiz accuracy", stAccSub:"{n} questions answered", stWords:"Wordbook", stWordsSub:"{n} mastered",
+        stCal:"Last five weeks", stCalSub:"Each square is a day. The darker it is, the more questions and reviews you did.", stWeek:["M","T","W","T","F","S","S"], stLess:"Less", stMore:"More", stCellNone:"{d}: no practice", stCell:"{d}: {a} questions, {r} reviews", stCalAria:"You practised on {n} of the last 35 days",
+        stLevels:"Progress by level", stLvDone:"{d} of {t} stations", stLvAcc:"{p}% correct ({n} questions)", stLvNoQ:"No answers yet", stGo:"Start with the first article →",
+        lsPlay:"Listen", lsStop:"Stop", lsSlow:"Slow", lsSlowS:"½", lsMode:"Listening mode", lsCoverT:"Listening mode: ears first", lsCoverB:"The text is hidden. Listen, answer the quiz below, then show the text to check.", lsShow:"Show the text", lsPara:"Reading paragraph {i} of {n}",
         heroTitle:'Read your way up, <span class="hl">one article</span> at a time.', heroLines:["One stop","at a time."],
         boardNext:"Next stop", boardDone:"Line complete", routeTitle:"Pick a stop and board", ticketLabel:"Your ride", ticketDone:"{d} of {t} stops read", ticketWords:"{n} words saved", ticketWords1:"1 word saved", here:"You are here", heroContinue:"Continue: stop {n}, {t}", heroAgain:"Line complete: ride again from stop 01", qRightN:"{n}/{t} correct", qDoneN:"{n}/{t} answered", punched:"Ticket punched: stop complete", notPunched:"Get at least half right to punch the ticket. Read the passage again, then retake the quiz.", bookCode:"Words",
         heroKana:"New to kana? Start with the kana charts →", heroRead:"I know kana: board at Beginner stop 01",
@@ -639,18 +787,17 @@
           ["Comprehension quiz","A few questions — the last one asks you to connect the sentences. Explanations right away.","var(--teal-ink)"],
           ["Auto-saved wordbook","Every word you look up is collected for you to review later.","var(--coral-ink)"]
         ],
-        levelsTitle:"The road up", levelsSub:"Intro Kana ▶ Beginner ▶ N5 ▶ N4 ▶ N3 ▶ N2 ▶ N1, one level at a time. Learn the kana first, then read the three N5 pilot articles.",
+        levelsTitle:"The road up", levelsSub:"Intro Kana ▶ Beginner ▶ N5 ▶ N4 ▶ N3 ▶ N2 ▶ N1, one level at a time. Learn the kana first, then ride up from Beginner one station at a time.",
         soon:"Coming soon", live:"Open", articlesUnit:"articles",
-        soonTitle:"This level is still in the works", soonBody:"Articles for this level are still being written. Beginner to N3 are open in the meantime.", soonBack:"Back to your current level",
+        soonTitle:"This level is still in the works", soonBody:"Articles for this level are still being written. Beginner to N2 are open in the meantime.", soonBack:"Back to your current level",
         startRead:"Board", readAgain:"Ride again", doneBadge:"Finished",
         metaChars:"characters", metaGrammar:"grammar points", metaQuiz:"quiz questions", metaMin:"min",
         modsTitle:"Lines under construction", modsSub:"Their places are reserved in the design. Not open in this version yet.",
         mods:[
-          ["Grammar Boost","Pull the grammar points out of the articles for focused practice, then jump back to the context.","var(--plum-t)","var(--plum-ink)"],
-          ["Vocab Boost","Spaced review for your wordbook: today's words come back tomorrow, in 3 days, in 7 days.","var(--blue-t)","var(--blue-ink)"],
+          ["Grammar Drills","Turn the Grammar Index into focused practice questions, then jump back to the context.","var(--plum-t)","var(--plum-ink)"],
           ["Exam Prep","Timed quizzes in real JLPT reading format, for a final push before the test.","var(--orange-t)","var(--orange-ink)"]
         ],
-        foot:"Reading Japanese Project · 23 articles from Beginner to N3 · All passages are original",
+        foot:"Reading Japanese Project · 28 articles from Beginner to N2 · All passages are original",
         back:"← Back to list",
         furi:"Furigana", furiOn:"On", furiOff:"Off",
         legendV:"Word (tap for meaning)", legendG:"Grammar highlight (tap for note)",
@@ -784,7 +931,27 @@
       kara:{pattern:"〜から",t_zh:"因為〜（理由在前面）",t_en:"Because — the reason comes first",b_zh:"「から」黏在理由那句話的最後面，意思是「因為〜」。順序跟中文一樣，先講理由，再講結果；只是中文的「因為」放在句首，日文的「から」放在理由的句尾。「因為明天要煮咖哩，所以買了材料」→ 明日は カレーを 作りますから、材料を 買いました。注意：放在名詞後面的「から」是「從〜」的意思，例如「駅から」（從車站），跟這裡不一樣。",b_en:"Japanese usually puts the reason first: reason + から, then the result. 'Because I'm making curry tomorrow, I bought the ingredients.' Careful: から right after a noun means 'from' (駅から = from the station) — a different use.",exJp:"明日は カレーを 作りますから、材料を 買いました。",ex_zh:"因為明天要煮咖哩，所以我買了材料。",ex_en:"Because I'm making curry tomorrow, I bought the ingredients."},
       kute:{pattern:"〜くて／〜で",t_zh:"形容詞的連接：又〜又〜",t_en:"Joining adjectives: 'sweet and tasty'",b_zh:"い形容詞要連接下一句時，把結尾的「い」換成「くて」：甘い→甘くて。中文說「又甜又好吃」，日文就是「甘くて、おいしいです」。例外：いい→よくて。な形容詞則是加「で」：静か→静かで（電車の 中は 静かで、きれいです）。",b_en:"To join an i-adjective to what follows, change the final い to くて: 甘い → 甘くて ('sweet and…'). Exception: いい → よくて. For na-adjectives add で instead: 静か → 静かで (電車の 中は 静かで、きれいです).",exJp:"熊本の トマトは 甘くて、おいしいです。",ex_zh:"熊本的番茄又甜又好吃。",ex_en:"Kumamoto tomatoes are sweet and tasty."},
       teOrder:{pattern:"〜て、〜",t_zh:"動作的順序：先〜再〜",t_en:"Order of actions: first…, then…",b_zh:"兩個動作有先後順序時，前面的動詞用「て」形連接：帰って、入れました = 回家之後，把東西放進冰箱。「て」形就像動作之間的接力棒。",b_en:"When actions happen in order, put the first verb in the て-form: 帰って、入れました = 'I came home, then put them in the fridge.'",exJp:"家に 帰って、すぐに 魚と トマトを 冷蔵庫に 入れました。",ex_zh:"回到家之後，我馬上把魚和番茄放進冰箱。",ex_en:"When I got home, I put the fish and tomatoes in the fridge right away."},
-      toWith:{pattern:"人と",t_zh:"跟某人一起",t_en:"With someone",b_zh:"名詞後面的「と」除了「和（列舉）」，還可以表示「跟某人一起做某事」：母と 行きました = 跟媽媽一起去。看上下文就分得出來。",b_en:"と after a person can mean 'with': 母と 行きました = 'I went with my mother.' Context tells it apart from the listing 'and'.",exJp:"昨日の 夕方、母と スーパーへ 行きました。",ex_zh:"昨天傍晚，我跟媽媽去了超市。",ex_en:"Yesterday evening, I went to the supermarket with my mother."}
+      toWith:{pattern:"人と",t_zh:"跟某人一起",t_en:"With someone",b_zh:"名詞後面的「と」除了「和（列舉）」，還可以表示「跟某人一起做某事」：母と 行きました = 跟媽媽一起去。看上下文就分得出來。",b_en:"と after a person can mean 'with': 母と 行きました = 'I went with my mother.' Context tells it apart from the listing 'and'.",exJp:"昨日の 夕方、母と スーパーへ 行きました。",ex_zh:"昨天傍晚，我跟媽媽去了超市。",ex_en:"Yesterday evening, I went to the supermarket with my mother."},
+      nitotte:{pattern:"〜に とって",t_zh:"對〜來說",t_en:"For (someone)",b_zh:"「名詞＋に とって」表示從某人的立場來看：私に とって＝對我來說。後面接評價或判斷，例如「大切だ」「難しい」「新しい 経験だ」。",b_en:"Noun + に とって means 'from the point of view of': 私に とって = 'for me'. It is followed by a judgement such as 大切だ, 難しい or 新しい 経験だ.",exJp:"留学生に とって、日本の 敬語は 難しい。",ex_zh:"對留學生來說，日本的敬語很難。",ex_en:"For international students, Japanese keigo is hard."},
+      monono:{pattern:"〜ものの",t_zh:"雖然〜但是",t_en:"Although",b_zh:"「普通形＋ものの」＝雖然前面是事實，但後面的結果和預期不同，帶有一點遺憾或意外：買った ものの、まだ 読んで いない＝雖然買了，卻還沒讀。比「けれども」更書面。",b_en:"Plain form + ものの means 'although': the first part is true, but the result is not what you would expect, often with a little regret. 買った ものの、まだ 読んで いない = 'I bought it, but haven't read it yet.' More written than けれども.",exJp:"免許は 取った ものの、まだ 運転した ことが ない。",ex_zh:"雖然拿到駕照了，卻還沒開過車。",ex_en:"I got my licence, but I still haven't driven."},
+      nichigainai:{pattern:"〜に 違いない",t_zh:"一定是〜",t_en:"Must be",b_zh:"說話的人根據線索，很有把握地推測：「普通形＋に 違いない」＝一定是〜、肯定〜。比「〜だろう」更確定。な形容詞和名詞直接接，不加「だ」：留守に 違いない。",b_en:"Plain form + に 違いない is a confident guess based on evidence: 'it must be'. It is surer than 〜だろう. Na-adjectives and nouns attach directly without だ: 留守に 違いない.",exJp:"電気が 消えて いる。もう 寝たに 違いない。",ex_zh:"燈關著，一定已經睡了。",ex_en:"The lights are off. They must have gone to bed."},
+      zaruwoenai:{pattern:"〜ざるを 得ない",t_zh:"不得不〜",t_en:"Have no choice but to",b_zh:"「動詞ない形去掉ない＋ざるを 得ない」＝雖然不想，但因為情況只好這麼做：行かざるを 得ない＝不得不去。「する」要變成「せざるを 得ない」。",b_en:"Verb ない-stem + ざるを 得ない means 'have no choice but to', even though you would rather not: 行かざるを 得ない = 'I have to go'. する becomes せざるを 得ない.",exJp:"雨が ひどいので、試合を 中止せざるを 得ない。",ex_zh:"雨太大了，比賽不得不取消。",ex_en:"The rain is so heavy that the match has to be called off."},
+      niwatatte:{pattern:"〜に わたって",t_zh:"持續〜；遍及〜",t_en:"Over (a period or area)",b_zh:"「期間・範圍＋に わたって」表示整段時間或整個範圍都是如此：三日に わたって＝連續三天；全国に わたって＝遍及全國。後面常接持續的動作或狀態。",b_en:"Time span or area + に わたって means 'throughout': 三日に わたって = 'over three days'; 全国に わたって = 'all over the country'. It is usually followed by something that continues.",exJp:"会議は 五時間に わたって 続いた。",ex_zh:"會議持續了五個小時。",ex_en:"The meeting went on for five hours."},
+      totomoni:{pattern:"〜と ともに",t_zh:"隨著〜；和〜一起",t_en:"Along with; as",b_zh:"「動詞辭書形・名詞＋と ともに」有兩個意思：一是「隨著〜，另一件事也跟著變」：年を とると ともに＝隨著年紀增長；二是「和〜一起」：家族と ともに＝和家人一起。是比較書面的說法。",b_en:"Verb (dictionary form) or noun + と ともに has two meanings: 'as one thing changes, so does another' (年を とると ともに = 'as you get older'), and 'together with' (家族と ともに = 'with the family'). It is fairly formal.",exJp:"町の 人口が 減ると ともに、店も 少なく なった。",ex_zh:"隨著城鎮人口減少，店也變少了。",ex_en:"As the town's population fell, so did the number of shops."},
+      karakoso:{pattern:"〜からこそ",t_zh:"正因為〜才",t_en:"Precisely because",b_zh:"「普通形＋からこそ」強調理由：正是因為這個原因，才有後面的結果，是說話者特別想強調的理由。單純的負面結果不太用它（×雨が 降った からこそ 中止に なった）：好きだからこそ、厳しく 言う＝正因為喜歡，才說得嚴厲。「だからこそ」放句首也很常見。",b_en:"Plain form + からこそ stresses the reason: 'it is precisely because ... that'. It marks a reason the speaker wants to stress, and is unnatural with a plain negative result (×雨が 降った からこそ 中止に なった): 好きだからこそ、厳しく 言う = 'I'm strict precisely because I care.' だからこそ at the start of a sentence is also common.",exJp:"失敗した からこそ、わかる ことも ある。",ex_zh:"正因為失敗過，才會懂一些事。",ex_en:"Some things you only understand because you have failed."},
+      kotonaku:{pattern:"〜ことなく",t_zh:"不〜而〜；一次也沒〜",t_en:"Without (doing)",b_zh:"「動詞辭書形＋ことなく」＝在沒有做某件事的情況下，做了後面的事：休む ことなく＝毫不休息地。意思和「〜ないで」接近，但更書面，常帶有「始終沒有」的語氣。",b_en:"Verb (dictionary form) + ことなく means 'without doing': 休む ことなく = 'without (once) resting'. It is close to 〜ないで but more formal, often with the sense of 'never once'.",exJp:"彼は 一日も 休む ことなく、練習を 続けた。",ex_zh:"他一天也沒休息，持續練習。",ex_en:"He kept practising without taking a single day off."},
+      wokikkakeni:{pattern:"〜を きっかけに",t_zh:"以〜為契機",t_en:"Triggered by",b_zh:"「名詞＋を きっかけに」表示因為某件事，開始了新的行動或變化：留学を きっかけに＝以留學為契機。前面是起點，後面是之後開始的事。",b_en:"Noun + を きっかけに means 'with ... as the trigger': 留学を きっかけに = 'starting from studying abroad'. The noun is the starting point; what follows is what began because of it.",exJp:"アニメを きっかけに、日本語の 勉強を 始めた。",ex_zh:"因為動畫，開始學日文。",ex_en:"Anime got me started on learning Japanese."},
+      ippoude:{pattern:"〜一方で",t_zh:"另一方面",t_en:"On the other hand",b_zh:"「一方で」用來對比同一件事的兩個面向：前面說一個情況，後面說另一個不同的情況。可以放句首，也可以接在修飾名詞的形式後面（な形容詞加「な」、名詞加「である」）：便利な 一方で、高い＝方便，但另一方面很貴。",b_en:"一方で contrasts two sides of the same situation: one thing is true, while something different is also true. It can start a sentence or follow a noun-modifying form (な for na-adjectives, である for nouns): 便利な 一方で、高い = 'convenient, but on the other hand expensive'.",exJp:"町は 便利に なった。一方で、古い 店は 減って しまった。",ex_zh:"城鎮變方便了；另一方面，老店卻變少了。",ex_en:"The town has become more convenient. On the other hand, the old shops have disappeared."},
+      nikagirazu:{pattern:"〜に 限らず",t_zh:"不只〜（其他也是）",t_en:"Not only",b_zh:"「名詞＋に 限らず」＝不限於這一個，其他的也一樣：子どもに 限らず、大人も＝不只是小孩，大人也是。後面常接「も」或「みんな」。",b_en:"Noun + に 限らず means 'not only ... but others too': 子どもに 限らず、大人も = 'not just children but adults too'. It is often followed by も or a word like みんな.",exJp:"この 歌は 日本に 限らず、海外でも 人気が ある。",ex_zh:"這首歌不只在日本，在國外也很受歡迎。",ex_en:"This song is popular not only in Japan but abroad as well."},
+      tsutsu:{pattern:"〜つつ／〜つつ ある",t_zh:"一邊〜一邊；正在逐漸〜",t_en:"While; is gradually",b_zh:"「動詞ます形去掉ます＋つつ」＝一邊〜，意思和「ながら」相同，但更書面：見つつ＝一邊看。加上「ある」變成「〜つつ ある」，表示變化正在一點一點進行：戻りつつ ある＝正在逐漸恢復。",b_en:"Verb ます-stem + つつ means 'while', like ながら but more formal: 見つつ = 'while watching'. With ある, 〜つつ ある means a change is gradually happening: 戻りつつ ある = 'is gradually returning'.",exJp:"景気は 少しずつ 回復しつつ ある。",ex_zh:"景氣正在一點一點恢復。",ex_en:"The economy is gradually recovering."},
+      wakeniwaikanai:{pattern:"〜わけには いかない",t_zh:"不能〜（情理上）",t_en:"Can't (for a reason)",b_zh:"「動詞辭書形＋わけには いかない」＝不是做不到，而是因為責任、道理或別人的眼光，不可以這麼做：休む わけには いかない＝（因為有責任）不能請假。和「できない」不同，重點在「不應該、不被允許」。",b_en:"Verb (dictionary form) + わけには いかない means 'I can't', not because it is impossible but because duty, reason or other people make it wrong: 休む わけには いかない = 'I can't take the day off (I'm responsible).' Unlike できない, the point is that you shouldn't.",exJp:"大事な 試験が あるので、今夜は 遊ぶ わけには いかない。",ex_zh:"有重要的考試，今晚不能去玩。",ex_en:"I have an important exam, so I can't go out tonight."},
+      nioujite:{pattern:"〜に 応じて",t_zh:"根據〜；配合〜",t_en:"Depending on",b_zh:"「名詞＋に 応じて」＝配合前面的條件，做出不同的調整：レベルに 応じて＝根據程度；季節に 応じて＝配合季節。後面常接「変える」「使い分ける」等。",b_en:"Noun + に 応じて means 'in line with' or 'depending on': レベルに 応じて = 'according to level'; 季節に 応じて = 'depending on the season'. It is often followed by verbs like 変える or 使い分ける.",exJp:"この 教室では、学生の レベルに 応じて クラスを 分けて いる。",ex_zh:"這間語言學校依學生程度分班。",ex_en:"This school divides students into classes by level."},
+      uede:{pattern:"〜うえで",t_zh:"在〜方面；做〜時",t_en:"In doing; when it comes to",b_zh:"「動詞辭書形＋うえで」＝在做某件事的時候、在某個方面：日本で 働く うえで＝在日本工作這件事上。後面常接「大切だ」「必要だ」「注意する」等。另有「〜た うえで」＝做完〜之後再，這裡介紹的是前者。",b_en:"Verb (dictionary form) + うえで means 'when it comes to doing': 日本で 働く うえで = 'when working in Japan'. It is often followed by 大切だ, 必要だ or 注意する. (〜た うえで, 'after doing', is a different use.)",exJp:"外国語を 学ぶ うえで、一番 大切なのは 続ける ことだ。",ex_zh:"學外語時，最重要的是持續下去。",ex_en:"When learning a foreign language, the most important thing is to keep going."},
+      monoda:{pattern:"〜ものだ",t_zh:"本來就是〜",t_en:"That's how it is",b_zh:"「普通形＋ものだ」表示一般常理、事物的本質：人は 失敗から 学ぶ ものだ＝人本來就是從失敗中學習的。說的不是一件事，而是「本來就是這樣、本來就該這樣」，例如「敬語は 相手に 応じて 使い分ける ものだ」。另有「よく〜た ものだ」表示懷念過去。",b_en:"Plain form + ものだ states how things naturally are: 人は 失敗から 学ぶ ものだ = 'people learn from failure — that's how it is.' It describes a general truth or the proper way of doing things, as in 敬語は 相手に 応じて 使い分ける ものだ. (よく〜た ものだ, recalling the past, is another use.)",exJp:"人は 失敗から 学ぶ ものだ。",ex_zh:"人本來就是從失敗中學習的。",ex_en:"People learn from their mistakes."},
+      beki:{pattern:"〜べきだ",t_zh:"應該〜",t_en:"Should",b_zh:"「動詞辭書形＋べきだ」＝從道理或責任來看，應該這麼做：謝る べきだ＝應該道歉。語氣比「〜た ほうが いい」強。「する」可以說「するべき」或「すべき」；否定是「〜べきでは ない」。",b_en:"Verb (dictionary form) + べきだ means 'should', as a matter of duty or reason: 謝る べきだ = 'you should apologise'. It is stronger than 〜た ほうが いい. する becomes するべき or すべき; the negative is 〜べきでは ない.",exJp:"約束は 守る べきだ。",ex_zh:"應該遵守約定。",ex_en:"You should keep your promises."},
+      toshitemo:{pattern:"〜と しても",t_zh:"就算〜也",t_en:"Even if",b_zh:"「普通形＋と しても」＝假設前面的情況成真，後面的結果也不會改變：雨だと しても、行く＝就算下雨也要去。比「〜ても」更強調「假設」。",b_en:"Plain form + と しても means 'even if': suppose the first part is true, the result still stands. 雨だと しても、行く = 'even if it rains, I'll go.' It stresses the supposition more than 〜ても.",exJp:"今から 急いだと しても、間に合わないだろう。",ex_zh:"就算現在開始趕，大概也來不及了。",ex_en:"Even if we hurry now, we probably won't make it."},
+      wotooshite:{pattern:"〜を 通して",t_zh:"透過〜",t_en:"Through",b_zh:"「名詞＋を 通して」＝透過某個經驗、媒介或過程，得到後面的結果：仕事を 通して＝透過工作；友だちを 通して 知り合った＝透過朋友認識的。",b_en:"Noun + を 通して means 'through': you gain something by way of an experience, a person or a process. 仕事を 通して = 'through work'; 友だちを 通して 知り合った = 'we met through a friend'.",exJp:"ボランティアを 通して、たくさんの ことを 学んだ。",ex_zh:"透過當志工學到很多事。",ex_en:"I learned a lot through volunteering."},
+      zuniwairarenai:{pattern:"〜ずには いられない",t_zh:"忍不住〜",t_en:"Can't help (doing)",b_zh:"「動詞ない形去掉ない＋ずには いられない」＝心裡的感覺太強，忍不住就去做：笑わずには いられない＝忍不住笑出來。「する」變成「せずには いられない」。",b_en:"Verb ない-stem + ずには いられない means 'can't help doing': the feeling is too strong to hold back. 笑わずには いられない = 'I can't help laughing'. する becomes せずには いられない.",exJp:"あの 映画を 見ると、泣かずには いられない。",ex_zh:"看那部電影總是忍不住哭。",ex_en:"I can't watch that film without crying."}
     };
 
     /* ============ Articles (N5 pilot, original) ============ */
@@ -794,7 +961,7 @@
       {id:"n5", zh:"N5", en:"N5", live:true},
       {id:"n4", zh:"N4", en:"N4", live:true},
       {id:"n3", zh:"N3", en:"N3", live:true},
-      {id:"n2", zh:"N2", en:"N2", live:false},
+      {id:"n2", zh:"N2", en:"N2", live:true},
       {id:"n1", zh:"N1", en:"N1", live:false}
     ];
     var ARTICLES = [
@@ -1553,6 +1720,191 @@
           {q:"お母さんは 最初、どんな 様子でしたか。",opts:["心配そうでした", "とても 喜んで いました", "怒って いました"],ans:0,why_zh:"第三段寫「最初は 心配そうでした」。",why_en:"The third paragraph says she seemed worried at first."},
           {q:"お母さんの「外国で 働くのが 大変な ことは、わかって いるでしょう？」は、どんな 気持ちから 出た 言葉ですか。",opts:["心配だが、娘の 決定を 受け入れる 気持ち", "熊本の 会社を 紹介したい 気持ち", "早く 台湾へ 帰って ほしくて 怒る 気持ち"],ans:0,why_zh:"媽媽一開始很擔心，最後卻「只說了」這一句，沒有反對。可以推想她雖然擔心，還是接受女兒的決定。要從語氣和「と だけ 言いました」去推想。",why_en:"She was worried at first but 'only said' this and didn't object — so, though worried, she accepts her daughter's decision. Infer it from the tone and と だけ 言いました."}
         ]
+      },
+      {
+        id:"n2a", level:"n2", img:"assets/n2-1.webp", accent:"var(--green-ink)", accentT:"var(--green-t)",
+        titleJp:"社会人一年目", t_zh:"社會新鮮人的第一年", t_en:"My First Year at Work",
+        theme_zh:"熊本日常 · 工作", theme_en:"Kumamoto life · Work",
+        intro_zh:"琳在熊本的旅行社工作快滿一年了。這篇學「對〜來說」「雖然〜但是」「一定是〜」和「不得不〜」。從這一級開始，文章改用書面的「だ・である」體。",
+        intro_en:"Lin has nearly finished her first year at a Kumamoto travel agency. Learn 'for (someone)', 'although', 'must be' and 'have no choice but to'. From this level on, passages use the plain written style.",
+        minutes:6, grammarIds:["nitotte", "monono", "nichigainai", "zaruwoenai"],
+        vocab:{
+          n2a_sotsugyou:{w:"卒業します",r:"そつぎょうします",pos:"動詞 verb",zh:"畢業",en:"to graduate",exJp:"兄は 去年 大学を 卒業しました。",ex_zh:"哥哥去年大學畢業。",ex_en:"My brother graduated from university last year."},
+          n2a_shuushoku:{w:"就職します",r:"しゅうしょくします",pos:"動詞 verb",zh:"就業；進公司工作",en:"to get a job",exJp:"姉は 東京の 会社に 就職しました。",ex_zh:"姊姊進了東京的公司工作。",ex_en:"My sister got a job at a company in Tokyo."},
+          n2a_keiken:{w:"経験",r:"けいけん",pos:"名詞 noun",zh:"經驗",en:"experience",exJp:"海外で 働いた 経験が あります。",ex_zh:"有在國外工作的經驗。",ex_en:"I have experience working abroad."},
+          n2a_kikaku:{w:"企画",r:"きかく",pos:"名詞 noun",zh:"企劃",en:"planning; a plan",exJp:"新しい ツアーの 企画を 考えて いる。",ex_zh:"正在想新行程的企劃。",ex_en:"I'm working on a plan for a new tour."},
+          n2a_jissai:{w:"実際に",r:"じっさいに",pos:"副詞 adverb",zh:"實際上",en:"actually; in practice",exJp:"実際に 行って みると、写真より ずっと 広かった。",ex_zh:"實際去了才發現比照片寬廣得多。",ex_en:"When I actually went, it was far bigger than in the photos."},
+          n2a_tsuujiru:{w:"通じます",r:"つうじます",pos:"動詞 verb",zh:"（話）通；能溝通",en:"to be understood; to get through",exJp:"英語が 通じなくて 困った。",ex_zh:"英語不通，很傷腦筋。",ex_en:"I was stuck because no one understood English."},
+          n2a_susumekata:{w:"進め方",r:"すすめかた",pos:"名詞 noun",zh:"進行的方式",en:"way of proceeding",exJp:"仕事の 進め方を 先輩に 聞いた。",ex_zh:"向前輩請教工作的做法。",ex_en:"I asked a senior colleague how to go about the work."},
+          n2a_nemawashi:{w:"根回し",r:"ねまわし",pos:"名詞 noun",zh:"事前疏通；先打點好",en:"laying the groundwork (behind the scenes)",exJp:"会議の 前に 根回しを して おいた。",ex_zh:"開會前先疏通好了。",ex_en:"I laid the groundwork before the meeting."},
+          n2a_kaigi:{w:"会議",r:"かいぎ",pos:"名詞 noun",zh:"會議",en:"meeting",exJp:"午後から 会議が あります。",ex_zh:"下午開始有會議。",ex_en:"There's a meeting this afternoon."},
+          n2a_hantai:{w:"反対",r:"はんたい",pos:"名詞 noun",zh:"反對",en:"opposition; objection",exJp:"その 計画には 反対の 意見も 多い。",ex_zh:"那個計畫也有很多反對意見。",ex_en:"There are many objections to that plan."},
+          n2a_shippai:{w:"失敗",r:"しっぱい",pos:"名詞 noun",zh:"失敗",en:"failure; mistake",exJp:"失敗しても、また やれば いい。",ex_zh:"失敗了再做一次就好。",ex_en:"If you fail, you can just try again."},
+          n2a_dantai:{w:"団体",r:"だんたい",pos:"名詞 noun",zh:"團體",en:"group",exJp:"団体の お客さんが バスで 来た。",ex_zh:"團體客坐巴士來了。",ex_en:"A tour group arrived by bus."},
+          n2a_tantou:{w:"担当します",r:"たんとうします",pos:"動詞 verb",zh:"負責",en:"to be in charge of",exJp:"この クラスは 私が 担当します。",ex_zh:"這個班由我負責。",ex_en:"I'm in charge of this class."},
+          n2a_chuushi:{w:"中止",r:"ちゅうし",pos:"名詞 noun",zh:"中止；取消",en:"cancellation",exJp:"雨で 運動会は 中止に なった。",ex_zh:"因為下雨，運動會取消了。",ex_en:"The sports day was cancelled because of rain."},
+          n2a_youyaku:{w:"ようやく",r:"ようやく",pos:"副詞 adverb",zh:"終於（好不容易）",en:"at last; finally",exJp:"三時間 待って、ようやく バスが 来た。",ex_zh:"等了三小時，巴士終於來了。",ex_en:"After three hours, the bus finally came."},
+          n2a_jishin:{w:"自信",r:"じしん",pos:"名詞 noun",zh:"自信",en:"confidence",exJp:"試験の 前に 自信が なくなった。",ex_zh:"考試前失去了自信。",ex_en:"I lost my confidence before the exam."}
+        },
+        paragraphs:[
+          [T("大学","だいがく"),T("を"),T("卒業して","そつぎょうして","n2a_sotsugyou"),T("、"),T("熊本","くまもと"),T("の"),T("旅行会社","りょこうがいしゃ"),T("に"),T("就職して","しゅうしょくして","n2a_shuushoku"),T("から"),T("、"),T("もうすぐ"),T("一年","いちねん"),T("に"),T("なる"),T("。"),T("三年生","さんねんせい"),T("の"),T("夏","なつ"),T("に"),T("インターンシップ"),T("を"),T("した"),T("、"),T("あの"),T("会社","かいしゃ"),T("だ"),T("。"),T("台湾","たいわん"),T("から"),T("来た","きた"),T("私","わたし"),T("に とって","","","nitotte"),T("、"),T("日本","にほん"),T("の"),T("会社","かいしゃ"),T("で"),T("働く","はたらく"),T("毎日","まいにち"),T("は"),T("、"),T("新しい","あたらしい"),T("経験","けいけん","n2a_keiken"),T("の"),T("連続","れんぞく"),T("だった"),T("。")],
+          [T("仕事","しごと"),T("の"),T("内容","ないよう"),T("は"),T("、"),T("主に","おもに"),T("台湾","たいわん"),T("から"),T("来る","くる"),T("お客さん","おきゃくさん"),T("の"),T("ツアー"),T("の"),T("企画","きかく","n2a_kikaku"),T("と"),T("案内","あんない"),T("だ"),T("。"),T("中国語","ちゅうごくご"),T("が"),T("話せる","はなせる"),T("ので"),T("、"),T("すぐに"),T("役に 立てる","やくに たてる"),T("と"),T("思って いた","おもって いた"),T("。"),T("ところが、"),T("実際に","じっさいに","n2a_jissai"),T("始めて みる","はじめて みる"),T("と"),T("、"),T("そう"),T("簡単","かんたん"),T("では"),T("なかった"),T("。"),T("言葉","ことば"),T("は"),T("通じる","つうじる","n2a_tsuujiru"),T("ものの","","","monono"),T("、"),T("日本","にほん"),T("と"),T("台湾","たいわん"),T("で"),T("は"),T("、"),T("仕事","しごと"),T("の"),T("進め方","すすめかた","n2a_susumekata"),T("が"),T("かなり"),T("違う","ちがう"),T("の"),T("だ"),T("。")],
+          [T("たとえば、"),T("日本","にほん"),T("の"),T("会社","かいしゃ"),T("で"),T("は"),T("、"),T("何か","なにか"),T("を"),T("決める","きめる"),T("前に","まえに"),T("、"),T("関係する","かんけいする"),T("人","ひと"),T("みんな"),T("に"),T("話","はなし"),T("を"),T("して おく"),T("。"),T("これ"),T("を"),T("「"),T("根回し","ねまわし","n2a_nemawashi"),T("」"),T("と"),T("言う","いう"),T("。"),T("最初","さいしょ"),T("は"),T("時間","じかん"),T("が"),T("かかりすぎる"),T("と"),T("感じた","かんじた"),T("が"),T("、"),T("根回し","ねまわし"),T("を"),T("して おく"),T("と"),T("、"),T("会議","かいぎ","n2a_kaigi"),T("で"),T("反対","はんたい","n2a_hantai"),T("が"),T("出にくい","でにくい"),T("。"),T("先輩","せんぱい"),T("が"),T("何度も","なんども"),T("この"),T("やり方","やりかた"),T("を"),T("教えて くれた","おしえて くれた"),T("の"),T("は"),T("、"),T("私","わたし"),T("に"),T("同じ","おなじ"),T("失敗","しっぱい","n2a_shippai"),T("を"),T("させたく"),T("なかった"),T("から"),T("に 違いない","に ちがいない","","nichigainai"),T("。")],
+          [T("去年","きょねん"),T("の"),T("秋","あき"),T("、"),T("台湾","たいわん"),T("から"),T("来た","きた"),T("三十人","さんじゅうにん"),T("の"),T("団体","だんたい","n2a_dantai"),T("ツアー"),T("を"),T("、"),T("初めて","はじめて"),T("一人","ひとり"),T("で"),T("担当した","たんとうした","n2a_tantou"),T("。"),T("ところが、"),T("出発","しゅっぱつ"),T("の"),T("前の 日","まえの ひ"),T("に"),T("台風","たいふう"),T("が"),T("来て","きて"),T("、"),T("予定して いた","よていして いた"),T("天草","あまくさ"),T("の"),T("観光","かんこう"),T("を"),T("中止せざるを 得なかった","ちゅうしせざるを えなかった","n2a_chuushi","zaruwoenai"),T("。"),T("急いで","いそいで"),T("代わり","かわり"),T("の"),T("プラン"),T("を"),T("考え","かんがえ"),T("、"),T("お客さん","おきゃくさん"),T("に"),T("説明した","せつめいした"),T("。"),T("怒られる","おこられる"),T("と"),T("思って いた","おもって いた"),T("が"),T("、"),T("みんな"),T("「"),T("台風","たいふう"),T("なら"),T("しかたない"),T("ね"),T("」"),T("と"),T("笑って くれた","わらって くれた"),T("。")],
+          [T("一年","いちねん"),T("たって"),T("、"),T("ようやく","","n2a_youyaku"),T("少し","すこし"),T("自信","じしん","n2a_jishin"),T("が"),T("ついて きた"),T("。"),T("来年","らいねん"),T("は"),T("、"),T("台湾","たいわん"),T("の"),T("お客さん","おきゃくさん"),T("に"),T("、"),T("まだ"),T("あまり"),T("知られて いない","しられて いない"),T("熊本","くまもと"),T("の"),T("よさ"),T("を"),T("もっと"),T("伝えたい","つたえたい"),T("。")]
+        ],
+        quiz:[
+          {q:"この人は 今、どんな 仕事を して いますか。",opts:["大学で 中国語を 教えて いる", "台湾から 来る お客さんの ツアーを 企画したり 案内したり する", "ホテルの フロントで 働いて いる"],ans:1,why_zh:"第二段寫「主に 台湾から 来る お客さんの ツアーの 企画と 案内だ」。",why_en:"The second paragraph says her job is mainly planning and guiding tours for visitors from Taiwan."},
+          {q:"働き始めた とき、何が 難しかったですか。",opts:["日本と 台湾で 仕事の 進め方が 違う こと", "日本語が まったく 通じない こと", "会社が 家から 遠い こと"],ans:0,why_zh:"第二段寫「言葉は 通じるものの、…仕事の 進め方が かなり 違う」。「ものの」表示語言雖然通，問題卻在別的地方。",why_en:"The second paragraph says that although language is no problem (ものの), the way work is done differs a lot."},
+          {q:"「根回し」を して おくと、どう なりますか。",opts:["会議の 時間が 長く なる", "先輩に 怒られる", "会議で 反対が 出にくく なる"],ans:2,why_zh:"第三段寫「根回しを して おくと、会議で 反対が 出にくい」。",why_en:"The third paragraph says that if you lay the groundwork, objections are less likely in the meeting."},
+          {q:"お客さんたちは どうして 怒らなかったと 考えられますか。",opts:["天草が あまり 好きでは なかったから", "天草へ 行けなかったのは 台風の せいだと わかって いたから", "代わりの プランが なかったから"],ans:1,why_zh:"第四段：取消天草行程是因為颱風，「中止せざるを 得なかった」＝不得不取消，不是她的錯。客人說「台風なら しかたない」，表示他們明白這一點。要把「ざるを得ない」和客人的話連起來想。",why_en:"In the fourth paragraph the Amakusa trip had to be cancelled (せざるを 得なかった) because of a typhoon. The guests said 'if it's a typhoon, it can't be helped' — they knew it wasn't her fault. Connect the grammar and the guests' words."}
+        ]
+      },
+      {
+        id:"n2b", level:"n2", img:"assets/n2-2.webp", accent:"var(--green-ink)", accentT:"var(--green-t)",
+        titleJp:"阿蘇の 野焼き", t_zh:"阿蘇的野燒", t_en:"Field Burning in Aso",
+        theme_zh:"熊本日常 · 自然", theme_en:"Kumamoto life · Nature",
+        intro_zh:"每年早春，阿蘇的草原都會放火燒一次。琳第一次去當野燒志工。這篇學「持續〜」「隨著〜」「正因為〜才」和「一次也沒〜」。",
+        intro_en:"Every early spring, Aso's grasslands are set on fire. Lin volunteers for the first time. Learn 'over (a period)', 'as', 'precisely because' and 'without once'.",
+        minutes:6, grammarIds:["niwatatte", "totomoni", "karakoso", "kotonaku"],
+        vocab:{
+          n2b_sasou:{w:"誘います",r:"さそいます",pos:"動詞 verb",zh:"邀約",en:"to invite",exJp:"友だちを 映画に 誘いました。",ex_zh:"約朋友去看電影。",ex_en:"I invited a friend to a film."},
+          n2b_noyaki:{w:"野焼き",r:"のやき",pos:"名詞 noun",zh:"野燒（燒草原的枯草）",en:"controlled burning of grassland",exJp:"阿蘇では 春に 野焼きを する。",ex_zh:"阿蘇在春天進行野燒。",ex_en:"In Aso, the grassland is burned in spring."},
+          n2b_sanka:{w:"参加します",r:"さんかします",pos:"動詞 verb",zh:"參加",en:"to take part",exJp:"日曜日の マラソンに 参加します。",ex_zh:"參加星期日的馬拉松。",ex_en:"I'm taking part in Sunday's marathon."},
+          n2b_sougen:{w:"草原",r:"そうげん",pos:"名詞 noun",zh:"草原",en:"grassland",exJp:"草原で 牛が 草を 食べて いる。",ex_zh:"牛在草原上吃草。",ex_en:"Cows are grazing on the grassland."},
+          n2b_kareru:{w:"枯れます",r:"かれます",pos:"動詞 verb",zh:"枯萎",en:"to wither",exJp:"水を やらなかったので、花が 枯れて しまった。",ex_zh:"沒澆水，花枯掉了。",ex_en:"I didn't water the flowers, so they withered."},
+          n2b_yaku:{w:"焼きます",r:"やきます",pos:"動詞 verb",zh:"燒；烤",en:"to burn; to grill",exJp:"庭で 魚を 焼きました。",ex_zh:"在院子烤了魚。",ex_en:"I grilled fish in the garden."},
+          n2b_sagyou:{w:"作業",r:"さぎょう",pos:"名詞 noun",zh:"作業；工作",en:"work; task",exJp:"この 作業は 二時間ぐらい かかる。",ex_zh:"這項作業大約要兩小時。",ex_en:"This job takes about two hours."},
+          n2b_jimoto:{w:"地元",r:"じもと",pos:"名詞 noun",zh:"當地；在地",en:"local area",exJp:"地元の 野菜を 使った 料理です。",ex_zh:"用在地蔬菜做的料理。",ex_en:"This dish uses local vegetables."},
+          n2b_yagate:{w:"やがて",r:"やがて",pos:"副詞 adverb",zh:"不久；終究",en:"before long; eventually",exJp:"雨は やがて 雪に 変わった。",ex_zh:"雨不久就變成雪了。",ex_en:"The rain soon turned to snow."},
+          n2b_sodateru:{w:"育てます",r:"そだてます",pos:"動詞 verb",zh:"養育；飼養",en:"to raise",exJp:"祖父は 畑で 野菜を 育てて いる。",ex_zh:"爺爺在田裡種菜。",ex_en:"My grandfather grows vegetables in his field."},
+          n2b_keshiki:{w:"景色",r:"けしき",pos:"名詞 noun",zh:"景色",en:"scenery",exJp:"山の 上から 見た 景色は きれいだった。",ex_zh:"從山頂看的景色很美。",ex_en:"The view from the top of the mountain was beautiful."},
+          n2b_anzen:{w:"安全",r:"あんぜん",pos:"名詞 noun",zh:"安全",en:"safety",exJp:"安全の ために ヘルメットを かぶる。",ex_zh:"為了安全戴安全帽。",ex_en:"Wear a helmet for safety."},
+          n2b_karu:{w:"刈ります",r:"かります",pos:"動詞 verb",zh:"割（草）",en:"to cut (grass)",exJp:"週末に 庭の 草を 刈った。",ex_zh:"週末割了院子的草。",ex_en:"I cut the grass in the garden at the weekend."},
+          n2b_wachi:{w:"輪地",r:"わち",pos:"名詞 noun",zh:"輪地（野燒前割出的防火帶）",en:"firebreak cut before field burning",exJp:"野焼きの 前に、草を 刈って 輪地を 作る。",ex_zh:"野燒之前先割草，做出防火帶。",ex_en:"Before the burning, grass is cut to make firebreaks."},
+          n2b_muki:{w:"向き",r:"むき",pos:"名詞 noun",zh:"方向",en:"direction",exJp:"風の 向きが 急に 変わった。",ex_zh:"風向突然變了。",ex_en:"The wind suddenly changed direction."},
+          n2b_kemuri:{w:"煙",r:"けむり",pos:"名詞 noun",zh:"煙",en:"smoke",exJp:"台所から 煙が 出て いる。",ex_zh:"廚房冒出煙來。",ex_en:"Smoke is coming from the kitchen."},
+          n2b_heru:{w:"減ります",r:"へります",pos:"動詞 verb",zh:"減少",en:"to decrease",exJp:"この 町の 人口は 減って いる。",ex_zh:"這個城鎮的人口在減少。",ex_en:"This town's population is falling."}
+        },
+        paragraphs:[
+          [T("三月","さんがつ"),T("の"),T("はじめ"),T("、"),T("会社","かいしゃ"),T("の"),T("先輩","せんぱい"),T("に"),T("誘われて","さそわれて","n2b_sasou"),T("、"),T("阿蘇","あそ"),T("の"),T("野焼き","のやき","n2b_noyaki"),T("の"),T("ボランティア"),T("に"),T("参加した","さんかした","n2b_sanka"),T("。"),T("野焼き","のやき"),T("と"),T("は"),T("、"),T("春","はる"),T("に"),T("草原","そうげん","n2b_sougen"),T("の"),T("枯れた","かれた","n2b_kareru"),T("草","くさ"),T("を"),T("焼く","やく","n2b_yaku"),T("こと"),T("だ"),T("。"),T("阿蘇","あそ"),T("で"),T("は"),T("、"),T("千年以上","せんねんいじょう"),T("に わたって","","","niwatatte"),T("この"),T("作業","さぎょう","n2b_sagyou"),T("が"),T("続けられて きた","つづけられて きた"),T("と"),T("言われて いる","いわれて いる"),T("。")],
+          [T("どうして"),T("わざわざ"),T("草原","そうげん"),T("を"),T("焼く","やく"),T("の"),T("だろう"),T("か"),T("。"),T("地元","じもと","n2b_jimoto"),T("の"),T("人","ひと"),T("の"),T("話","はなし"),T("に よる"),T("と"),T("、"),T("焼かなければ","やかなければ"),T("、"),T("草原","そうげん"),T("は"),T("やがて","","n2b_yagate"),T("林","はやし"),T("に"),T("変わって しまう","かわって しまう"),T("そうだ"),T("。"),T("草原","そうげん"),T("が"),T("ある"),T("からこそ","","","karakoso"),T("、"),T("牛","うし"),T("や"),T("馬","うま"),T("を"),T("育てる","そだてる","n2b_sodateru"),T("こと"),T("が"),T("でき"),T("、"),T("珍しい","めずらしい"),T("花","はな"),T("や"),T("虫","むし"),T("も"),T("生きて いける","いきて いける"),T("。"),T("阿蘇","あそ"),T("の"),T("あの"),T("広い","ひろい"),T("景色","けしき","n2b_keshiki"),T("は"),T("、"),T("自然","しぜん"),T("と"),T("人","ひと"),T("が"),T("一緒に","いっしょに"),T("作って きた","つくって きた"),T("もの"),T("なのだ"),T("。")],
+          [T("当日","とうじつ"),T("は"),T("朝","あさ"),T("八時","はちじ"),T("に"),T("集まり","あつまり"),T("、"),T("まず"),T("安全","あんぜん","n2b_anzen"),T("に ついて"),T("説明","せつめい"),T("を"),T("受けた","うけた"),T("。"),T("火","ひ"),T("が"),T("広がりすぎない","ひろがりすぎない"),T("ように"),T("、"),T("前","まえ"),T("の"),T("年","とし"),T("の"),T("夏","なつ"),T("から"),T("秋","あき"),T("に かけて"),T("、"),T("草","くさ"),T("を"),T("刈って","かって","n2b_karu"),T("、"),T("「"),T("輪地","わち","n2b_wachi"),T("」"),T("と"),T("呼ばれる","よばれる"),T("、"),T("火","ひ"),T("の"),T("通らない","とおらない"),T("道","みち"),T("を"),T("作って おく","つくって おく"),T("そうだ"),T("。"),T("私たち","わたしたち"),T("の"),T("仕事","しごと"),T("は"),T("、"),T("長い","ながい"),T("棒","ぼう"),T("で"),T("小さな","ちいさな"),T("火","ひ"),T("を"),T("たたいて"),T("消す","けす"),T("こと"),T("だ"),T("。"),T("風","かぜ"),T("の"),T("向き","むき","n2b_muki"),T("が"),T("変わる","かわる"),T("と"),T("、"),T("火","ひ"),T("は"),T("生き物","いきもの"),T("の ように"),T("動き出す","うごきだす"),T("。"),T("煙","けむり","n2b_kemuri"),T("で"),T("目","め"),T("が"),T("痛く なっても","いたく なっても"),T("、"),T("一瞬","いっしゅん"),T("も"),T("気","き"),T("を"),T("抜く","ぬく"),T("ことなく","","","kotonaku"),T("、"),T("火","ひ"),T("を"),T("見つめ続けた","みつめつづけた"),T("。")],
+          [T("作業","さぎょう"),T("が"),T("終わる","おわる"),T("と"),T("、"),T("黒く なった","くろく なった"),T("草原","そうげん"),T("が"),T("どこまでも"),T("広がって いた","ひろがって いた"),T("。"),T("地元","じもと"),T("の"),T("おじいさん"),T("が"),T("「"),T("一か月","いっかげつ"),T("も"),T("すれば"),T("、"),T("ここ"),T("は"),T("一面","いちめん"),T("緑","みどり"),T("に"),T("なる"),T("よ"),T("」"),T("と"),T("教えて くれた","おしえて くれた"),T("。"),T("最近","さいきん"),T("は"),T("、"),T("農家","のうか"),T("の"),T("人","ひと"),T("が"),T("年","とし"),T("を"),T("とる"),T("と ともに","","","totomoni"),T("、"),T("野焼き","のやき"),T("を"),T("続ける","つづける"),T("人","ひと"),T("が"),T("減って いる","へって いる","n2b_heru"),T("。"),T("だからこそ","","","karakoso"),T("、"),T("私たち","わたしたち"),T("の ような"),T("ボランティア"),T("の"),T("力","ちから"),T("が"),T("必要","ひつよう"),T("なのだ"),T("そうだ"),T("。")],
+          [T("来年","らいねん"),T("の"),T("春","はる"),T("は"),T("、"),T("台湾","たいわん"),T("の"),T("お客さん","おきゃくさん"),T("と"),T("一緒に","いっしょに"),T("、"),T("野焼き","のやき"),T("の"),T("あと"),T("の"),T("緑","みどり"),T("の"),T("草原","そうげん"),T("を"),T("見","み"),T("に"),T("来たい","きたい"),T("。")]
+        ],
+        quiz:[
+          {q:"「野焼き」とは 何ですか。",opts:["秋に 牛や 馬を 育てる こと", "山の 木を 切って 道を 作る こと", "春に 草原の 枯れた 草を 焼く こと"],ans:2,why_zh:"第一段寫「野焼きとは、春に 草原の 枯れた 草を 焼く ことだ」。",why_en:"The first paragraph defines 野焼き as burning the dead grass of the grassland in spring."},
+          {q:"草原を 焼かないと、どう なりますか。",opts:["やがて 林に 変わって しまう", "珍しい 花が 増える", "牛や 馬が 増える"],ans:0,why_zh:"第二段寫「焼かなければ、草原は やがて 林に 変わって しまう そうだ」。",why_en:"The second paragraph says that without burning, the grassland would eventually turn into woodland."},
+          {q:"この日、ボランティアは 何を しましたか。",opts:["長い 棒で 小さな 火を たたいて 消した", "草を 刈って 火の 通らない 道を 作った", "牛や 馬に えさを やった"],ans:0,why_zh:"第三段寫志工的工作是「長い 棒で 小さな 火を たたいて 消す」。割草做防火道是「前一年夏天到秋天」先做好的，不是這天的工作。",why_en:"The third paragraph says the volunteers beat out small fires with long poles. Cutting grass for firebreaks was done the summer and autumn before, not on this day."},
+          {q:"どうして ボランティアの 力が 必要なのですか。",opts:["草原が 前より 狭く なったから", "観光客が 野焼きを 見たがって いるから", "農家の 人が 年を とって、野焼きを 続ける 人が 減って いるから"],ans:2,why_zh:"第四段寫農家的人年紀大了，持續野燒的人在減少。「だからこそ」把這個原因和「需要志工」連在一起。",why_en:"The fourth paragraph says the farmers are getting older and fewer people can keep up the burning. だからこそ links this reason to the need for volunteers."}
+        ]
+      },
+      {
+        id:"n2c", level:"n2", img:"assets/n2-3.webp", accent:"var(--green-ink)", accentT:"var(--green-t)",
+        titleJp:"人吉への ツアー", t_zh:"人吉之旅", t_en:"A Tour to Hitoyoshi",
+        theme_zh:"熊本日常 · 地方", theme_en:"Kumamoto life · Small towns",
+        intro_zh:"琳帶台灣旅行團去溫泉小鎮人吉，聽旅館老闆講 2020 年水災之後的事。這篇學「以〜為契機」「另一方面」「不只〜」和「一邊〜／正在逐漸〜（つつ）」。",
+        intro_en:"Lin takes a Taiwanese group to the hot-spring town of Hitoyoshi and hears about the 2020 flood. Learn 'triggered by', 'on the other hand', 'not only' and つつ.",
+        minutes:6, grammarIds:["wokikkakeni", "ippoude", "nikagirazu", "tsutsu"],
+        vocab:{
+          n2c_tsureru:{w:"連れて 行きます",r:"つれて いきます",pos:"動詞 verb",zh:"帶（人）去",en:"to take (someone) along",exJp:"子どもを 公園へ 連れて 行った。",ex_zh:"帶小孩去公園。",ex_en:"I took the children to the park."},
+          n2c_onsen:{w:"温泉",r:"おんせん",pos:"名詞 noun",zh:"溫泉",en:"hot spring",exJp:"冬は 温泉に 入りたく なる。",ex_zh:"冬天會想泡溫泉。",ex_en:"In winter I always want a hot spring bath."},
+          n2c_nagareru:{w:"流れます",r:"ながれます",pos:"動詞 verb",zh:"流",en:"to flow",exJp:"町の 中を 川が 流れて いる。",ex_zh:"河流過城鎮中間。",ex_en:"A river flows through the town."},
+          n2c_kouzui:{w:"洪水",r:"こうずい",pos:"名詞 noun",zh:"洪水；水災",en:"flood",exJp:"大雨で 洪水が 起きた。",ex_zh:"大雨引發了水災。",ex_en:"Heavy rain caused a flood."},
+          n2c_higai:{w:"被害",r:"ひがい",pos:"名詞 noun",zh:"損害；災害",en:"damage",exJp:"地震の 被害は 大きかった。",ex_zh:"地震的災情很嚴重。",ex_en:"The earthquake caused heavy damage."},
+          n2c_ryokan:{w:"旅館",r:"りょかん",pos:"名詞 noun",zh:"日式旅館",en:"Japanese inn",exJp:"古い 旅館に 泊まった。",ex_zh:"住了老旅館。",ex_en:"We stayed at an old Japanese inn."},
+          n2c_afureru:{w:"あふれます",r:"あふれます",pos:"動詞 verb",zh:"滿出來；氾濫",en:"to overflow",exJp:"大雨で 川の 水が あふれた。",ex_zh:"大雨讓河水氾濫了。",ex_en:"The river overflowed in the heavy rain."},
+          n2c_katazuke:{w:"片付け",r:"かたづけ",pos:"名詞 noun",zh:"整理；收拾",en:"clearing up",exJp:"パーティーの あと、片付けを 手伝った。",ex_zh:"派對之後幫忙收拾。",ex_en:"I helped clear up after the party."},
+          n2c_saigai:{w:"災害",r:"さいがい",pos:"名詞 noun",zh:"災害",en:"disaster",exJp:"日本は 自然災害が 多い 国だ。",ex_zh:"日本是天災很多的國家。",ex_en:"Japan has many natural disasters."},
+          n2c_akichi:{w:"空き地",r:"あきち",pos:"名詞 noun",zh:"空地",en:"vacant lot",exJp:"家の 前の 空き地で 子どもが 遊んで いる。",ex_zh:"小孩在家門前的空地玩。",ex_en:"Children are playing on the empty lot in front of the house."},
+          n2c_fukkou:{w:"復興",r:"ふっこう",pos:"名詞 noun",zh:"重建；復興",en:"recovery; reconstruction",exJp:"地震の あと、町の 復興には 何年も かかった。",ex_zh:"地震之後，城鎮花了好幾年才重建。",ex_en:"After the earthquake, rebuilding the town took years."},
+          n2c_egao:{w:"笑顔",r:"えがお",pos:"名詞 noun",zh:"笑容",en:"smile",exJp:"母の 笑顔を 見ると、元気が 出る。",ex_zh:"看到媽媽的笑容就有精神。",ex_en:"Seeing my mother smile cheers me up."}
+        },
+        paragraphs:[
+          [T("十月","じゅうがつ"),T("、"),T("台湾","たいわん"),T("から"),T("の"),T("お客さん","おきゃくさん"),T("二十人","にじゅうにん"),T("を"),T("連れて","つれて","n2c_tsureru"),T("、"),T("人吉","ひとよし"),T("へ"),T("行った","いった"),T("。"),T("人吉","ひとよし"),T("は"),T("熊本県","くまもとけん"),T("の"),T("南","みなみ"),T("に"),T("ある"),T("温泉","おんせん","n2c_onsen"),T("の"),T("町","まち"),T("で"),T("、"),T("町","まち"),T("の"),T("真ん中","まんなか"),T("を"),T("球磨川","くまがわ"),T("が"),T("流れて いる","ながれて いる","n2c_nagareru"),T("。")],
+          [T("2020年","にせんにじゅうねん"),T("の"),T("7月","しちがつ"),T("、"),T("この"),T("町","まち"),T("は"),T("大雨","おおあめ"),T("に よる"),T("洪水","こうずい","n2c_kouzui"),T("で"),T("、"),T("大きな","おおきな"),T("被害","ひがい","n2c_higai"),T("を"),T("受けた","うけた"),T("。"),T("泊まった","とまった"),T("旅館","りょかん","n2c_ryokan"),T("の"),T("主人","しゅじん"),T("、"),T("山田さん","やまださん"),T("は"),T("「"),T("あの"),T("日","ひ"),T("は"),T("川","かわ"),T("の"),T("水","みず"),T("が"),T("一気に","いっきに"),T("あふれて","","n2c_afureru"),T("、"),T("この"),T("建物","たてもの"),T("も"),T("一階","いっかい"),T("が"),T("ほとんど"),T("水","みず"),T("に"),T("つかったんです"),T("」"),T("と"),T("話して くれた","はなして くれた"),T("。")],
+          [T("片付け","かたづけ","n2c_katazuke"),T("に"),T("は"),T("何か月","なんかげつ"),T("も"),T("かかった"),T("。"),T("でも、"),T("その"),T("災害","さいがい","n2c_saigai"),T("を きっかけに","","","wokikkakeni"),T("、"),T("県内","けんない"),T("の"),T("あちこち"),T("から"),T("ボランティア"),T("が"),T("手伝い","てつだい"),T("に"),T("来る","くる"),T("ように"),T("なり"),T("、"),T("町","まち"),T("の"),T("人","ひと"),T("どうし"),T("の"),T("つながり"),T("も"),T("強く なった","つよく なった"),T("。"),T("山田さん","やまださん"),T("は"),T("「"),T("人","ひと"),T("の"),T("温かさ","あたたかさ"),T("を"),T("知った","しった"),T("一年","いちねん"),T("でした"),T("」"),T("と"),T("言う","いう"),T("。"),T("町","まち"),T("は"),T("少しずつ","すこしずつ"),T("元","もと"),T("に"),T("戻りつつ ある","もどりつつ ある","","tsutsu"),T("。"),T("一方で","いっぽうで","","ippoude"),T("、"),T("川沿い","かわぞい"),T("に"),T("は"),T("まだ"),T("空き地","あきち","n2c_akichi"),T("も"),T("多い","おおい"),T("。")],
+          [T("お客さんたち","おきゃくさんたち"),T("は"),T("温泉","おんせん"),T("に"),T("入ったり","はいったり"),T("、"),T("地元","じもと"),T("の"),T("料理","りょうり"),T("を"),T("食べたり","たべたり"),T("して"),T("、"),T("とても"),T("喜んで いた","よろこんで いた"),T("。"),T("人吉","ひとよし"),T("に 限らず","に かぎらず","","nikagirazu"),T("、"),T("災害","さいがい"),T("の"),T("あった"),T("町","まち"),T("で"),T("は"),T("、"),T("観光客","かんこうきゃく"),T("が"),T("来る","くる"),T("こと"),T("が"),T("復興","ふっこう","n2c_fukkou"),T("の"),T("力","ちから"),T("に"),T("なる"),T("。"),T("私","わたし"),T("は"),T("お客さん","おきゃくさん"),T("の"),T("笑顔","えがお","n2c_egao"),T("を"),T("見つつ","みつつ","","tsutsu"),T("、"),T("この"),T("仕事","しごと"),T("の"),T("意味","いみ"),T("を"),T("考えて いた","かんがえて いた"),T("。")]
+        ],
+        quiz:[
+          {q:"人吉は どんな 町ですか。",opts:["熊本県の 北に ある 港の 町", "熊本県の 南に ある 温泉の 町", "阿蘇の 近くに ある 山の 町"],ans:1,why_zh:"第一段寫「人吉は 熊本県の 南に ある 温泉の 町」。",why_en:"The first paragraph says Hitoyoshi is a hot-spring town in the south of Kumamoto Prefecture."},
+          {q:"2020年の 7月に 何が ありましたか。",opts:["大きな 地震が あった", "台風で 旅館が 壊れた", "大雨で 洪水が 起きた"],ans:2,why_zh:"第二段寫「大雨に よる 洪水で、大きな 被害を 受けた」。",why_en:"The second paragraph says the town was badly hit by a flood caused by heavy rain."},
+          {q:"町は 今、どう なって いますか。",opts:["もう 完全に 元に 戻った", "少しずつ 元に 戻って いるが、空き地も まだ 多い", "人が だれも 住んで いない"],ans:1,why_zh:"第三段寫「元に 戻りつつ ある」（正在逐漸恢復），「一方で」川邊還有很多空地。",why_en:"The third paragraph says the town is gradually recovering (戻りつつ ある), but on the other hand (一方で) there are still many empty lots by the river."},
+          {q:"この人は、自分の 仕事に どんな 意味が あると 考えて いますか。",opts:["観光客を 連れて 来る ことが、町の 復興の 力に なる", "温泉の 入り方を 教える ことが できる", "台湾の 料理を 人吉に 広める ことが できる"],ans:0,why_zh:"第四段寫「観光客が 来る ことが 復興の 力に なる」，而帶觀光客來正是她的工作。要把這句和最後一句連起來想。",why_en:"The fourth paragraph says visitors help a town recover — and bringing visitors is exactly her job. Connect that sentence with the last one."}
+        ]
+      },
+      {
+        id:"n2d", level:"n2", img:"assets/n2-4.webp", accent:"var(--green-ink)", accentT:"var(--green-t)",
+        titleJp:"敬語と 熊本弁", t_zh:"敬語與熊本腔", t_en:"Keigo and Kumamoto Dialect",
+        theme_zh:"熊本日常 · 語言", theme_en:"Kumamoto life · Language",
+        intro_zh:"琳每天在職場和敬語奮鬥，可是對熊本的老奶奶，標準敬語好像又太生硬了。這篇學「不能〜（わけには いかない）」「根據〜」「在〜方面」和「本來就是〜（ものだ）」。",
+        intro_en:"Lin wrestles with keigo at work every day — yet with older locals, perfect keigo can feel stiff. Learn 'can't (for a reason)', 'depending on', 'when it comes to' and ものだ.",
+        minutes:6, grammarIds:["wakeniwaikanai", "nioujite", "uede", "monoda"],
+        vocab:{
+          n2d_kurou:{w:"苦労します",r:"くろうします",pos:"動詞 verb",zh:"辛苦；費心",en:"to struggle",exJp:"引っ越しの とき、荷物が 多くて 苦労した。",ex_zh:"搬家時東西太多，很辛苦。",ex_en:"Moving was hard work with so much stuff."},
+          n2d_keigo:{w:"敬語",r:"けいご",pos:"名詞 noun",zh:"敬語",en:"honorific language",exJp:"お客さんには 敬語で 話す。",ex_zh:"對客人用敬語說話。",ex_en:"We speak to customers in keigo."},
+          n2d_machigaeru:{w:"間違えます",r:"まちがえます",pos:"動詞 verb",zh:"弄錯",en:"to make a mistake",exJp:"電話番号を 間違えて しまった。",ex_zh:"打錯電話號碼了。",ex_en:"I dialled the wrong number."},
+          n2d_kaette:{w:"かえって",r:"かえって",pos:"副詞 adverb",zh:"反而",en:"on the contrary; instead",exJp:"薬を 飲んだら、かえって 悪く なった。",ex_zh:"吃了藥反而更糟。",ex_en:"Taking the medicine actually made it worse."},
+          n2d_kinchou:{w:"緊張します",r:"きんちょうします",pos:"動詞 verb",zh:"緊張",en:"to be nervous",exJp:"面接の 前は いつも 緊張する。",ex_zh:"面試前總是很緊張。",ex_en:"I always get nervous before an interview."},
+          n2d_aite:{w:"相手",r:"あいて",pos:"名詞 noun",zh:"對方",en:"the other person",exJp:"話す ときは 相手の 目を 見る。",ex_zh:"說話時看著對方的眼睛。",ex_en:"Look the other person in the eye when you talk."},
+          n2d_bamen:{w:"場面",r:"ばめん",pos:"名詞 noun",zh:"場合；情境",en:"situation; scene",exJp:"場面に よって 言葉を 変える。",ex_zh:"依場合改變用語。",ex_en:"We change our words to suit the situation."},
+          n2d_tsukaiwakeru:{w:"使い分けます",r:"つかいわけます",pos:"動詞 verb",zh:"分別使用",en:"to use (different things) appropriately",exJp:"二つの 言葉を 場面で 使い分ける。",ex_zh:"依場合分別使用兩種說法。",ex_en:"I use the two expressions according to the situation."},
+          n2d_buchou:{w:"部長",r:"ぶちょう",pos:"名詞 noun",zh:"部長；經理",en:"department manager",exJp:"部長は 今 会議中です。",ex_zh:"部長現在在開會。",ex_en:"The manager is in a meeting right now."},
+          n2d_teinei:{w:"丁寧な",r:"ていねいな",pos:"な形容詞 na-adjective",zh:"有禮貌的；仔細的",en:"polite; careful",exJp:"店員さんは とても 丁寧だった。",ex_zh:"店員非常有禮貌。",ex_en:"The shop assistant was very polite."},
+          n2d_kumamotoben:{w:"熊本弁",r:"くまもとべん",pos:"名詞 noun",zh:"熊本方言",en:"Kumamoto dialect",exJp:"祖母は 熊本弁で 話す。",ex_zh:"奶奶說熊本話。",ex_en:"My grandmother speaks Kumamoto dialect."},
+          n2d_kyori:{w:"距離",r:"きょり",pos:"名詞 noun",zh:"距離",en:"distance",exJp:"駅までの 距離は 二キロだ。",ex_zh:"到車站的距離是兩公里。",ex_en:"It's two kilometres to the station."},
+          n2d_kankei:{w:"関係",r:"かんけい",pos:"名詞 noun",zh:"關係",en:"relationship",exJp:"隣の 人と いい 関係を 作りたい。",ex_zh:"想和鄰居建立好關係。",ex_en:"I want to get on well with my neighbours."},
+          n2d_otoshiyori:{w:"お年寄り",r:"おとしより",pos:"名詞 noun",zh:"老人家",en:"elderly person",exJp:"電車で お年寄りに 席を ゆずった。",ex_zh:"在電車上讓座給老人家。",ex_en:"I gave my seat to an elderly person on the train."}
+        },
+        paragraphs:[
+          [T("仕事","しごと"),T("で"),T("一番","いちばん"),T("苦労して いる","くろうして いる","n2d_kurou"),T("の"),T("は"),T("、"),T("敬語","けいご","n2d_keigo"),T("だ"),T("。"),T("日本語","にほんご"),T("を"),T("勉強し始めて","べんきょうしはじめて"),T("八年","はちねん"),T("に"),T("なる"),T("が"),T("、"),T("お客さん","おきゃくさん"),T("の"),T("前","まえ"),T("で"),T("間違える","まちがえる","n2d_machigaeru"),T("わけには いかない","","","wakeniwaikanai"),T("と"),T("思う","おもう"),T("と"),T("、"),T("かえって","","n2d_kaette"),T("緊張して しまう","きんちょうして しまう","n2d_kinchou"),T("。")],
+          [T("先輩","せんぱい"),T("に よる"),T("と"),T("、"),T("敬語","けいご"),T("は"),T("相手","あいて","n2d_aite"),T("や"),T("場面","ばめん","n2d_bamen"),T("に 応じて","に おうじて","","nioujite"),T("使い分ける","つかいわける","n2d_tsukaiwakeru"),T("ものだ","","","monoda"),T("そうだ"),T("。"),T("同じ","おなじ"),T("「"),T("行く","いく"),T("」"),T("でも"),T("、"),T("自分","じぶん"),T("が"),T("行く","いく"),T("とき"),T("は"),T("「"),T("参ります","まいります"),T("」"),T("、"),T("お客さん","おきゃくさん"),T("が"),T("行く","いく"),T("とき"),T("は"),T("「"),T("いらっしゃいます"),T("」"),T("と"),T("言う","いう"),T("。"),T("さらに、"),T("自分","じぶん"),T("の"),T("会社","かいしゃ"),T("の"),T("部長","ぶちょう","n2d_buchou"),T("の"),T("こと"),T("も"),T("、"),T("お客さん","おきゃくさん"),T("の"),T("前","まえ"),T("で"),T("は"),T("「"),T("田中","たなか"),T("が"),T("参ります","まいります"),T("」"),T("と"),T("、"),T("「"),T("さん"),T("」"),T("を"),T("つけずに"),T("話す","はなす"),T("。")],
+          [T("ところが、"),T("先月","せんげつ"),T("こんな"),T("こと"),T("が"),T("あった"),T("。"),T("天草","あまくさ"),T("の"),T("ツアー"),T("で"),T("、"),T("地元","じもと"),T("の"),T("おばあさん"),T("に"),T("丁寧な","ていねいな","n2d_teinei"),T("敬語","けいご"),T("で"),T("道","みち"),T("を"),T("聞いたら","きいたら"),T("、"),T("「"),T("そぎゃん"),T("かしこまらんで"),T("よかよ"),T("」"),T("と"),T("笑われて しまった","わらわれて しまった"),T("。"),T("熊本弁","くまもとべん","n2d_kumamotoben"),T("で"),T("「"),T("そんなに"),T("かたく ならなくて"),T("いいよ"),T("」"),T("と"),T("いう"),T("意味","いみ"),T("だ"),T("。")],
+          [T("敬語","けいご"),T("は"),T("相手","あいて"),T("を"),T("大切に する","たいせつに する"),T("ため"),T("の"),T("もの"),T("だ"),T("が"),T("、"),T("使いすぎる","つかいすぎる"),T("と"),T("、"),T("かえって"),T("距離","きょり","n2d_kyori"),T("を"),T("作って しまう","つくって しまう"),T("こと"),T("も"),T("ある"),T("。"),T("言葉","ことば"),T("を"),T("使う","つかう"),T("うえで","","","uede"),T("大切なのは","たいせつなのは"),T("、"),T("文法","ぶんぽう"),T("だけ"),T("では"),T("なく"),T("、"),T("相手との","あいてとの"),T("関係","かんけい","n2d_kankei"),T("を"),T("考える","かんがえる"),T("こと"),T("なのだろう"),T("。")],
+          [T("最近","さいきん"),T("は"),T("、"),T("お年寄り","おとしより","n2d_otoshiyori"),T("の"),T("お客さん","おきゃくさん"),T("に"),T("は"),T("、"),T("少し","すこし"),T("だけ"),T("熊本弁","くまもとべん"),T("を"),T("使って みる","つかって みる"),T("ように"),T("して いる"),T("。"),T("「"),T("よか"),T("天気","てんき"),T("ですね"),T("」"),T("と"),T("言う","いう"),T("と"),T("、"),T("みんな"),T("笑顔","えがお"),T("に"),T("なる"),T("。"),T("私にとっては","わたしにとっては"),T("、"),T("どちら"),T("も"),T("大切な","たいせつな"),T("日本語","にほんご"),T("だ"),T("。")]
+        ],
+        quiz:[
+          {q:"この人が 仕事で 一番 苦労して いるのは 何ですか。",opts:["敬語", "熊本弁", "漢字"],ans:0,why_zh:"第一段開頭就寫「仕事で 一番 苦労して いるのは、敬語だ」。",why_en:"The first sentence says keigo is what she struggles with most at work."},
+          {q:"お客さんの 前で 自分の 会社の 部長の 田中さんが 行く ことを 言う とき、どう 言いますか。",opts:["田中さんが いらっしゃいます", "田中が 参ります", "田中部長さんが 行きます"],ans:1,why_zh:"第二段：在客人面前提到自己公司的人（就算是部長），要用謙讓語「参ります」，而且不加「さん」。「いらっしゃいます」是用在對方身上的尊敬語。",why_en:"The second paragraph: when speaking to a customer about someone from your own company — even your manager — use the humble 参ります and drop さん. いらっしゃいます is the honorific used for the other side."},
+          {q:"「そぎゃん かしこまらんで よかよ」は どういう 意味ですか。",opts:["その 道は 通れないよ", "もっと 丁寧に 話して ください", "そんなに かたく ならなくて いいよ"],ans:2,why_zh:"第三段最後解釋了：熊本話的意思是「そんなに かたく ならなくて いいよ」（不用那麼拘謹）。",why_en:"The end of the third paragraph explains: in Kumamoto dialect it means 'no need to be so stiff'."},
+          {q:"この人は、言葉を 使う うえで 何が 大切だと 考えて いますか。",opts:["できるだけ たくさん 敬語を 使う こと", "いつも 熊本弁で 話す こと", "文法だけで なく、相手との 関係を 考える こと"],ans:2,why_zh:"第四段寫敬語用太多反而會拉開距離，「大切なのは…相手との 関係を 考える こと」。第三段老奶奶的反應就是這個想法的起點。",why_en:"The fourth paragraph says too much keigo can create distance; what matters is thinking about your relationship with the other person. The old woman's reaction in paragraph three is what led her there."}
+        ]
+      },
+      {
+        id:"n2e", level:"n2", img:"assets/n2-5.webp", accent:"var(--green-ink)", accentT:"var(--green-t)",
+        titleJp:"五年後の 私へ", t_zh:"給五年後的我", t_en:"To Me, Five Years from Now",
+        theme_zh:"熊本日常 · 未來", theme_en:"Kumamoto life · The future",
+        intro_zh:"工作第三年的春天，琳寫了一封信給五年後的自己。這篇學「應該〜」「就算〜也」「透過〜」和「忍不住〜」。",
+        intro_en:"In the spring of her third year at work, Lin writes a letter to herself five years on. Learn 'should', 'even if', 'through' and 'can't help'.",
+        minutes:5, grammarIds:["beki", "toshitemo", "wotooshite", "zuniwairarenai"],
+        vocab:{
+          n2e_tegami:{w:"手紙",r:"てがみ",pos:"名詞 noun",zh:"信",en:"letter",exJp:"祖母に 手紙を 書いた。",ex_zh:"寫信給奶奶。",ex_en:"I wrote a letter to my grandmother."},
+          n2e_sorosoro:{w:"そろそろ",r:"そろそろ",pos:"副詞 adverb",zh:"差不多該〜了",en:"it's about time",exJp:"もう 十時だ。そろそろ 帰ろう。",ex_zh:"已經十點了，差不多該回去了。",ex_en:"It's ten already. Let's head home."},
+          n2e_kimochi:{w:"気持ち",r:"きもち",pos:"名詞 noun",zh:"心情",en:"feelings",exJp:"友だちの 気持ちが よく わかる。",ex_zh:"很懂朋友的心情。",ex_en:"I understand how my friend feels."},
+          n2e_hitorimusume:{w:"一人娘",r:"ひとりむすめ",pos:"名詞 noun",zh:"獨生女",en:"only daughter",exJp:"彼女は 一人娘で、兄弟が いない。",ex_zh:"她是獨生女，沒有兄弟姊妹。",ex_en:"She's an only child with no brothers or sisters."},
+          n2e_tochuu:{w:"途中",r:"とちゅう",pos:"名詞 noun",zh:"途中；中途",en:"halfway; in the middle",exJp:"映画を 途中で 見るのを やめた。",ex_zh:"電影看到一半就不看了。",ex_en:"I stopped watching the film halfway through."},
+          n2e_deau:{w:"出会います",r:"であいます",pos:"動詞 verb",zh:"相遇",en:"to meet (by chance)",exJp:"旅行先で 今の 夫に 出会った。",ex_zh:"在旅途中遇見了現在的丈夫。",ex_en:"I met my husband on a trip."},
+          n2e_kyoukasho:{w:"教科書",r:"きょうかしょ",pos:"名詞 noun",zh:"教科書",en:"textbook",exJp:"教科書の 十ページを 開いて ください。",ex_zh:"請翻開教科書第十頁。",ex_en:"Please open your textbooks at page ten."},
+          n2e_manabu:{w:"学びます",r:"まなびます",pos:"動詞 verb",zh:"學習",en:"to learn",exJp:"祖父から 多くの ことを 学んだ。",ex_zh:"從爺爺身上學到很多。",ex_en:"I learned a lot from my grandfather."},
+          n2e_tsutaeru:{w:"伝えます",r:"つたえます",pos:"動詞 verb",zh:"傳達",en:"to tell; to pass on",exJp:"先生に よろしく 伝えて ください。",ex_zh:"請代我向老師問好。",ex_en:"Please give my regards to your teacher."},
+          n2e_tsunagu:{w:"つなぎます",r:"つなぎます",pos:"動詞 verb",zh:"連接",en:"to connect",exJp:"この 橋は 二つの 町を つないで いる。",ex_zh:"這座橋連接兩個城鎮。",ex_en:"This bridge links the two towns."},
+          n2e_yasashii:{w:"やさしい",r:"やさしい",pos:"い形容詞 i-adjective",zh:"溫柔的",en:"kind; gentle",exJp:"隣の おばあさんは とても やさしい。",ex_zh:"隔壁的奶奶很溫柔。",ex_en:"The old lady next door is very kind."}
+        },
+        paragraphs:[
+          [T("五年後","ごねんご"),T("の"),T("私","わたし"),T("へ"),T("。"),T("今","いま"),T("、"),T("あなた"),T("は"),T("どこ"),T("で"),T("何","なに"),T("を"),T("して いますか"),T("。"),T("まだ"),T("熊本","くまもと"),T("に"),T("いますか"),T("。"),T("それとも"),T("台湾","たいわん"),T("に"),T("帰りましたか","かえりましたか"),T("。"),T("この"),T("手紙","てがみ","n2e_tegami"),T("は"),T("、"),T("熊本","くまもと"),T("で"),T("働き始めて","はたらきはじめて"),T("三年目","さんねんめ"),T("の"),T("春","はる"),T("に"),T("書いて います","かいて います"),T("。")],
+          [T("最近","さいきん"),T("、"),T("台湾","たいわん"),T("の"),T("母","はは"),T("に"),T("「"),T("そろそろ","","n2e_sorosoro"),T("帰って きたら？","かえって きたら？"),T("」"),T("と"),T("よく"),T("言われます","いわれます"),T("。"),T("母","はは"),T("の"),T("気持ち","きもち","n2e_kimochi"),T("は"),T("よく"),T("わかります"),T("。"),T("一人娘","ひとりむすめ","n2e_hitorimusume"),T("なのだから"),T("、"),T("近く","ちかく"),T("に"),T("いる"),T("べきなのかも しれません","","","beki"),T("。"),T("でも、"),T("今","いま"),T("の"),T("仕事","しごと"),T("を"),T("途中","とちゅう","n2e_tochuu"),T("で"),T("やめたく ない"),T("気持ち","きもち"),T("も"),T("あります"),T("。")],
+          [T("この"),T("二年間","にねんかん"),T("、"),T("仕事","しごと"),T("を 通して","を とおして","","wotooshite"),T("たくさん"),T("の"),T("人","ひと"),T("に"),T("出会いました","であいました","n2e_deau"),T("。"),T("阿蘇","あそ"),T("の"),T("草原","そうげん"),T("で"),T("火","ひ"),T("を"),T("消した","けした"),T("こと"),T("、"),T("人吉","ひとよし"),T("で"),T("山田さん","やまださん"),T("の"),T("話","はなし"),T("を"),T("聞いた","きいた"),T("こと"),T("。"),T("どれ"),T("も"),T("教科書","きょうかしょ","n2e_kyoukasho"),T("で"),T("は"),T("学べない","まなべない","n2e_manabu"),T("こと"),T("でした"),T("。"),T("熊本","くまもと"),T("の"),T("こと"),T("を"),T("知れば","しれば"),T("知る","しる"),T("ほど"),T("、"),T("もっと"),T("多く","おおく"),T("の"),T("人","ひと"),T("に"),T("伝えたい","つたえたい","n2e_tsutaeru"),T("と"),T("思わずには いられません","おもわずには いられません","","zuniwairarenai"),T("。")],
+          [T("もし"),T("五年後","ごねんご"),T("、"),T("台湾","たいわん"),T("に"),T("帰って いた","かえって いた"),T("と しても","","","toshitemo"),T("、"),T("それ"),T("は"),T("失敗","しっぱい"),T("では"),T("ありません"),T("。"),T("どこ"),T("に"),T("いても"),T("、"),T("熊本","くまもと"),T("で"),T("学んだ","まなんだ"),T("こと"),T("は"),T("きっと"),T("役に 立つ","やくに たつ"),T("はずです"),T("。"),T("台湾","たいわん"),T("と"),T("熊本","くまもと"),T("を"),T("つなぐ","","n2e_tsunagu"),T("仕事","しごと"),T("なら"),T("、"),T("どちら"),T("の"),T("場所","ばしょ"),T("で"),T("も"),T("できる"),T("のですから"),T("。")],
+          [T("五年後","ごねんご"),T("の"),T("あなた"),T("が"),T("、"),T("今","いま"),T("の"),T("私","わたし"),T("より"),T("少し","すこし"),T("強く","つよく"),T("、"),T("やさしく","","n2e_yasashii"),T("なって いますように"),T("。")],
+          [T("三年目","さんねんめ"),T("の"),T("春","はる"),T("、"),T("リン"),T("より")]
+        ],
+        quiz:[
+          {q:"この 手紙は いつ 書かれましたか。",opts:["熊本で 働き始めて 三年目の 春", "大学を 卒業した 日", "台湾に 帰った あと"],ans:0,why_zh:"第一段寫「熊本で 働き始めて 三年目の 春に 書いて います」。",why_en:"The first paragraph says she is writing in the spring of her third year working in Kumamoto."},
+          {q:"お母さんは この人に よく 何と 言いますか。",opts:["もっと 日本語を 勉強しなさい", "そろそろ 台湾に 帰って きたら", "熊本で ずっと 働きなさい"],ans:1,why_zh:"第二段寫媽媽常說「そろそろ 帰って きたら？」（差不多該回來了吧）。",why_en:"The second paragraph says her mother often asks, 'Isn't it about time you came home?'"},
+          {q:"この人は、仕事を 通して 経験した ことを どう 思って いますか。",opts:["あまり 役に 立たなかった", "台湾でも 同じ ことが 学べる", "教科書では 学べない ことだった"],ans:2,why_zh:"第三段列出阿蘇和人吉的經驗，然後寫「どれも 教科書では 学べない ことでした」。",why_en:"The third paragraph lists her experiences in Aso and Hitoyoshi, then says none of them could be learned from a textbook."},
+          {q:"五年後に 台湾に 帰って いたら、この人は それを どう 考えますか。",opts:["熊本で 働いた ことを 後悔する", "失敗では ない。熊本で 学んだ ことは どこでも 役に 立つ", "もう 熊本とは 関係が なくなる"],ans:1,why_zh:"第四段：「帰って いたと しても、それは 失敗では ありません」，因為台灣和熊本之間的工作在哪裡都能做。「としても」表示就算那樣，結論也不變。",why_en:"The fourth paragraph: even if (と しても) she has gone back, it isn't a failure — work that connects Taiwan and Kumamoto can be done from either place."}
+        ]
       }
     ];
     </script>
@@ -1710,25 +2062,34 @@
     function isDone(id){ return !!progress[id]; }
     function bookHasFrom(aid){ return wordbook.some(function(e){ return e.aid===aid; }); }
 
+    var VIEWS = ["home", "reader", "gojuon", "book", "review", "grammar", "stats"];
+    var TAB_ICONS = {
+      home:'<path d="M3 5.5c2.6-1.5 5.6-1.5 9 .6 3.4-2.1 6.4-2.1 9-.6V19c-2.6-1.4-5.6-1.4-9 .6-3.4-2-6.4-2-9-.6z"/><path d="M12 6.1v13.5"/>',
+      book:'<rect x="3" y="7" width="13.5" height="13.5" rx="2.5"/><path d="M7.5 3.5H18a2.5 2.5 0 0 1 2.5 2.5v10.5"/>',
+      grammar:'<path d="M4 6h16M4 12h10M4 18h13"/>',
+      stats:'<path d="M5 20v-8M12 20V5M19 20v-5"/>'
+    };
+    function tabHtml(k, label, badge){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + TAB_ICONS[k] + '</svg><span class="tl">' + esc(label) + "</span>" + (badge || ""); }
     function showView(v){
+      if(view === "reader" && v !== "reader") lsStop();
       view = v;
-      document.getElementById("view-home").hidden = v !== "home";
-      document.getElementById("view-reader").hidden = v !== "reader";
-      document.getElementById("view-gojuon").hidden = v !== "gojuon";
-      document.getElementById("view-book").hidden = v !== "book";
+      VIEWS.forEach(function(x){ document.getElementById("view-" + x).hidden = v !== x; });
       var hash = v === "reader" && curArticle ? "#read-" + curArticle.id : (v === "home" ? "" : "#" + v);
       if(location.hash !== hash){
         try{ history[routing ? "replaceState" : "pushState"](null, "", hash || location.pathname + location.search); }catch(e){}
       }
-      document.getElementById("tab-home").removeAttribute("aria-current"); document.getElementById("tab-book").removeAttribute("aria-current");
-      document.getElementById(v === "book" ? "tab-book" : "tab-home").setAttribute("aria-current", "page");
+      var tab = v === "book" || v === "review" ? "book" : v === "grammar" || v === "stats" ? v : "home";
+      ["home", "book", "grammar", "stats"].forEach(function(x){ var b = document.getElementById("tab-" + x); if(x === tab) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
       window.scrollTo(0,0);
       if(typeof setScrollPad === "function") setScrollPad();
     }
     function renderTabs(){
       var s = S();
-      document.getElementById("tab-home").textContent = s.tabHome;
-      document.getElementById("tab-book").innerHTML = esc(s.tabBook) + (wordbook.length ? ' <span class="badge">' + wordbook.length + "</span>" : "");
+      var due = dueCards().length;
+      document.getElementById("tab-home").innerHTML = tabHtml("home", s.tabHome);
+      document.getElementById("tab-book").innerHTML = tabHtml("book", s.tabBook, due ? '<span class="badge" aria-hidden="true">' + due + '</span><span class="sr">' + esc(s.tabDue.replace("{n}", due)) + "</span>" : "");
+      document.getElementById("tab-grammar").innerHTML = tabHtml("grammar", s.tabGrammar);
+      document.getElementById("tab-stats").innerHTML = tabHtml("stats", s.tabStats);
       document.getElementById("lang-zh").setAttribute("aria-pressed", lang==="zh" ? "true" : "false");
       document.getElementById("lang-en").setAttribute("aria-pressed", lang==="en" ? "true" : "false");
       document.getElementById("brand-name").textContent = s.brand;
@@ -1737,7 +2098,7 @@
       document.getElementById("kofi").setAttribute("aria-label", s.kofiAria);
       document.getElementById("kofi").setAttribute("title", s.kofi + " (Ko-fi)");
       document.getElementById("skip").textContent = s.skip;
-      document.getElementById("foot").innerHTML = '<img src="assets/mascot-128.webp" alt="" width="48" height="40" loading="lazy">' + '<a class="kofi-foot" href="https://ko-fi.com/kanjicoffee" target="_blank" rel="noopener">' + esc(s.kofiFoot) + ' <span aria-hidden="true">☕</span></a>' + '<span>' + esc(s.foot) + '</span>';
+      document.getElementById("foot").innerHTML = '<img src="assets/tram-128.webp" alt="" width="32" height="40" loading="lazy">' + '<a class="kofi-foot" href="https://ko-fi.com/kanjicoffee" target="_blank" rel="noopener">' + esc(s.kofiFoot) + ' <span aria-hidden="true">☕</span></a>' + '<span>' + esc(s.foot) + '</span>';
       document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
       document.title = s.pageTitle;
     }
@@ -1745,12 +2106,12 @@
     /* ---------- Home: the route map ---------- */
     var reducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     var TRAIN = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="2" width="22" height="23" rx="7" fill="currentColor"/><rect x="9" y="6" width="14" height="8" rx="2.5" fill="var(--bg)"/><circle cx="11" cy="19.5" r="2.2" fill="var(--board-amber)"/><circle cx="21" cy="19.5" r="2.2" fill="var(--board-amber)"/><path d="M10 30l3-4.5M22 30l-3-4.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
-    var LINE_COLOR = {gojuon:"var(--coral-ink)", beginner:"var(--orange-ink)", n5:"var(--teal-ink)", n4:"var(--blue-ink)", n3:"var(--plum-ink)", n2:"var(--ink2)", n1:"var(--ink)"};
+    var LINE_COLOR = {gojuon:"var(--coral-ink)", beginner:"var(--orange-ink)", n5:"var(--teal-ink)", n4:"var(--blue-ink)", n3:"var(--plum-ink)", n2:"var(--green-ink)", n1:"var(--ink)"};
     var flapPlayed = false, branchTarget = 0, branchEnd = 0;
     function nextArticle(){ for(var i = 0; i < ARTICLES.length; i++) if(!isDone(ARTICLES[i].id)) return ARTICLES[i]; return null; }
     function levelArticles(lid){ return ARTICLES.filter(function(a){ return a.level === lid; }); }
     function homeLevel(){ var n = nextArticle(); return n ? n.level : ARTICLES[ARTICLES.length - 1].level; }
-    var LEVEL_CODE = {beginner:{zh:"初級", en:"BEG"}, n5:{zh:"N5", en:"N5"}, n4:{zh:"N4", en:"N4"}, n3:{zh:"N3", en:"N3"}};
+    var LEVEL_CODE = {beginner:{zh:"初級", en:"BEG"}, n5:{zh:"N5", en:"N5"}, n4:{zh:"N4", en:"N4"}, n3:{zh:"N3", en:"N3"}, n2:{zh:"N2", en:"N2"}};
     function levelCode(lid){ var c = LEVEL_CODE[lid]; return c ? c[lang] : lid.toUpperCase(); }
     function stationNo(a){ var i = levelArticles(a.level).indexOf(a) + 1; return (i < 10 ? "0" : "") + i; }
     function chars(str){ return Array.from ? Array.from(str) : str.split(""); }
@@ -1767,7 +2128,7 @@
       var list = levelArticles(selLevel);
       if(!list.length){
         var lvObj = LEVELS.filter(function(l){ return l.id === selLevel; })[0] || LEVELS[2];
-        return '<div class="soon-panel"><img src="assets/mascot-sleep.webp" alt="" width="92" height="92"><div class="big">' + esc(levelName(lvObj)) + " · " + esc(s.soonTitle) + '</div><p>' + esc(s.soonBody) + '</p><button class="nextbtn" id="soon-back" style="max-width:320px;margin:16px auto 0">' + esc(s.soonBack) + "</button></div>";
+        return '<div class="soon-panel"><img src="assets/tram-sleep.webp" alt="" width="92" height="92"><div class="big">' + esc(levelName(lvObj)) + " · " + esc(s.soonTitle) + '</div><p>' + esc(s.soonBody) + '</p><button class="nextbtn" id="soon-back" style="max-width:320px;margin:16px auto 0">' + esc(s.soonBack) + "</button></div>";
       }
       var lead = list.filter(function(a){ return !isDone(a.id); })[0] || list[list.length - 1];
       var h = '<ol class="branch" id="branch" style="--lc:' + LINE_COLOR[selLevel] + '"><span class="branch-rail" aria-hidden="true"><span class="branch-fill"></span></span>';
@@ -1788,9 +2149,10 @@
       var s = S(), done = ARTICLES.filter(function(a){ return isDone(a.id); }).length, nxt = nextArticle();
       var h = '<section class="hero2"><div class="board"><div class="board-row"><span class="board-k">' + esc(nxt ? s.boardNext : s.boardDone) + "</span>" + (nxt ? '<span class="board-dest jp">' + esc(nxt.titleJp) + '</span><span class="board-zh">' + esc(pick(nxt, "t")) + "</span>" : "") + "</div>";
       h += '<h1 class="flap-h maru"><span class="sr">' + esc(s.heroLines.join(lang === "zh" ? "" : " ")) + '</span><span aria-hidden="true">' + s.heroLines.map(flapLine).join("") + "</span></h1></div>";
-      h += '<img class="mascot2" src="assets/mascot.webp" alt="" width="170" height="134" fetchpriority="high">';
+      h += '<img class="mascot2" src="assets/tram.webp" alt="" width="170" height="174" fetchpriority="high">';
       h += '<p class="hero-sub">' + esc(s.heroSub) + "</p>";
-      h += '<div class="hero-cta"><button type="button" class="ticket-btn primary" id="cta-kana">' + esc(s.heroKana.replace(/\s*→$/, "")) + ' <span class="arr" aria-hidden="true">→</span></button><button type="button" class="ticket-btn" id="cta-read">' + esc(done === 0 ? s.heroRead : (nxt ? s.heroContinue.replace("{n}", levelCode(nxt.level) + " " + stationNo(nxt)).replace("{t}", nxt.titleJp) : s.heroAgain)) + ' <span class="arr" aria-hidden="true">→</span></button></div></section>';
+      var dueN = dueCards().length;
+      h += '<div class="hero-cta"><button type="button" class="ticket-btn primary" id="cta-kana">' + esc(s.heroKana.replace(/\s*→$/, "")) + ' <span class="arr" aria-hidden="true">→</span></button><button type="button" class="ticket-btn" id="cta-read">' + esc(done === 0 ? s.heroRead : (nxt ? s.heroContinue.replace("{n}", levelCode(nxt.level) + " " + stationNo(nxt)).replace("{t}", nxt.titleJp) : s.heroAgain)) + ' <span class="arr" aria-hidden="true">→</span></button>' + (dueN ? '<button type="button" class="ticket-btn" id="cta-rev">' + esc(s.heroReview.replace("{n}", dueN)) + ' <span class="arr" aria-hidden="true">→</span></button>' : "") + "</div></section>";
 
       var words = wordbook.length === 1 ? s.ticketWords1 : s.ticketWords.replace("{n}", wordbook.length);
       h += '<section class="route" aria-labelledby="route-h"><div class="route-head"><h2 class="maru" id="route-h">' + esc(s.routeTitle) + "</h2>";
@@ -1818,6 +2180,7 @@
 
       document.getElementById("cta-kana").addEventListener("click", openGojuon);
       document.getElementById("cta-read").addEventListener("click", function(){ openArticle((nextArticle() || ARTICLES[0]).id); });
+      var cr = document.getElementById("cta-rev"); if(cr) cr.addEventListener("click", startReview);
       Array.prototype.forEach.call(document.querySelectorAll("#view-home [data-level]"), function(b){
         b.addEventListener("click", function(){ chooseLevel(b.getAttribute("data-level")); });
       });
@@ -1906,8 +2269,10 @@
 
     /* ---------- Reader ---------- */
     function openArticle(id){
-      curArticle = artById(id);
-      if(!curArticle) return;
+      var nextA = artById(id);
+      if(!nextA) return;
+      if(nextA !== curArticle){ lsStop(); lsOn = false; }
+      curArticle = nextA;
       closeSheet();
       renderReader();
       showView("reader");
@@ -1915,17 +2280,17 @@
     }
     /* 分かち書き: a space between phrases, the way N5 readers and the JLPT write beginner texts.
        Particles, です and punctuation attach to the word before them. */
-    var ATTACH = {"は":1,"が":1,"を":1,"に":1,"へ":1,"で":1,"と":1,"も":1,"の":1,"には":1,"から、":1,"で、":1,"に、":1,"じゃ":1,"か":1,"や":1,"でした":1,"だけ":1,"しか":1,"ばかり":1,"より":1,"から":1,"まで":1,"よ":1,"ね":1,"ぐらい":1,"ので":1,"さんは":1,"です":1,"だよ":1,"よ」":1,"」":1};
+    var ATTACH = {"は":1,"が":1,"を":1,"に":1,"へ":1,"で":1,"と":1,"も":1,"の":1,"には":1,"から、":1,"で、":1,"に、":1,"じゃ":1,"か":1,"や":1,"でした":1,"だけ":1,"しか":1,"だ":1,"だった":1,"だが":1,"に とって":1,"ものの":1,"なら":1,"では":1,"だろう":1,"に よる":1,"そうだ":1,"なのだ":1,"に ついて":1,"ように":1,"に かけて":1,"と ともに":1,"の ように":1,"の ような":1,"を きっかけに":1,"に 限らず":1,"に 応じて":1,"なのだろう":1,"ですね":1,"なのだから":1,"を 通して":1,"と しても":1,"のですから":1,"に わたって":1,"に 違いない":1,"でも":1,"ばかり":1,"より":1,"から":1,"まで":1,"よ":1,"ね":1,"ぐらい":1,"ので":1,"さんは":1,"です":1,"だよ":1,"よ」":1,"」":1};
     function spaceBefore(prev, t){
       if(ATTACH[t.s]) return false;
       if(/^[、。」「]/.test(t.s)) return false;
       return !/[、。「]$/.test(prev.s);
     }
-    function tokHtml(a, t){
+    function tokHtml(a, t, pos){
       var inner = ruby(t.s, t.r);
       if(t.v || t.g){
         var cls = "tok" + (t.v ? " tok-v" : "") + (t.g ? " tok-g" : "") + (t.v && looked[a.id][t.v] ? " seen" : "") + (t.s.length === 1 && !KANJI.test(t.s) ? " tok-1" : "");
-        return '<button type="button" class="' + cls + ' jp" data-v="' + (t.v||"") + '" data-g="' + (t.g||"") + '">' + inner + "</button>";
+        return '<button type="button" class="' + cls + ' jp" data-v="' + (t.v||"") + '" data-g="' + (t.g||"") + '"' + (pos ? ' data-pos="' + pos + '"' : "") + ">" + inner + "</button>";
       }
       return '<span class="tok jp">' + inner + "</span>";
     }
@@ -1938,11 +2303,12 @@
       h += '<div class="sign-bar">' + (prevA ? '<button type="button" class="sign-nb" data-goto="' + prevA.id + '"><span><span aria-hidden="true">←</span> <span class="jp">' + esc(prevA.titleJp) + "</span></span><small>" + esc(pick(prevA, "t")) + "</small></button>" : '<button type="button" class="sign-nb" data-gokana><span><span aria-hidden="true">←</span> ' + esc(levelName(LEVELS[0])) + "</span></button>") + (nextA ? '<button type="button" class="sign-nb nx" data-goto="' + nextA.id + '"><span><span class="jp">' + esc(nextA.titleJp) + '</span> <span aria-hidden="true">→</span></span><small>' + esc(pick(nextA, "t")) + "</small></button>" : "<span></span>") + "</div></div>";
       h += '<div class="reader-head"><p>' + esc(pick(a,"intro")) + "</p></div>";
       h += '<img class="reader-img" src="' + a.img + '" width="1077" height="758" decoding="async" alt="' + esc(pick(a,"t")) + '">';
-      h += '<div class="readwrap"><div class="toolbar"><div class="furi"><span>ふりがな</span><button type="button" class="switch" id="furi-sw" role="switch" aria-checked="' + furiOn + '" aria-label="' + esc(s.furiAria) + '"><span class="track"></span></button><span class="furi-state">' + esc(furiOn ? s.furiOn : s.furiOff) + '</span></div></div>';
+      h += '<div class="readwrap"><div class="toolbar"><div class="furi"><span>ふりがな</span><button type="button" class="switch" id="furi-sw" role="switch" aria-checked="' + furiOn + '" aria-label="' + esc(s.furiAria) + '"><span class="track"></span></button><span class="furi-state">' + esc(furiOn ? s.furiOn : s.furiOff) + '</span></div>' + lsToolsHtml() + '</div>';
       h += '<div class="legend reader-legend"><span><span class="sw-v">' + esc(s.legendV) + '</span></span><span><span class="sw-g">' + esc(s.legendG) + "</span></span></div>";
       h += '<div class="progress-strip" id="pstrip"></div>';
-      h += '<div class="passage jp" id="passage">';
-      a.paragraphs.forEach(function(p){
+      if(lsOn) h += lsCoverHtml();
+      h += '<div class="passage jp" id="passage"' + (lsOn ? " hidden" : "") + ">";
+      a.paragraphs.forEach(function(p, pi){
         // group tokens into phrases; a line may only break at the space between phrases
         var out = "", open = false;
         p.forEach(function(t, i){
@@ -1950,7 +2316,7 @@
           // a new phrase starts at a space, after 、。」 and before 「 (no space is added there)
           var brk = i > 0 && !sp && !/^[、。」）？！]/.test(t.s) && (/[、。」？！]$/.test(p[i-1].s) || /^「/.test(t.s));
           if(i === 0 || sp || brk){ out += (open ? "</span>" + (sp ? " " : "") : "") + '<span class="ph">'; open = true; }
-          out += tokHtml(a, t);
+          out += tokHtml(a, t, pi + "-" + i);
         });
         h += "<p>" + out + (open ? "</span>" : "") + "</p>";
       });
@@ -1987,7 +2353,7 @@
         var score = a.quiz.reduce(function(n, q, qi){ return n + (quizAns[a.id][qi] === q.ans ? 1 : 0); }, 0);
         var msg = score === a.quiz.length ? s.resultPerfect : (score >= a.quiz.length - 1 ? s.resultGood.replace("{n}", score) : s.resultLow.replace("{n}", score));
         var passed = score * 2 >= a.quiz.length;
-        h += '<div class="quiz-result show ticket' + (passed ? "" : " unpunched") + (passed && justPunched === a.id ? " punch-now" : "") + '" id="quiz-result" tabindex="-1">' + (passed ? '<span class="hole" aria-hidden="true"></span>' : "") + (score === a.quiz.length ? '<img class="res-mascot" src="assets/mascot-party.webp" alt="" width="96" height="92">' : "") + '<span class="score">' + score + " / " + a.quiz.length + "</span>" + esc(msg) + '<span class="ticket-note">' + esc(passed ? s.punched : s.notPunched) + "</span></div>";
+        h += '<div class="quiz-result show ticket' + (passed ? "" : " unpunched") + (passed && justPunched === a.id ? " punch-now" : "") + '" id="quiz-result" tabindex="-1">' + (passed ? '<span class="hole" aria-hidden="true"></span>' : "") + (score === a.quiz.length ? '<img class="res-mascot" src="assets/tram-party.webp" alt="" width="96" height="92">' : "") + '<span class="score">' + score + " / " + a.quiz.length + "</span>" + esc(msg) + '<span class="ticket-note">' + esc(passed ? s.punched : s.notPunched) + "</span></div>";
         var idx = ARTICLES.indexOf(a);
         if(idx < ARTICLES.length - 1) h += '<button class="nextbtn" id="rd-next">' + esc(s.nextArticle) + "</button>";
         else h += '<button class="nextbtn" id="rd-list">' + esc(s.backList) + "</button>";
@@ -1998,7 +2364,8 @@
       document.getElementById("view-reader").innerHTML = h;
       updateStrip();
       var lastP = document.querySelector("#passage p:last-child");
-      if(lastP && !readEnd[a.id] && "IntersectionObserver" in window){
+      wireListening();
+      if(lastP && !lsOn && !readEnd[a.id] && "IntersectionObserver" in window){
         var rio = new IntersectionObserver(function(es){ if(es[0].isIntersecting){ readEnd[a.id] = true; saveState(); updateStrip(); rio.disconnect(); } }, {threshold:1});
         rio.observe(lastP);
       } else if(!("IntersectionObserver" in window)) readEnd[a.id] = true;
@@ -2028,7 +2395,7 @@
         b.addEventListener("click", function(){
           var v = b.getAttribute("data-v"), g = b.getAttribute("data-g");
           if(v){ b.classList.add("seen"); openVocab(a, v, g); }
-          else if(g) openGrammar(g);
+          else if(g) openGrammar(g, b.getAttribute("data-pos"));
         });
       });
       Array.prototype.forEach.call(document.querySelectorAll("[data-grammar]"), function(b){
@@ -2038,11 +2405,11 @@
         b.addEventListener("click", function(){
           var qi = parseInt(b.getAttribute("data-q"), 10);
           quizAns[a.id][qi] = parseInt(b.getAttribute("data-o"), 10);
-          saveState();
+          saveState(); logAct("a"); if(quizAns[a.id][qi] === a.quiz[qi].ans) logAct("c");
           var finished = Object.keys(quizAns[a.id]).length === a.quiz.length;
           if(finished){
             var sc = a.quiz.reduce(function(n, q, i){ return n + (quizAns[a.id][i] === q.ans ? 1 : 0); }, 0);
-            if(sc * 2 >= a.quiz.length){ progress[a.id] = true; save("drw_progress", progress); justPunched = a.id; }
+            if(sc * 2 >= a.quiz.length){ if(!progress[a.id]) logAct("d"); progress[a.id] = true; save("drw_progress", progress); justPunched = a.id; }
           }
           var y = window.scrollY;
           renderReader();
@@ -2154,15 +2521,37 @@
       h += '<div class="saved-note">✓ ' + esc(s.savedNote) + "</div>";
       openSheet(h); updateStrip();
     }
-    function openGrammar(gid){
+    /* The sentence of the article that uses this grammar point, exactly as written there.
+       pos = "paragraph-token" of the tapped word; without it, the first use in the article. */
+    function articleSentence(a, gid, pos){
+      var pi = -1, ti = -1, m = /^(\d+)-(\d+)$/.exec(pos || "");
+      if(m && a.paragraphs[+m[1]] && a.paragraphs[+m[1]][+m[2]] && a.paragraphs[+m[1]][+m[2]].g === gid){ pi = +m[1]; ti = +m[2]; }
+      else a.paragraphs.some(function(p, i){ var j = p.findIndex(function(t){ return t.g === gid; }); if(j >= 0){ pi = i; ti = j; return true; } return false; });
+      if(pi < 0) return "";
+      var p = a.paragraphs[pi], end = /[。！？]$/;
+      var from = ti; while(from > 0 && !end.test(p[from - 1].s)) from--;
+      var to = ti; while(to < p.length - 1 && !end.test(p[to].s)) to++;
+      var h = "";
+      for(var i = from; i <= to; i++){
+        if(i > from && spaceBefore(p[i - 1], p[i])) h += " ";
+        var r = ruby(p[i].s, p[i].r);
+        h += p[i].g === gid ? "<b>" + r + "</b>" : r;
+      }
+      return h;
+    }
+    function openGrammar(gid, pos){
       var g = GRAMMAR[gid]; if(!g || !curArticle) return;
       viewedG[curArticle.id][gid] = true;
       saveState();
       var s = S();
       var h = '<span class="kind g">' + esc(s.kindGrammar) + '</span><h3 class="jp" id="sheet-title">' + furify(patternText(g)) + '</h3><div class="pos">' + esc(pick(g,"t")) + "</div>";
       h += '<div class="lbl">' + esc(s.lblHow) + '</div><div class="body">' + furifyMixed(pick(g,"b")) + "</div>";
-      h += '<div class="lbl">' + esc(s.lblInText) + '</div><div class="ex jp">' + furify(g.exJp) + '</div><div class="exzh">' + esc(pick(g,"ex")) + "</div>";
+      var line = articleSentence(curArticle, gid, pos);
+      if(line) h += '<div class="lbl">' + esc(s.lblInText) + '</div><div class="ex jp ex-art">' + line + "</div>";
+      h += '<div class="lbl">' + esc(s.lblExample) + '</div><div class="ex jp">' + furify(g.exJp) + '</div><div class="exzh">' + esc(pick(g,"ex")) + "</div>";
+      h += '<button type="button" class="linkbtn" id="sheet-gidx">' + esc(s.grOpenIndex) + "</button>";
       openSheet(h); updateStrip();
+      document.getElementById("sheet-gidx").addEventListener("click", function(){ openGrammarIndex(gid); });
     }
 
     /* ---------- Wordbook ---------- */
@@ -2171,17 +2560,19 @@
       var h = '<div class="sign" style="--c:var(--blue-ink);margin-top:22px"><div class="sign-main"><span class="sign-code" aria-hidden="true">' + esc(s.bookCode) + "<b>" + wordbook.length + '</b></span><div><h1 class="maru">' + esc(s.bookTitle) + "</h1></div></div></div>";
       h += '<div class="reader-head"><p>' + esc(s.bookSub) + "</p></div>";
       if(!wordbook.length){
-        h += '<div class="empty"><img src="assets/mascot-sleep.webp" alt=""><div class="big">' + esc(s.bookEmptyT) + '</div><p>' + esc(s.bookEmptyB) + '</p><button class="nextbtn" id="bk-go" style="max-width:320px;margin:18px auto 0">' + esc(s.bookGo) + "</button></div>";
+        h += '<div class="empty"><img src="assets/tram-sleep.webp" alt=""><div class="big">' + esc(s.bookEmptyT) + '</div><p>' + esc(s.bookEmptyB) + '</p><button class="nextbtn" id="bk-go" style="max-width:320px;margin:18px auto 0">' + esc(s.bookGo) + "</button></div>";
       } else {
+        h += reviewBannerHtml();
         h += '<p class="sec-sub" style="margin-top:14px">' + esc((wordbook.length === 1 && s.bookCount1 ? s.bookCount1 : s.bookCount).replace("{n}", wordbook.length)) + "</p>";
         wordbook.forEach(function(e){
           var a = artById(e.aid);
-          h += '<div class="book-item"><div><div class="w jp">' + ruby(e.w, e.r) + '</div><div class="pos" style="color:var(--ink2);font-size:.82rem;font-weight:700">' + esc(posText(e.pos)) + '</div><div class="m">' + esc(lang === "zh" ? e.zh : e.en) + '</div><div class="e"><span class="jp">' + furify(e.exJp) + "</span> — " + esc(lang === "zh" ? e.ex_zh : e.ex_en) + '</div><div class="src">' + esc(s.from) + esc(a ? pick(a,"t") : "") + '</div></div><button class="rm" data-rm="' + esc(e.vid) + '">' + esc(s.remove) + "</button></div>";
+          h += '<div class="book-item"><div><div class="w jp">' + ruby(e.w, e.r) + '</div><div class="pos" style="color:var(--ink2);font-size:.82rem;font-weight:700">' + esc(posText(e.pos)) + '</div><div class="m">' + esc(lang === "zh" ? e.zh : e.en) + '</div><div class="e"><span class="jp">' + furify(e.exJp) + "</span> — " + esc(lang === "zh" ? e.ex_zh : e.ex_en) + '</div><div class="src">' + esc(s.from) + esc(a ? pick(a,"t") : "") + '</div><div class="srs-line">' + (isMastered(e) ? '<span class="chip-m">' + esc(s.bookMastered) + "</span>" : "") + esc(s.bookNextIn.replace("{d}", whenText(cardDue(e)))) + '</div></div><button class="rm" data-rm="' + esc(e.vid) + '">' + esc(s.remove) + "</button></div>";
         });
       }
       document.getElementById("view-book").innerHTML = h;
       var go = document.getElementById("bk-go");
       if(go) go.addEventListener("click", function(){ renderHome(); showView("home"); });
+      var br = document.getElementById("bk-rev"); if(br) br.addEventListener("click", startReview);
       Array.prototype.forEach.call(document.querySelectorAll("[data-rm]"), function(b){
         b.addEventListener("click", function(){
           var all = document.querySelectorAll("[data-rm]"), pos = Array.prototype.indexOf.call(all, b);
@@ -2194,14 +2585,310 @@
       });
     }
 
+    /* ---------- Learning log: what was done on each local day ---------- */
+    function dayNo(t){ var d = t ? new Date(t) : new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); }
+    var actLog = load("drw_log", {});
+    function logAct(k){
+      var d = String(dayNo()), e = actLog[d];
+      if(!e || typeof e !== "object") e = actLog[d] = {};
+      e[k] = (+e[k] || 0) + 1; save("drw_log", actLog);
+    }
+    function dayAct(d){ var e = actLog[String(d)]; return e && typeof e === "object" ? {a: +e.a || 0, c: +e.c || 0, r: +e.r || 0, d: +e.d || 0} : {a:0, c:0, r:0, d:0}; }
+    function isActive(d){ var e = dayAct(d); return e.a + e.r + e.d > 0; }
+
+    /* ---------- Spaced review: a word that is remembered comes back after 1, 3, 7, 14, 30, 60 days ---------- */
+    var SRS_DAYS = [0, 1, 3, 7, 14, 30, 60];
+    function cardBox(e){ var b = +e.box; return b >= 0 && b < SRS_DAYS.length ? Math.floor(b) : 0; }
+    function cardDue(e){ return typeof e.due === "number" && isFinite(e.due) ? e.due : dayNo(e.at || Date.now()); }
+    function dueCards(){ var t = dayNo(); return wordbook.filter(function(e){ return cardDue(e) <= t; }); }
+    function isMastered(e){ return cardBox(e) >= 4; }
+    function whenText(day){
+      var s = S(), d = day - dayNo();
+      return d <= 0 ? s.revToday : d === 1 ? s.revTomorrow : s.revInDays.replace("{n}", d);
+    }
+    function nextBatch(){
+      var t = dayNo(), min = null, n = 0;
+      wordbook.forEach(function(e){ var d = cardDue(e); if(d > t && (min === null || d < min)) min = d; });
+      if(min !== null) wordbook.forEach(function(e){ if(cardDue(e) === min) n++; });
+      return min === null ? null : {day:min, n:n};
+    }
+    var rev = null;   // the review session in progress: {queue:[vid], total, done, missed:{vid:1}, flipped}
+    function wordByVid(vid){ for(var i = 0; i < wordbook.length; i++) if(wordbook[i].vid === vid) return wordbook[i]; return null; }
+    function startReview(){
+      var q = dueCards().map(function(e){ return e.vid; });
+      rev = {queue:q, total:q.length, done:0, missed:{}, flipped:false};
+      renderReview(); showView("review");
+      var f = document.querySelector("#view-review .rv-focus"); if(f) try{ f.focus({preventScroll:true}); }catch(e){}
+    }
+    function gradeCard(knew){
+      var e = wordByVid(rev.queue[0]);
+      if(e){
+        if(knew){ e.box = Math.min(cardBox(e) + 1, SRS_DAYS.length - 1); e.due = dayNo() + SRS_DAYS[e.box]; }
+        else { e.box = 0; e.due = dayNo(); }
+        save("drw_book", wordbook); logAct("r");
+      }
+      var vid = rev.queue.shift();
+      if(knew) rev.done++; else { rev.missed[vid] = 1; rev.queue.push(vid); }
+      rev.flipped = false;
+      renderTabs(); renderReview();
+      var f = document.querySelector("#view-review .rv-focus"); if(f) try{ f.focus({preventScroll:true}); }catch(err){}
+    }
+    function reviewSign(s, n){ return '<div class="sign" style="--c:var(--blue-ink);margin-top:22px"><div class="sign-main"><span class="sign-code" aria-hidden="true">' + esc(s.revCode) + "<b>" + n + '</b></span><div><h1 class="maru" id="rv-title" tabindex="-1">' + esc(s.revTitle) + "</h1></div></div></div>"; }
+    function renderReview(){
+      var s = S(), h = '<button class="backbtn" id="rv-back">' + esc(s.revBack) + "</button>";
+      if(!rev) rev = {queue:dueCards().map(function(e){ return e.vid; }), total:0, done:0, missed:{}, flipped:false};
+      if(!rev.total) rev.total = rev.queue.length;
+      while(rev.queue.length && !wordByVid(rev.queue[0])) rev.queue.shift();
+      h += reviewSign(s, rev.queue.length);
+      if(!rev.queue.length){
+        if(rev.total){
+          var miss = Object.keys(rev.missed).length;
+          h += '<div class="empty rv-end"><img src="assets/tram-party.webp" alt="" width="96" height="92"><div class="big">' + esc(s.revDoneT) + "</div><p>" + esc((miss ? s.revDoneB.replace("{f}", miss) : s.revDoneAll).replace("{n}", rev.total)) + "</p>";
+        } else if(!wordbook.length){
+          h += '<div class="empty"><img src="assets/tram-sleep.webp" alt=""><div class="big">' + esc(s.revEmptyT) + "</div><p>" + esc(s.revEmptyB) + "</p>";
+        } else {
+          var nb = nextBatch();
+          h += '<div class="empty"><img src="assets/tram-sleep.webp" alt=""><div class="big">' + esc(s.revNone) + "</div><p>" + esc(nb ? s.revNext.replace("{d}", whenText(nb.day)).replace("{n}", nb.n) : "") + "</p>";
+        }
+        h += '<button class="nextbtn rv-focus" id="rv-book" style="max-width:320px;margin:18px auto 0">' + esc(s.revBack) + "</button></div>";
+      } else {
+        var e = wordByVid(rev.queue[0]), a = artById(e.aid), pct = rev.total ? Math.round(rev.done / rev.total * 100) : 0;
+        h += '<div class="rv-prog" role="progressbar" aria-label="' + esc(s.revTitle) + '" aria-valuemin="0" aria-valuemax="' + rev.total + '" aria-valuenow="' + rev.done + '"><i style="width:' + pct + '%"></i></div>';
+        h += '<div class="rv-count">' + esc(s.revProg.replace("{i}", rev.done).replace("{n}", rev.total)) + "</div>";
+        h += '<div class="rcard" aria-live="polite"><div class="rc-w jp">' + (rev.flipped ? ruby(e.w, e.r) : esc(e.w)) + '</div><div class="rc-pos">' + esc(posText(e.pos || "")) + "</div>";
+        if(rev.flipped){
+          h += '<div class="rc-back">' + listenBtn(e.r || e.w);
+          h += '<div class="rc-mean">' + esc(lang === "zh" ? e.zh : e.en) + "</div>";
+          if(e.exJp) h += '<div class="rc-ex jp">' + furify(e.exJp) + '</div><div class="rc-exzh">' + esc(lang === "zh" ? e.ex_zh : e.ex_en) + "</div>";
+          if(a) h += '<div class="rc-src">' + esc(s.from) + esc(levelCode(a.level) + " " + stationNo(a) + " ") + '<span class="jp">' + esc(a.titleJp) + "</span></div>";
+          h += "</div>";
+        }
+        h += "</div>";
+        if(!rev.flipped) h += '<button class="nextbtn rv-focus" id="rv-flip">' + esc(s.revFlip) + "</button>";
+        else {
+          var nextDay = dayNo() + SRS_DAYS[Math.min(cardBox(e) + 1, SRS_DAYS.length - 1)];
+          h += '<div class="rv-grade"><button type="button" class="rv-no" id="rv-no"><b>' + esc(s.revForgot) + "</b><small>" + esc(s.revForgotHint) + '</small></button><button type="button" class="rv-yes rv-focus" id="rv-yes"><b>' + esc(s.revKnew) + "</b><small>" + esc(s.revKnewHint.replace("{d}", whenText(nextDay))) + "</small></button></div>";
+        }
+      }
+      document.getElementById("view-review").innerHTML = h;
+      document.getElementById("rv-back").addEventListener("click", function(){ rev = null; renderBook(); showView("book"); });
+      var bk = document.getElementById("rv-book"); if(bk) bk.addEventListener("click", function(){ rev = null; renderBook(); showView("book"); });
+      var fl = document.getElementById("rv-flip"); if(fl) fl.addEventListener("click", function(){ rev.flipped = true; renderReview(); var y = document.getElementById("rv-yes"); if(y) try{ y.focus({preventScroll:true}); }catch(e){} });
+      var no = document.getElementById("rv-no"); if(no) no.addEventListener("click", function(){ gradeCard(false); });
+      var yes = document.getElementById("rv-yes"); if(yes) yes.addEventListener("click", function(){ gradeCard(true); });
+    }
+    function reviewBannerHtml(){
+      var s = S(), due = dueCards().length;
+      if(!wordbook.length) return "";
+      if(due) return '<div class="rv-banner"><div><b>' + esc(s.revDue.replace("{n}", due)) + "</b><p>" + esc(s.revBannerSub) + '</p></div><button type="button" class="ticket-btn primary" id="bk-rev">' + esc(s.revStart) + ' <span class="arr" aria-hidden="true">→</span></button></div>';
+      var nb = nextBatch();
+      return '<div class="rv-banner done"><div><b>' + esc(s.revNone) + "</b><p>" + esc(nb ? s.revNext.replace("{d}", whenText(nb.day)).replace("{n}", nb.n) : "") + "</p></div></div>";
+    }
+
+    /* ---------- Grammar index ---------- */
+    var G_USES = null, G_LEVEL = null, grFilter = "all", grQuery = "";
+    function grammarUses(){
+      if(G_USES) return G_USES;
+      G_USES = {}; G_LEVEL = {};
+      ARTICLES.forEach(function(a){
+        var ids = a.grammarIds.slice();
+        a.paragraphs.forEach(function(p){ p.forEach(function(t){ if(t.g && ids.indexOf(t.g) < 0) ids.push(t.g); }); });
+        ids.forEach(function(g){ if(!GRAMMAR[g]) return; (G_USES[g] = G_USES[g] || []).push(a.id); if(!G_LEVEL[g]) G_LEVEL[g] = a.level; });
+      });
+      return G_USES;
+    }
+    function gSeen(gid){ return ARTICLES.some(function(a){ return viewedG[a.id] && viewedG[a.id][gid]; }); }
+    function grLevels(){ return LEVELS.filter(function(lv){ return lv.live && lv.id !== "gojuon"; }); }
+    function grMatch(g, q){
+      if(!q) return true;
+      return [g.pattern, g.pattern_en || "", g.t_zh, g.t_en].join("\n").toLowerCase().replace(/\s+/g, "").indexOf(q) >= 0;
+    }
+    function grammarListHtml(){
+      var s = S(), uses = grammarUses(), q = grQuery.toLowerCase().replace(/\s+/g, ""), total = 0, h = "";
+      grLevels().forEach(function(lv){
+        if(grFilter !== "all" && grFilter !== lv.id) return;
+        var ids = Object.keys(GRAMMAR).filter(function(g){ return G_LEVEL[g] === lv.id && grMatch(GRAMMAR[g], q); });
+        if(!ids.length) return;
+        total += ids.length;
+        h += '<section class="gr-lv" style="--c:' + LINE_COLOR[lv.id] + '"><h2 class="maru"><span class="dot" aria-hidden="true"></span>' + esc(levelName(lv)) + "<small>" + esc(s.grCount.replace("{n}", ids.length)) + "</small></h2>";
+        ids.forEach(function(gid){
+          var g = GRAMMAR[gid];
+          h += '<details class="gr-item" id="g-' + gid + '"><summary><span class="pat jp">' + furify(patternText(g)) + '</span><span class="tt">' + esc(pick(g, "t")) + "</span>" + (gSeen(gid) ? '<span class="seen-b">' + esc(s.grSeen) + "</span>" : "") + "</summary>";
+          h += '<div class="gr-body"><div class="lbl">' + esc(s.lblHow) + '</div><div class="body">' + furifyMixed(pick(g, "b")) + "</div>";
+          h += '<div class="lbl">' + esc(s.lblExample) + '</div><div class="ex jp">' + furify(g.exJp) + '</div><div class="exzh">' + esc(pick(g, "ex")) + "</div>" + listenBtn(g.exJp);
+          h += '<div class="lbl">' + esc(s.grUsedIn) + '</div><div class="gr-arts">';
+          uses[gid].forEach(function(aid){
+            var a = artById(aid);
+            h += '<button type="button" class="gr-art" data-open-a="' + aid + '" style="--c:' + LINE_COLOR[a.level] + '"><span class="code">' + esc(levelCode(a.level) + " " + stationNo(a)) + '</span><span class="jp">' + esc(a.titleJp) + "</span></button>";
+          });
+          h += "</div></div></details>";
+        });
+        h += "</section>";
+      });
+      return '<p class="gr-total" role="status">' + esc(total ? s.grCount.replace("{n}", total) : s.grNone) + "</p>" + h;
+    }
+    function renderGrammarIndex(){
+      var s = S(), n = Object.keys(grammarUses()).length;
+      var h = '<div class="sign" style="--c:var(--plum-ink);margin-top:22px"><div class="sign-main"><span class="sign-code" aria-hidden="true">' + esc(s.grCode) + "<b>" + n + '</b></span><div><h1 class="maru" id="gr-title" tabindex="-1">' + esc(s.grTitle) + "</h1></div></div></div>";
+      h += '<div class="reader-head"><p>' + esc(s.grSub) + "</p></div>";
+      h += '<label class="sr" for="gr-q">' + esc(s.grSearchLbl) + '</label><input class="gr-search" id="gr-q" type="search" autocomplete="off" placeholder="' + esc(s.grSearch) + '" value="' + esc(grQuery) + '">';
+      h += '<div class="gr-chips" role="group" aria-label="' + esc(s.grLevelsLbl) + '"><button type="button" class="gr-chip" data-grf="all" aria-pressed="' + (grFilter === "all") + '">' + esc(s.grAll) + "</button>";
+      grLevels().forEach(function(lv){ h += '<button type="button" class="gr-chip" data-grf="' + lv.id + '" aria-pressed="' + (grFilter === lv.id) + '">' + esc(levelName(lv)) + "</button>"; });
+      h += '</div><div id="gr-list">' + grammarListHtml() + "</div>";
+      var v = document.getElementById("view-grammar");
+      v.innerHTML = h;
+      document.getElementById("gr-q").addEventListener("input", function(e){ grQuery = e.target.value; document.getElementById("gr-list").innerHTML = grammarListHtml(); });
+      Array.prototype.forEach.call(v.querySelectorAll("[data-grf]"), function(b){
+        b.addEventListener("click", function(){
+          grFilter = b.getAttribute("data-grf");
+          Array.prototype.forEach.call(v.querySelectorAll("[data-grf]"), function(x){ x.setAttribute("aria-pressed", String(x === b)); });
+          document.getElementById("gr-list").innerHTML = grammarListHtml();
+        });
+      });
+    }
+    function openGrammarIndex(gid){
+      closeSheet(); grFilter = "all"; grQuery = "";
+      renderGrammarIndex(); showView("grammar");
+      var d = document.getElementById("g-" + gid);
+      if(d){ d.open = true; d.scrollIntoView({block:"start"}); window.scrollBy(0, -(document.querySelector(".topbar").offsetHeight + 12)); try{ d.querySelector("summary").focus({preventScroll:true}); }catch(e){} }
+    }
+    document.getElementById("view-grammar").addEventListener("click", function(e){
+      var b = e.target.closest("[data-open-a]"); if(b){ openArticle(b.getAttribute("data-open-a")); return; }
+      var sy = e.target.closest("[data-say]"); if(sy) speak(sy.getAttribute("data-say"));
+    });
+    document.getElementById("view-review").addEventListener("click", function(e){
+      var sy = e.target.closest("[data-say]"); if(sy) speak(sy.getAttribute("data-say"));
+    });
+
+    /* ---------- Learning record ---------- */
+    function renderStats(){
+      var s = S(), t = dayNo();
+      var from = isActive(t) ? t : t - 1, streak = 0;
+      while(isActive(from - streak)) streak++;
+      var days = Object.keys(actLog).map(Number).filter(function(d){ return isFinite(d) && isActive(d); }).sort(function(x, y){ return x - y; }), best = 0, run = 0;
+      days.forEach(function(d, i){ run = i && d === days[i - 1] + 1 ? run + 1 : 1; if(run > best) best = run; });
+      var done = ARTICLES.filter(function(a){ return isDone(a.id); }).length, ans = 0, ok = 0;
+      ARTICLES.forEach(function(a){ Object.keys(quizAns[a.id]).forEach(function(qi){ var q = a.quiz[qi]; if(!q) return; ans++; if(quizAns[a.id][qi] === q.ans) ok++; }); });
+      var mastered = wordbook.filter(isMastered).length;
+      var h = '<div class="sign" style="--c:var(--teal-ink);margin-top:22px"><div class="sign-main"><span class="sign-code" aria-hidden="true">' + esc(s.stCode) + "<b>" + done + '</b></span><div><h1 class="maru" id="st-title" tabindex="-1">' + esc(s.stTitle) + "</h1></div></div></div>";
+      h += '<div class="reader-head"><p>' + esc(s.stSub) + "</p></div>";
+      function tile(k, v, unit, sub){ return '<div class="st-tile"><div class="st-k">' + esc(k) + '</div><div class="st-v">' + v + (unit ? "<small>" + esc(unit) + "</small>" : "") + '</div><div class="st-s">' + esc(sub) + "</div></div>"; }
+      h += '<div class="st-tiles">';
+      h += tile(s.stStreak, streak, s.stDays, s.stStreakSub.replace("{n}", best));
+      h += tile(s.stStations, done, "/ " + ARTICLES.length, s.stStationsSub);
+      h += tile(s.stAcc, ans ? Math.round(ok / ans * 100) : "–", ans ? "%" : "", s.stAccSub.replace("{n}", ans));
+      h += tile(s.stWords, wordbook.length, "", s.stWordsSub.replace("{n}", mastered));
+      h += "</div>";
+
+      // last five weeks, Monday first; the bottom row holds today
+      var dow = (new Date().getDay() + 6) % 7, first = t - dow - 28, activeN = 0, cells = "";
+      s.stWeek.forEach(function(w){ cells += '<span class="wd" aria-hidden="true">' + esc(w) + "</span>"; });
+      for(var d = first; d < first + 35; d++){
+        if(d > t){ cells += '<i class="fut" aria-hidden="true"></i>'; continue; }
+        var e = dayAct(d), n = e.a + e.r, lv = n === 0 ? (e.d ? 1 : 0) : n < 5 ? 1 : n < 15 ? 2 : 3;
+        if(n + e.d) activeN++;
+        var dt = new Date(d * 86400000), label = (dt.getUTCMonth() + 1) + "/" + dt.getUTCDate();
+        var tip = n + e.d ? s.stCell.replace("{d}", label).replace("{a}", e.a).replace("{r}", e.r) : s.stCellNone.replace("{d}", label);
+        cells += '<i class="l' + lv + (d === t ? " today" : "") + '" title="' + esc(tip) + '"><span class="sr">' + esc(tip) + "</span></i>";
+      }
+      h += '<section class="panel"><h3 class="maru">' + esc(s.stCal) + '</h3><p class="sub">' + esc(s.stCalSub) + "</p>";
+      h += '<div class="cal" role="group" aria-label="' + esc(s.stCalAria.replace("{n}", activeN)) + '">' + cells + "</div>";
+      h += '<div class="cal-leg" aria-hidden="true"><span>' + esc(s.stLess) + '</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><span>' + esc(s.stMore) + "</span></div></section>";
+
+      h += '<section class="panel"><h3 class="maru">' + esc(s.stLevels) + "</h3>";
+      grLevels().forEach(function(lv){
+        var arts = levelArticles(lv.id), dn = arts.filter(function(a){ return isDone(a.id); }).length, la = 0, lo = 0;
+        arts.forEach(function(a){ Object.keys(quizAns[a.id]).forEach(function(qi){ var q = a.quiz[qi]; if(!q) return; la++; if(quizAns[a.id][qi] === q.ans) lo++; }); });
+        h += '<div class="lvp" style="--c:' + LINE_COLOR[lv.id] + '"><div class="lvp-h"><b>' + esc(levelName(lv)) + "</b><span>" + esc(s.stLvDone.replace("{d}", dn).replace("{t}", arts.length)) + "</span></div>";
+        h += '<div class="bar" role="progressbar" aria-label="' + esc(levelName(lv)) + '" aria-valuemin="0" aria-valuemax="' + arts.length + '" aria-valuenow="' + dn + '"><i style="width:' + (arts.length ? dn / arts.length * 100 : 0) + '%"></i></div>';
+        h += "<small>" + esc(la ? s.stLvAcc.replace("{p}", Math.round(lo / la * 100)).replace("{n}", la) : s.stLvNoQ) + "</small></div>";
+      });
+      h += "</section>";
+      if(!done && !ans && !wordbook.length) h += '<button class="nextbtn" id="st-go">' + esc(s.stGo) + "</button>";
+      document.getElementById("view-stats").innerHTML = h;
+      var go = document.getElementById("st-go"); if(go) go.addEventListener("click", function(){ openArticle(ARTICLES[0].id); });
+    }
+
+    /* ---------- Read aloud and listening mode ---------- */
+    var lsOn = false, lsIdx = -1, lsRun = 0, lsRate = load("drw_rate", 0.85);
+    if(lsRate !== 0.65) lsRate = 0.85;
+    var PLAY_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
+    var STOP_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></svg>';
+    var EAR_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4.5" height="6.5" rx="1.8"/><rect x="16" y="14" width="4.5" height="6.5" rx="1.8"/></svg>';
+    function paraText(p){ return p.map(function(t){ return t.s; }).join("").replace(/\s+/g, ""); }
+    function lsStop(){ var was = lsIdx >= 0; lsRun++; lsIdx = -1; if(was && canSpeak) window.speechSynthesis.cancel(); lsUpdate(); }
+    function lsPlay(){
+      if(!canSpeak || !curArticle) return;
+      var v = jaVoice();
+      if(!v && window.speechSynthesis.getVoices().length){ toast(S().noVoice); return; }
+      var run = ++lsRun, a = curArticle;
+      window.speechSynthesis.cancel();
+      function step(i){
+        if(run !== lsRun) return;
+        if(i >= a.paragraphs.length){
+          lsIdx = -1;
+          if(!readEnd[a.id]){ readEnd[a.id] = true; saveState(); updateStrip(); }
+          lsUpdate(); return;
+        }
+        lsIdx = i; lsUpdate();
+        var u = new SpeechSynthesisUtterance(paraText(a.paragraphs[i])); u.lang = "ja-JP"; u.rate = lsRate; if(v) u.voice = v;
+        u.onend = function(){ step(i + 1); };
+        u.onerror = function(){ if(run === lsRun){ lsIdx = -1; lsUpdate(); } };
+        window.speechSynthesis.speak(u);
+      }
+      step(0);
+    }
+    function lsUpdate(){
+      var s = S(), on = lsIdx >= 0;
+      Array.prototype.forEach.call(document.querySelectorAll("#passage > p"), function(p, i){ p.classList.toggle("speaking", i === lsIdx); });
+      Array.prototype.forEach.call(document.querySelectorAll(".ls-play"), function(b){
+        b.setAttribute("aria-pressed", String(on));
+        b.innerHTML = (on ? STOP_ICON : PLAY_ICON) + "<span>" + esc(on ? s.lsStop : s.lsPlay) + "</span>";
+      });
+      var st = document.getElementById("ls-st");
+      if(st) st.textContent = on && curArticle ? s.lsPara.replace("{i}", lsIdx + 1).replace("{n}", curArticle.paragraphs.length) : "";
+      var cur = document.querySelector("#passage > p.speaking");
+      if(cur && !reducedMotion){ var r = cur.getBoundingClientRect(); if(r.top < 120 || r.bottom > window.innerHeight - 90) cur.scrollIntoView({block:"center", behavior:"smooth"}); }
+    }
+    function lsToolsHtml(){
+      if(!canSpeak) return "";
+      var s = S();
+      return '<div class="ls-tools"><button type="button" class="tool-btn ls-play" aria-pressed="false">' + PLAY_ICON + "<span>" + esc(s.lsPlay) + '</span></button><button type="button" class="tool-btn" id="ls-slow" aria-label="' + esc(s.lsSlow) + '" aria-pressed="' + (lsRate < 0.8) + '"><span class="tb-l">' + esc(s.lsSlow) + '</span><span class="tb-s" aria-hidden="true">' + esc(s.lsSlowS) + '</span></button><button type="button" class="tool-btn" id="ls-mode" aria-label="' + esc(s.lsMode) + '" aria-pressed="' + lsOn + '">' + EAR_ICON + '<span class="tb-l">' + esc(s.lsMode) + "</span></button></div>";
+    }
+    function lsCoverHtml(){
+      var s = S();
+      return '<div class="ls-cover" id="ls-cover"><div class="ls-ic" aria-hidden="true">' + EAR_ICON + '</div><b class="maru">' + esc(s.lsCoverT) + "</b><p>" + esc(s.lsCoverB) + '</p><div class="ls-row"><button type="button" class="ticket-btn primary ls-play" aria-pressed="false">' + PLAY_ICON + "<span>" + esc(s.lsPlay) + '</span></button><button type="button" class="ticket-btn" id="ls-show">' + esc(s.lsShow) + '</button></div><div class="ls-st" id="ls-st" aria-live="polite"></div></div>';
+    }
+    function rerenderReaderKeep(focusSel){
+      var y = window.scrollY; renderReader(); window.scrollTo(0, y);
+      var f = focusSel && document.querySelector(focusSel); if(f) try{ f.focus({preventScroll:true}); }catch(e){}
+    }
+    function wireListening(){
+      Array.prototype.forEach.call(document.querySelectorAll("#view-reader .ls-play"), function(b){
+        b.addEventListener("click", function(){ if(lsIdx >= 0) lsStop(); else lsPlay(); });
+      });
+      var sl = document.getElementById("ls-slow");
+      if(sl) sl.addEventListener("click", function(){ lsRate = lsRate < 0.8 ? 0.85 : 0.65; save("drw_rate", lsRate); sl.setAttribute("aria-pressed", String(lsRate < 0.8)); });
+      var md = document.getElementById("ls-mode");
+      if(md) md.addEventListener("click", function(){ lsOn = !lsOn; rerenderReaderKeep("#ls-mode"); });
+      var sh = document.getElementById("ls-show");
+      if(sh) sh.addEventListener("click", function(){ lsOn = false; rerenderReaderKeep("#passage"); });
+      lsUpdate();
+    }
+
     /* ---------- Wiring ---------- */
     document.getElementById("tab-home").addEventListener("click", function(){ selLevel = homeLevel(); renderHome(); showView("home"); });
-    document.getElementById("tab-book").addEventListener("click", function(){ renderBook(); showView("book"); });
+    document.getElementById("tab-book").addEventListener("click", function(){ rev = null; renderBook(); showView("book"); });
+    document.getElementById("tab-grammar").addEventListener("click", function(){ renderGrammarIndex(); showView("grammar"); });
+    document.getElementById("tab-stats").addEventListener("click", function(){ renderStats(); showView("stats"); });
     function setLang(l){
       if(lang === l) return;
       lang = l; save("drw_lang", lang); renderTabs(); closeSheet();
       if(view === "reader" && curArticle) renderReader();
       else if(view === "book") renderBook();
+      else if(view === "review") renderReview();
+      else if(view === "grammar") renderGrammarIndex();
+      else if(view === "stats") renderStats();
       else if(view === "gojuon") renderGojuon();
       else renderHome();
     }
@@ -2223,6 +2910,9 @@
       var h = location.hash.replace("#", "");
       if(h.indexOf("read-") === 0 && artById(h.slice(5))){ openArticle(h.slice(5)); return; }
       if(h === "book"){ renderBook(); showView("book"); return; }
+      if(h === "review"){ if(rev) { renderReview(); showView("review"); } else startReview(); return; }
+      if(h === "grammar"){ renderGrammarIndex(); showView("grammar"); return; }
+      if(h === "stats"){ renderStats(); showView("stats"); return; }
       if(h === "gojuon"){ openGojuon(); return; }
       renderHome(); showView("home");
     }
@@ -2689,9 +3379,9 @@
       var n = 0;
       [["h", KANA_QUIZ_H], ["k", KANA_QUIZ_K]].forEach(function(p){ p[1].forEach(function(q, qi){ if(kanaAns[p[0]][qi] === q.a) n++; }); });
       var t, b, img;
-      if(answered < total){ t = s.gjTodoT; b = s.gjTodoB; img = "mascot.webp"; }
-      else if(n >= Math.ceil(total * 0.9)){ t = s.gjDoneT; b = s.gjDoneB; img = "mascot-cheer.webp"; }
-      else { t = s.gjMidT; b = s.gjMidB; img = "mascot-sleep.webp"; }
+      if(answered < total){ t = s.gjTodoT; b = s.gjTodoB; img = "tram.webp"; }
+      else if(n >= Math.ceil(total * 0.9)){ t = s.gjDoneT; b = s.gjDoneB; img = "tram-cheer.webp"; }
+      else { t = s.gjMidT; b = s.gjMidB; img = "tram-sleep.webp"; }
       b = b.replace("{n}", n).replace("{t}", total);
       var h = '<img src="assets/' + img + '" alt=""><div class="big">' + esc(t) + '</div><p>' + esc(b) + '</p><button class="nextbtn" id="gj-first" style="max-width:340px;margin:14px auto 0">' + esc(s.gjDoneBtn) + "</button>";
       if(answered) h += '<button class="retrybtn" id="gj-retry" style="max-width:340px;display:block;margin:10px auto 0">' + esc(s.gjRetry) + "</button>";

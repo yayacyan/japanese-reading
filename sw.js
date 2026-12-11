@@ -1,15 +1,15 @@
 /* 讀日文小工程 service worker：重複造訪秒開、離線也能讀 */
 var PREFIX = "drw-";
-var CACHE = PREFIX + "540b0718";
+var CACHE = PREFIX + "191755f5";
 var CORE = [
   "./",
-  "assets/fonts/mplus-400.woff2?v=d323bfde45",
-  "assets/fonts/mplus-700.woff2?v=693d6892a5",
-  "assets/fonts/mplus-800.woff2?v=84aa865f30",
-  "assets/fonts/mplus-900.woff2?v=b50390fad1",
-  "assets/fonts/notosanstc.woff2?v=464f356610",
-  "assets/mascot.webp",
-  "assets/mascot-128.webp"
+  "assets/fonts/mplus-400.woff2?v=79f0084b47",
+  "assets/fonts/mplus-700.woff2?v=4434bd1101",
+  "assets/fonts/mplus-800.woff2?v=8f31f88257",
+  "assets/fonts/mplus-900.woff2?v=2b75acede9",
+  "assets/fonts/notosanstc.woff2?v=8cfccdbdad",
+  "assets/tram.webp",
+  "assets/tram-128.webp"
 ];
 var SCOPE = new URL("./", self.location).pathname;   // e.g. /japanese-reading/
 
