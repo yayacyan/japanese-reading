@@ -21,3 +21,4 @@ mkdir -p /tmp/swroot && ln -sfn "$PWD" /tmp/swroot/japanese-reading
 | `features.js` | 單字複習卡、文法總覽、學習紀錄、聽力模式 |
 | `gsheet.js` | 文法卡的「文中句子」是否和文章一字不差 |
 | `cov2.js` | 振假名覆蓋：列出沒有讀音的漢字 |
+| `practice.js` | 文法練習、考前複習：出題、作答、交卷、換級別、回原文 |

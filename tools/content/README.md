@@ -10,6 +10,7 @@
 | `grammar_n5.py`、`n5more.py`（N5 04–08） | `gen5.py` | `out5.json` |
 | `grammar_n3.py`、`n3.py` | `gen3.py` | `out3.json` |
 | `grammar_n2.py`、`n2.py` | `gen2.py` | `out2.json` |
+| `grammar_more.py`、`more.py`（N4 06–07、N3 05–06、N1 01–03） | `gen_more.py` | `out_more.json` |
 
 N5 01–03 是早期直接寫在 `index.html` 裡的，沒有原稿。
 
@@ -26,7 +27,7 @@ N5 01–03 是早期直接寫在 `index.html` 裡的，沒有原稿。
 ## 更新流程
 
 1. 改原稿，執行對應的產生器，例如 `python3 tools/content/gen3.py`。
-2. 執行 `python3 tools/content/splice.py tools/content/out3.json`（換成對應的輸出檔）。相同 id 的文法和文章會被取代，新的會加在最後。
+2. 執行 `python3 tools/content/splice.py tools/content/out3.json`（換成對應的輸出檔）。相同 id 的文法和文章會被取代。新文章會接在同級別最後一篇後面（「下一站」照陣列順序走）；原稿寫了 `before="n3e"` 的會放在那一篇前面；還沒有文章的級別放在最後。
 3. 執行 `python3 tools/build-fonts.py`。字型只收網站用到的字，新文章有新字時一定要重做。
-4. 新文章要有站牌圖：在 `tools/make-placeholders.py` 的 `CARDS` 加一筆，再執行它。
+4. 新文章要有站牌圖：在 `tools/make-placeholders.py` 的 `CARDS` 加一筆，再執行它。只想產生某幾張就把名字接在後面，例如 `python3 tools/make-placeholders.py n4-6 n4-7`。站號是依級別內的順序算的，插隊的文章會讓後面幾站的號碼跟著變，記得重做那幾張。
 5. 跑 `tools/tests/` 的測試。
