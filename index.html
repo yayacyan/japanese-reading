@@ -193,6 +193,10 @@
         background-image:repeating-linear-gradient(transparent 0 calc(2.35em - 1px), color-mix(in srgb,var(--blue) 9%,transparent) calc(2.35em - 1px) 2.35em);background-size:100% 2.35em}
       .passage p{font-size:1.22rem;line-height:2.35;margin:0 0 18px;letter-spacing:.02em;word-break:keep-all;overflow-wrap:anywhere}
       body.no-furi #view-reader rt, body.no-furi .sheet .ex rt, body.no-furi .sheet .body rt{display:none}
+      body.no-furi #view-reader ruby, body.no-furi .sheet .ex ruby, body.no-furi .sheet .body ruby{cursor:pointer}
+      body.no-furi #view-reader ruby.rv rt, body.no-furi .sheet .ex ruby.rv rt, body.no-furi .sheet .body ruby.rv rt{display:ruby-text}
+      .furi-hint{margin:8px 4px 0;font-size:.86rem;font-weight:700;color:var(--ink2)}
+      body:not(.no-furi) .furi-hint{display:none}
       rt{font-size:.52em;color:var(--ink2);font-weight:500}
       .tok{border-radius:6px;padding:2px 1px;-webkit-tap-highlight-color:transparent}
       button.tok{min-height:0;transition:background .15s}
@@ -749,7 +753,7 @@
         mkSkipped:"沒作答", mkPass:"答對六成以上，這一級的讀解沒問題。", mkLow:"還差一點。看完解說，回文章再讀一次會更有感覺。", mkAgain:"換一組再考", mkOpenArt:"回 {a} 重讀",
         foot:"讀日文小工程 · 初級到 N1 共 {n} 篇 · 文章為原創內容",
         back:"← 回清單",
-        furi:"ふりがな 注音", furiOn:"開", furiOff:"關",
+        furi:"ふりがな 注音", furiOn:"開", furiOff:"關", furiHint:"讀音先藏起來了，不會唸的字點一下就會顯示。",
         legendV:"單字（點了查解釋）", legendG:"文法亮點（點了看說明）",
         psRead:"① 讀短文", psVocab:"② 查單字", psGrammar:"③ 看文法", psQuiz:"④ 做測驗", psBook:"⑤ 收單字",
         grammarTitle:"本篇文法亮點", grammarSub:"點任一個文法點，看白話說明。",
@@ -837,7 +841,7 @@
         mkSkipped:"Not answered", mkPass:"60% or better: your reading at this level is on track.", mkLow:"Not quite yet. Read the notes, then reread the articles and it will click.", mkAgain:"Try another set", mkOpenArt:"Reread {a}",
         foot:"Reading Japanese Project · {n} articles from Beginner to N1 · All passages are original",
         back:"← Back to list",
-        furi:"Furigana", furiOn:"On", furiOff:"Off",
+        furi:"Furigana", furiOn:"On", furiOff:"Off", furiHint:"Readings are hidden. Tap a word to show its reading.",
         legendV:"Word (tap for meaning)", legendG:"Grammar highlight (tap for note)",
         psRead:"1. Read", psVocab:"2. Words looked up", psGrammar:"3. Grammar viewed", psQuiz:"4. Quiz", psBook:"5. Wordbook",
         grammarTitle:"Grammar highlights", grammarSub:"Tap any point for a plain explanation.",
@@ -2244,6 +2248,9 @@
     var wordbook = load("drw_book", []).filter(function(e){ return e && typeof e === "object" && e.vid && e.w; });
     var progress = load("drw_progress", {});
     var furiOn = load("drw_furi", true);
+    /* N2 and N1 start with readings hidden; tap a word to see its reading. Their switch is remembered separately. */
+    var FURI_HI = {n2:1, n1:1}, furiHi = load("drw_furi_hi", false);
+    function furiFor(a){ return a && FURI_HI[a.level] ? furiHi : furiOn; }
     var view = "home", selLevel = null, curArticle = null;
     var looked = {}, viewedG = {}, quizAns = {}, readEnd = {};
     var saved = load("drw_state", {});
@@ -2319,7 +2326,8 @@
       "道":"みち","部屋":"へや","野菜":"やさい","銀行":"ぎんこう","開いて":"あいて","間違え":"まちがえ","大学院":"だいがくいん","電気":"でんき","音":"おと","気":"き","上手":"じょうず","来週":"らいしゅう","一人":"ひとり","来られる":"こられる","来させる":"こさせる","来る":"くる","来ない":"こない","出させて":"ださせて","決まって":"きまって",
       "三月":"さんがつ","五月":"ごがつ","二つ":"ふたつ","旅行先":"りょこうさき","一冊":"いっさつ","二冊":"にさつ","三冊":"さんさつ","何冊":"なんさつ","出ました":"でました","一匹":"いっぴき","二匹":"にひき","三匹":"さんびき",
       "市電":"しでん","教室":"きょうしつ","星":"ほし","服":"ふく","一枚":"いちまい","二枚":"にまい","三枚":"さんまい","何枚":"なんまい","歯":"は","水":"みず","犬":"いぬ","紙":"かみ","花":"はな","質問":"しつもん",
-      "雪":"ゆき","果物":"くだもの","黒":"くろ","赤":"あか","大人":"おとな","泳いで":"およいで","話します":"はなします","話して":"はなして","起きます":"おきます","笑って":"わらって","食べて":"たべて","食べ":"たべ","土曜日":"どようび","友だち":"ともだち","三人":"さんにん","魚":"さかな","一時":"いちじ","下が":"さが","中国":"ちゅうごく","事故":"じこ","井戸":"いど","今月":"こんげつ","今朝":"けさ","休業":"きゅうぎょう","似":"に","住所":"じゅうしょ","余儀":"よぎ","例":"れい","信じ":"しんじ","値段":"ねだん","免許":"めんきょ","全国":"ぜんこく","公演":"こうえん","出か":"でか","出し":"だし","出れ":"でれ","列":"れつ","努力":"どりょく","務め":"つとめ","勤め":"つとめ","医学":"いがく","半分":"はんぶん","危険":"きけん","原因":"げんいん","叱":"しか","司会":"しかい","合":"あ","向け":"むけ","呼ば":"よば","土産":"みやげ","温泉地":"おんせんち","観光地":"かんこうち","壊れ":"こわれ","変わ":"かわ","変更":"へんこう","夜中":"よなか","天候":"てんこう","失っ":"うしなっ","安心":"あんしん","実家":"じっか","客":"きゃく","家賃":"やちん","宿":"やど","対策":"たいさく","小説":"しょうせつ","少な":"すくな","工事":"こうじ","市":"し","強":"つよ","忙し":"いそがし","性":"しょう","愛情":"あいじょう","感じ":"かんじ","態度":"たいど","成功":"せいこう","成績":"せいせき","戸惑":"とまど","持":"も","探し":"さがし","支え":"ささえ","教師":"きょうし","文化":"ぶんか","文句":"もんく","作り方":"つくりかた","時計":"とけい","本当":"ほんとう","本文":"ほんぶん","案":"あん","次第":"しだい","歌手":"かしゅ","歴史":"れきし","毎月":"まいつき","決め":"きめ","海外":"かいがい","涙":"なみだ","深":"ふか","大学生":"だいがくせい","田舎":"いなか","登録":"とうろく","皮切り":"かわきり","皿":"さら","相次":"あいつ","着き":"つき","知":"し","示":"しめ","社長":"しゃちょう","神様":"かみさま","禁じ":"きんじ","移り":"うつり","立ち":"たち","筆者":"ひっしゃ","答え":"こたえ","米":"こめ","結果":"けっか","翻訳":"ほんやく","自由":"じゆう","良":"よ","被災地":"ひさいち","計画":"けいかく","調査":"ちょうさ","財布":"さいふ","車":"くるま","農業":"のうぎょう","込":"こ","連休":"れんきゅう","進学先":"しんがくさき","閉め":"しめ","開か":"ひらか","開け":"あけ","駅":"えき","高速":"こうそく","鳴":"な","駅前":"えきまえ","間に合":"まにあ","前向き":"まえむき"};
+      "雪":"ゆき","果物":"くだもの","黒":"くろ","赤":"あか","大人":"おとな","泳いで":"およいで","話します":"はなします","話して":"はなして","起きます":"おきます","笑って":"わらって","食べて":"たべて","食べ":"たべ","土曜日":"どようび","友だち":"ともだち","三人":"さんにん","魚":"さかな","一時":"いちじ","下が":"さが","中国":"ちゅうごく","事故":"じこ","井戸":"いど","今月":"こんげつ","今朝":"けさ","休業":"きゅうぎょう","似":"に","住所":"じゅうしょ","余儀":"よぎ","例":"れい","信じ":"しんじ","値段":"ねだん","免許":"めんきょ","全国":"ぜんこく","公演":"こうえん","出か":"でか","出し":"だし","出れ":"でれ","列":"れつ","努力":"どりょく","務め":"つとめ","勤め":"つとめ","医学":"いがく","半分":"はんぶん","危険":"きけん","原因":"げんいん","叱":"しか","司会":"しかい","合":"あ","向け":"むけ","呼ば":"よば","土産":"みやげ","温泉地":"おんせんち","観光地":"かんこうち","壊れ":"こわれ","変わ":"かわ","変更":"へんこう","夜中":"よなか","天候":"てんこう","失っ":"うしなっ","安心":"あんしん","実家":"じっか","客":"きゃく","家賃":"やちん","宿":"やど","対策":"たいさく","小説":"しょうせつ","少な":"すくな","工事":"こうじ","市":"し","強":"つよ","忙し":"いそがし","性":"しょう","愛情":"あいじょう","感じ":"かんじ","態度":"たいど","成功":"せいこう","成績":"せいせき","戸惑":"とまど","持":"も","探し":"さがし","支え":"ささえ","教師":"きょうし","文化":"ぶんか","文句":"もんく","作り方":"つくりかた","時計":"とけい","本当":"ほんとう","本文":"ほんぶん","案":"あん","次第":"しだい","歌手":"かしゅ","歴史":"れきし","毎月":"まいつき","決め":"きめ","海外":"かいがい","涙":"なみだ","深":"ふか","大学生":"だいがくせい","田舎":"いなか","登録":"とうろく","皮切り":"かわきり","皿":"さら","相次":"あいつ","着き":"つき","知":"し","示":"しめ","社長":"しゃちょう","神様":"かみさま","禁じ":"きんじ","移り":"うつり","立ち":"たち","筆者":"ひっしゃ","答え":"こたえ","米":"こめ","結果":"けっか","翻訳":"ほんやく","自由":"じゆう","良":"よ","被災地":"ひさいち","計画":"けいかく","調査":"ちょうさ","財布":"さいふ","車":"くるま","農業":"のうぎょう","込":"こ","連休":"れんきゅう","進学先":"しんがくさき","閉め":"しめ","開か":"ひらか","開け":"あけ","駅":"えき","高速":"こうそく","鳴":"な","駅前":"えきまえ","間に合":"まにあ","前向き":"まえむき",
+      "丁寧":"ていねい","会議中":"かいぎちゅう","匹":"ひき","枚":"まい","二時間":"にじかん","三時間":"さんじかん","五時間":"ごじかん","二キロ":"にキロ","十時":"じゅうじ","十ページ":"じゅうページ","十年":"じゅうねん","入りたく":"はいりたく","入り方":"はいりかた","運動会":"うんどうかい","言い方":"いいかた","進め方":"すすめかた","得ない":"えない","得なかった":"えなかった","役に":"やくに","回復":"かいふく","外国語":"がいこくご","流れて":"ながれて","人口":"じんこう","学ぶ":"まなぶ","学べる":"まなべる","景気":"けいき","留守":"るす","泣かず":"なかず","注意":"ちゅうい","消えて":"きえて","謝る":"あやまる","違いない":"ちがいない","大事":"だいじ","今夜":"こんや","分けて":"わけて","季節":"きせつ","応じて":"おうじて","彼女":"かのじょ","彼":"かれ","伝えて":"つたえて","何年":"なんねん","兄弟":"きょうだい","冬":"ふゆ","出にくく":"でにくく","切って":"きって","刈った":"かった","北":"きた","台所":"だいどころ","困った":"こまった","増える":"ふえる","夫":"おっと","完全":"かんぜん","就職":"しゅうしょく","後悔":"こうかい","悪く":"わるく","手伝った":"てつだった","枯れて":"かれて","橋":"はし","港":"みなと","焼かない":"やかない","焼きました":"やきました","狭く":"せまく","祖父":"そふ","立たなかった":"たたなかった","緊張":"きんちょう","育てて":"そだてて","苦労":"くろう","誘いました":"さそいました","起きた":"おきた","隣":"となり","面接":"めんせつ"};
     /* single kanji verb / adjective stems, used only when a kanji is followed by hiragana (書きやすい, 降ったら, 楽しかった…).
        Kanji with more than one common reading (着, 出, 入, 空, 行く/行う…) stay out of this table and get full-word entries above. */
     var FURI_STEM = {"行":"い","思":"おも","飲":"の","書":"か","食":"た","帰":"かえ","降":"ふ","寝":"ね","使":"つか","聞":"き","待":"ま","読":"よ","話":"はな","終":"お","始":"はじ","覚":"おぼ",
@@ -2394,7 +2402,7 @@
     };
     function tabHtml(k, label, badge){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + TAB_ICONS[k] + '</svg><span class="tl">' + esc(label) + "</span>" + (badge || ""); }
     function showView(v){
-      if(view === "reader" && v !== "reader") lsStop();
+      if(view === "reader" && v !== "reader"){ lsStop(); setFuri(furiOn); }
       view = v;
       VIEWS.forEach(function(x){ document.getElementById("view-" + x).hidden = v !== x; });
       var hash = v === "reader" && curArticle ? "#read-" + curArticle.id : (v === "home" ? "" : "#" + v);
@@ -2621,7 +2629,8 @@
       return '<span class="tok jp">' + inner + "</span>";
     }
     function renderReader(){
-      var a = curArticle, s = S();
+      var a = curArticle, s = S(), fOn = furiFor(a);
+      setFuri(fOn);
       var h = '<button class="backbtn" id="rd-back">' + esc(s.back) + "</button>";
       var ai = ARTICLES.indexOf(a), prevA = ARTICLES[ai - 1], nextA = ARTICLES[ai + 1];
       h += '<div class="sign" style="--c:' + a.accent + '"><div class="sign-main"><span class="sign-code" aria-label="' + esc(levelCode(a.level) + " " + stationNo(a)) + '">' + esc(levelCode(a.level)) + "<b>" + stationNo(a) + "</b></span>";
@@ -2629,7 +2638,7 @@
       h += '<div class="sign-bar">' + (prevA ? '<button type="button" class="sign-nb" data-goto="' + prevA.id + '"><span><span aria-hidden="true">←</span> <span class="jp">' + esc(prevA.titleJp) + "</span></span><small>" + esc(pick(prevA, "t")) + "</small></button>" : '<button type="button" class="sign-nb" data-gokana><span><span aria-hidden="true">←</span> ' + esc(levelName(LEVELS[0])) + "</span></button>") + (nextA ? '<button type="button" class="sign-nb nx" data-goto="' + nextA.id + '"><span><span class="jp">' + esc(nextA.titleJp) + '</span> <span aria-hidden="true">→</span></span><small>' + esc(pick(nextA, "t")) + "</small></button>" : "<span></span>") + "</div></div>";
       h += '<div class="reader-head"><p>' + esc(pick(a,"intro")) + "</p></div>";
       h += '<img class="reader-img" src="' + a.img + '" width="1077" height="758" decoding="async" alt="' + esc(pick(a,"t")) + '">';
-      h += '<div class="readwrap"><div class="toolbar"><div class="furi"><span>ふりがな</span><button type="button" class="switch" id="furi-sw" role="switch" aria-checked="' + furiOn + '" aria-label="' + esc(s.furiAria) + '"><span class="track"></span></button><span class="furi-state">' + esc(furiOn ? s.furiOn : s.furiOff) + '</span></div>' + lsToolsHtml() + '</div>';
+      h += '<div class="readwrap"><div class="toolbar"><div class="furi"><span>ふりがな</span><button type="button" class="switch" id="furi-sw" role="switch" aria-checked="' + fOn + '" aria-label="' + esc(s.furiAria) + '"><span class="track"></span></button><span class="furi-state">' + esc(fOn ? s.furiOn : s.furiOff) + '</span></div>' + lsToolsHtml() + '</div><p class="furi-hint" id="furi-hint">' + esc(s.furiHint) + "</p>";
       h += '<div class="legend reader-legend"><span><span class="sw-v">' + esc(s.legendV) + '</span></span><span><span class="sw-g">' + esc(s.legendG) + "</span></span></div>";
       h += '<div class="progress-strip" id="pstrip"></div>';
       if(lsOn) h += lsCoverHtml();
@@ -2711,11 +2720,12 @@
         var fo = document.querySelector("#q-0 .opt"); if(fo) try{ fo.focus({preventScroll:true}); }catch(e){}
       });
       document.getElementById("furi-sw").addEventListener("click", function(e){
-        furiOn = !furiOn; save("drw_furi", furiOn);
+        var on = !furiFor(a);
+        if(FURI_HI[a.level]){ furiHi = on; save("drw_furi_hi", on); } else { furiOn = on; save("drw_furi", on); }
         var sw = e.currentTarget;
-        sw.setAttribute("aria-checked", String(furiOn));
-        setFuri(furiOn);
-        sw.closest(".furi").querySelector(".furi-state").textContent = furiOn ? S().furiOn : S().furiOff;
+        sw.setAttribute("aria-checked", String(on));
+        setFuri(on);
+        sw.closest(".furi").querySelector(".furi-state").textContent = on ? S().furiOn : S().furiOff;
       });
       Array.prototype.forEach.call(document.querySelectorAll("#passage [data-v], #passage [data-g]"), function(b){
         b.addEventListener("click", function(){
@@ -4028,6 +4038,13 @@
       if(sayW && sayW !== ch) h += listenBtn(sayW).replace('class="listen"', 'class="listen" style="margin-top:14px"').replace(esc(s.listen), esc(s.listen) + " · " + esc(sayW));
       openSheet(h);
     }
+    /* With readings hidden, tapping a word shows its reading (not inside quiz answer buttons, where a tap answers) */
+    document.addEventListener("click", function(e){
+      if(!document.body.classList.contains("no-furi")) return;
+      var r = e.target.closest && e.target.closest("ruby");
+      if(!r || r.closest(".opt") || !r.closest("#view-reader, .sheet .ex, .sheet .body")) return;
+      r.classList.toggle("rv");
+    }, true);
     setFuri(furiOn); renderTabs(); syncTopH();
     route();
     </script>
