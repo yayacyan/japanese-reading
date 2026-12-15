@@ -603,6 +603,17 @@
       .mk-passage p{font-size:1.18rem;line-height:2.35;margin:0 0 16px;word-break:keep-all;overflow-wrap:anywhere}
       .mk-nofuri rt{display:none}
       .mk-left{margin:16px 0 0;text-align:center;color:var(--ink2);font-weight:700}
+      .mk-hist{margin-top:18px;border-top:2px dashed var(--line);padding-top:14px}
+      .mk-hist h3{margin:0 0 8px;font-size:1rem}
+      .mk-hist ul{list-style:none;margin:0;padding:0}
+      .mk-hist li{display:flex;align-items:baseline;gap:10px;padding:5px 0;font-variant-numeric:tabular-nums}
+      .mk-hist li span{flex:1;color:var(--ink2);font-weight:700;font-size:.9rem}
+      .mk-hist li em{font-style:normal;font-size:.78rem;background:var(--surface2);border-radius:8px;padding:1px 6px;margin-left:4px}
+      .mk-hist li small{color:var(--ink2);font-weight:700;min-width:3.2em;text-align:right}
+      .mk-hist .sub{margin:6px 0 0;font-size:.82rem}
+      .mk-trend{position:relative;display:flex;align-items:flex-end;gap:4px;height:56px;margin-top:8px;padding-bottom:2px;border-bottom:2px solid var(--line);background:linear-gradient(to top,transparent calc(60% - 1px),var(--line) calc(60% - 1px),var(--line) 60%,transparent 60%) no-repeat;background-size:100% 100%}
+      .mk-trend i{flex:0 1 18px;min-width:8px;border-radius:5px 5px 0 0;background:color-mix(in srgb,var(--c) 45%,var(--surface))}
+      .mk-trend i.ok{background:var(--c)}
       .gr-chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
       .gr-chip{min-height:42px;padding:6px 15px;border-radius:999px;border:2px solid var(--line);background:var(--surface);font-weight:800;font-size:.88rem}
       .gr-chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -747,10 +758,12 @@
         pracLevelLbl:"選級別", grDrill:"用這些文法做練習",
         drCode:"練習", drTitle:"文法練習", drSub:"每題是一句文章裡的原句，粗體是這句用到的文法。選出它的意思，答完看說明，也可以回原文看上下文。每組 8 題，換級別或再練一組就會重新出題。",
         drQ:"粗體部分是什麼意思？", drOpenArt:"回 {a} 看上下文", drOpenGr:"在文法總覽打開", drDone:"這一組練完了。答錯的文法可以點「在文法總覽打開」再看一次。", drAgain:"再練一組",
-        mkCode:"模考", mkTitle:"考前複習", mkSub:"照 JLPT 讀解的方式：文章沒有單字和文法提示，讀音預設不顯示。時間到了還能寫完，交卷後才會看到答案和解說。",
-        mkInfo:"這一組有 {a} 篇短文、{q} 題，建議時間 {m} 分鐘。按下開始就會計時。", mkStart:"開始計時", mkLeft:"剩下 {t}", mkOver:"時間到了，可以寫完再交卷",
+        mkCode:"模考", mkTitle:"考前複習", mkSub:"照 JLPT 讀解的方式：文章沒有單字和文法提示，讀音預設不顯示。時間到了會自動交卷，交卷後才會看到答案和解說，每次的分數都會記下來。",
+        mkInfo:"這一組有 {a} 篇短文、{q} 題，建議時間 {m} 分鐘。按下開始就會計時。", mkStart:"開始計時", mkLeft:"剩下 {t}", mkOver:"時間到了",
         mkFuri:"顯示讀音", mkPassage:"短文 {n}", mkUnanswered:"還有 {n} 題沒作答", mkAllAnswered:"全部作答完了，可以交卷", mkSubmit:"交卷",
         mkSkipped:"沒作答", mkPass:"答對六成以上，這一級的讀解沒問題。", mkLow:"還差一點。看完解說，回文章再讀一次會更有感覺。", mkAgain:"換一組再考", mkOpenArt:"回 {a} 重讀",
+        mkAuto:"時間到了，已經自動交卷。沒作答的題目算答錯。", mkHist:"這一級最近的成績", mkHistMore:"全部紀錄在「學習紀錄」", mkAutoTag:"自動交卷",
+        stMock:"模擬考成績", stMockSub:"每次交卷都會記下來。長條由舊到新，越高代表答對越多，橫線是六成。", stMockNone:"還沒考過。到「考前複習」考一組，分數就會出現在這裡。", stMockGo:"去考前複習 →", stMockLv:"考了 {n} 次 · 最近 {l} · 最佳 {b}", stMockBar:"{d}：{s} 題答對 {c} 題",
         foot:"讀日文小工程 · 初級到 N1 共 {n} 篇 · 文章為原創內容",
         back:"← 回清單",
         furi:"ふりがな 注音", furiOn:"開", furiOff:"關", furiHint:"讀音先藏起來了，不會唸的字點一下就會顯示。",
@@ -835,10 +848,12 @@
         pracLevelLbl:"Choose a level", grDrill:"Drill these grammar points",
         drCode:"DRL", drTitle:"Grammar Drills", drSub:"Each question is a sentence straight from an article, with its grammar point in bold. Pick what it means, read the note, or jump back to the article for context. Sets have 8 questions; switch level or start a new set for fresh ones.",
         drQ:"What does the bold part mean?", drOpenArt:"Back to {a} for context", drOpenGr:"Open in the Grammar Index", drDone:"Set finished. Open any you missed in the Grammar Index for another look.", drAgain:"New set",
-        mkCode:"EXM", mkTitle:"Exam Prep", mkSub:"JLPT reading style: the passages have no word or grammar help, and furigana starts hidden. You can finish after time runs out; answers and notes appear once you hand in.",
-        mkInfo:"This set has {a} short passages and {q} questions. Suggested time: {m} minutes. The clock starts when you press Start.", mkStart:"Start the clock", mkLeft:"{t} left", mkOver:"Time's up. Finish, then hand in",
+        mkCode:"EXM", mkTitle:"Exam Prep", mkSub:"JLPT reading style: the passages have no word or grammar help, and furigana starts hidden. When time runs out your answers are handed in automatically; answers and notes appear after that, and every score is saved.",
+        mkInfo:"This set has {a} short passages and {q} questions. Suggested time: {m} minutes. The clock starts when you press Start.", mkStart:"Start the clock", mkLeft:"{t} left", mkOver:"Time's up",
         mkFuri:"Show furigana", mkPassage:"Passage {n}", mkUnanswered:"{n} questions still unanswered", mkAllAnswered:"All answered. Ready to hand in", mkSubmit:"Hand in",
         mkSkipped:"Not answered", mkPass:"60% or better: your reading at this level is on track.", mkLow:"Not quite yet. Read the notes, then reread the articles and it will click.", mkAgain:"Try another set", mkOpenArt:"Reread {a}",
+        mkAuto:"Time ran out, so your answers were handed in. Unanswered questions count as wrong.", mkHist:"Recent scores at this level", mkHistMore:"Full history is in Learning Record", mkAutoTag:"auto hand-in",
+        stMock:"Exam scores", stMockSub:"Every hand-in is saved. Bars run oldest to newest; taller means more correct, and the line across marks 60%.", stMockNone:"No exams yet. Take a set in Exam Prep and your score will show here.", stMockGo:"Go to Exam Prep →", stMockLv:"{n} taken · latest {l} · best {b}", stMockBar:"{d}: {c} of {s} correct",
         foot:"Reading Japanese Project · {n} articles from Beginner to N1 · All passages are original",
         back:"← Back to list",
         furi:"Furigana", furiOn:"On", furiOff:"Off", furiHint:"Readings are hidden. Tap a word to show its reading.",
@@ -3176,10 +3191,17 @@
     });
 
     /* Exam-style review: no word or grammar help, a time limit, answers shown only after handing in */
-    var mkLevel = null, mkSet = null, mkAns = {}, mkState = "ready", mkEnd = 0, mkTimer = null, mkFuri = false;
+    var mkLevel = null, mkSet = null, mkAns = {}, mkState = "ready", mkEnd = 0, mkTimer = null, mkFuri = false, mkWasAuto = false;
+    // Saved results, oldest first: {t: time, lv: level id, sc: correct, n: questions, auto: 1 when time ran out}
+    var MK_MAX = 60, mkHist = load("drw_mock", []);
+    if(!Array.isArray(mkHist)) mkHist = [];
+    mkHist = mkHist.filter(function(r){ return r && typeof r.lv === "string" && r.n > 0 && r.sc >= 0 && r.sc <= r.n && isFinite(r.t); });
+    function mkHistFor(lid){ return mkHist.filter(function(r){ return r.lv === lid; }); }
+    function mkPct(r){ return Math.round(r.sc / r.n * 100); }
+    function mkWhen(t){ var d = new Date(t), m = d.getMinutes(); return (d.getMonth() + 1) + "/" + d.getDate() + " " + d.getHours() + ":" + (m < 10 ? "0" : "") + m; }
     function mkBuild(lid){
       mkLevel = lid; mkSet = shuf(levelArticles(lid)).slice(0, 2).map(function(a){ return a.id; });
-      mkAns = {}; mkState = "ready"; mkEnd = 0; mkStop();
+      mkAns = {}; mkState = "ready"; mkEnd = 0; mkWasAuto = false; mkStop();
     }
     function mkStop(){ if(mkTimer){ clearInterval(mkTimer); mkTimer = null; } }
     function mkMinutes(){ return mkSet.reduce(function(n, id){ return n + artById(id).minutes; }, 0); }
@@ -3189,10 +3211,31 @@
       return left ? s.mkLeft.replace("{t}", Math.floor(left / 60) + ":" + (left % 60 < 10 ? "0" : "") + left % 60) : s.mkOver;
     }
     function mkTick(){
-      var c = document.getElementById("mk-clock"); if(!c){ return; }
+      if(mkState !== "run"){ mkStop(); return; }
+      // the clock keeps running when the learner leaves this page, so time is checked before the page is
+      if(Date.now() >= mkEnd){ mkHandIn(true); return; }
+      var c = document.getElementById("mk-clock"); if(!c) return;
       var txt = mkClockText();
-      if(c.textContent !== txt){ c.textContent = txt; c.classList.toggle("over", Date.now() >= mkEnd); }
-      if(Date.now() >= mkEnd) mkStop();
+      if(c.textContent !== txt) c.textContent = txt;
+    }
+    function mkHandIn(auto){
+      if(mkState !== "run") return;
+      mkStop(); mkState = "done"; mkWasAuto = !!auto;
+      var qs = mkQs(), sc = 0;
+      qs.forEach(function(x){ var ch = mkAns[x.a + "-" + x.i]; if(ch !== undefined){ logAct("a"); if(ch === x.q.ans){ logAct("c"); sc++; } } });
+      mkHist.push({t:Date.now(), lv:mkLevel, sc:sc, n:qs.length, auto:auto ? 1 : 0});
+      if(mkHist.length > MK_MAX) mkHist = mkHist.slice(-MK_MAX);
+      save("drw_mock", mkHist);
+      if(view === "stats") renderStats();
+      if(view !== "mock") return;
+      renderMock(); var r = document.getElementById("mk-result"); if(r){ r.scrollIntoView({block:"center"}); try{ r.focus({preventScroll:true}); }catch(err){} }
+    }
+    function mkHistHtml(lid){
+      var s = S(), rs = mkHistFor(lid).slice(-5).reverse();
+      if(!rs.length) return "";
+      var h = '<div class="mk-hist"><h3 class="maru">' + esc(s.mkHist) + "</h3><ul>";
+      rs.forEach(function(r){ h += "<li><span>" + esc(mkWhen(r.t)) + (r.auto ? ' <em>' + esc(s.mkAutoTag) + "</em>" : "") + "</span><b>" + r.sc + " / " + r.n + "</b><small>" + mkPct(r) + "%</small></li>"; });
+      return h + '</ul><p class="sub">' + esc(s.mkHistMore) + "</p></div>";
     }
     function plainPara(p){
       var out = "";
@@ -3207,7 +3250,7 @@
       h += '<div class="reader-head"><p>' + esc(s.mkSub) + "</p></div>" + pracChips("data-mkl", mkLevel);
       if(mkState === "ready"){
         h += '<section class="panel"><p class="mk-info">' + esc(s.mkInfo.replace("{a}", mkSet.length).replace("{q}", qs.length).replace("{m}", mkMinutes())) + "</p>";
-        h += '<button class="nextbtn" id="mk-start">' + esc(s.mkStart) + "</button></section>";
+        h += '<button class="nextbtn" id="mk-start">' + esc(s.mkStart) + "</button>" + mkHistHtml(mkLevel) + "</section>";
         document.getElementById("view-mock").innerHTML = h; return;
       }
       if(mkState === "run") h += '<div class="mk-bar"><span id="mk-clock" role="timer" class="' + (Date.now() >= mkEnd ? "over" : "") + '">' + esc(mkClockText()) + '</span><button type="button" class="dr-link" id="mk-furi" aria-pressed="' + mkFuri + '">' + esc(s.mkFuri) + "</button></div>";
@@ -3242,7 +3285,7 @@
         h += '<p class="mk-left" id="mk-left" aria-live="polite">' + esc(left ? s.mkUnanswered.replace("{n}", left) : s.mkAllAnswered) + '</p><button class="nextbtn" id="mk-submit">' + esc(s.mkSubmit) + "</button>";
       } else {
         var sc = qs.filter(function(x){ return mkAns[x.a + "-" + x.i] === x.q.ans; }).length;
-        h += '<div class="quiz-result show" id="mk-result" tabindex="-1"><span class="score">' + sc + " / " + qs.length + "</span>" + esc(sc * 10 >= qs.length * 6 ? s.mkPass : s.mkLow) + "</div>";
+        h += '<div class="quiz-result show" id="mk-result" tabindex="-1"><span class="score">' + sc + " / " + qs.length + "</span>" + (mkWasAuto ? esc(s.mkAuto) + " " : "") + esc(sc * 10 >= qs.length * 6 ? s.mkPass : s.mkLow) + "</div>";
         h += '<button class="nextbtn" id="mk-again">' + esc(s.mkAgain) + "</button>";
       }
       document.getElementById("view-mock").innerHTML = h;
@@ -3267,11 +3310,7 @@
         renderMock(); var p = document.querySelector("#view-mock .mk-part"); if(p) p.scrollIntoView({block:"start"}); return;
       }
       if(e.target.closest("#mk-furi")){ mkFuri = !mkFuri; renderMock(); return; }
-      if(e.target.closest("#mk-submit")){
-        mkStop(); mkState = "done";
-        mkQs().forEach(function(x){ var ch = mkAns[x.a + "-" + x.i]; if(ch !== undefined){ logAct("a"); if(ch === x.q.ans) logAct("c"); } });
-        renderMock(); var r = document.getElementById("mk-result"); if(r){ r.scrollIntoView({block:"center"}); try{ r.focus({preventScroll:true}); }catch(err){} } return;
-      }
+      if(e.target.closest("#mk-submit")){ mkHandIn(false); return; }
       if(e.target.closest("#mk-again")){ mkBuild(mkLevel); renderMock(); window.scrollTo(0, 0); return; }
       var oa = e.target.closest("[data-open-a]"); if(oa) openArticle(oa.getAttribute("data-open-a"));
     });
@@ -3320,9 +3359,28 @@
         h += "<small>" + esc(la ? s.stLvAcc.replace("{p}", Math.round(lo / la * 100)).replace("{n}", la) : s.stLvNoQ) + "</small></div>";
       });
       h += "</section>";
+
+      h += '<section class="panel"><h3 class="maru">' + esc(s.stMock) + "</h3>";
+      var mkLvs = grLevels().filter(function(lv){ return mkHistFor(lv.id).length; });
+      if(!mkLvs.length) h += '<p class="sub">' + esc(s.stMockNone) + '</p><div class="dr-links"><button type="button" class="dr-link" id="st-mock">' + esc(s.stMockGo) + "</button></div>";
+      else {
+        h += '<p class="sub">' + esc(s.stMockSub) + "</p>";
+        mkLvs.forEach(function(lv){
+          var rs = mkHistFor(lv.id), last = rs[rs.length - 1], best = rs.reduce(function(b, r){ return mkPct(r) > mkPct(b) ? r : b; }, rs[0]);
+          h += '<div class="lvp" style="--c:' + LINE_COLOR[lv.id] + '"><div class="lvp-h"><b>' + esc(levelName(lv)) + "</b><span>" + esc(s.stMockLv.replace("{n}", rs.length).replace("{l}", mkPct(last) + "%").replace("{b}", mkPct(best) + "%")) + "</span></div>";
+          h += '<div class="mk-trend" role="list">';
+          rs.slice(-12).forEach(function(r){
+            var tip = s.stMockBar.replace("{d}", mkWhen(r.t)).replace("{s}", r.n).replace("{c}", r.sc);
+            h += '<i role="listitem" class="' + (r.sc * 10 >= r.n * 6 ? "ok" : "") + '" style="height:' + Math.max(6, mkPct(r)) + '%" title="' + esc(tip) + '"><span class="sr">' + esc(tip) + "</span></i>";
+          });
+          h += "</div></div>";
+        });
+      }
+      h += "</section>";
       if(!done && !ans && !wordbook.length) h += '<button class="nextbtn" id="st-go">' + esc(s.stGo) + "</button>";
       document.getElementById("view-stats").innerHTML = h;
       var go = document.getElementById("st-go"); if(go) go.addEventListener("click", function(){ openArticle(ARTICLES[0].id); });
+      var gm = document.getElementById("st-mock"); if(gm) gm.addEventListener("click", function(){ openMock(); });
     }
 
     /* ---------- Read aloud and listening mode ---------- */
