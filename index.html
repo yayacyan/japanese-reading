@@ -19,15 +19,15 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://yayacyan.github.io/japanese-reading/assets/og-image.png?v=2" />
     <title>讀日文小工程</title>
-    <link rel="preload" href="assets/fonts/mplus-400.woff2?v=7b2b16d34e" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="assets/fonts/mplus-800.woff2?v=32c04bf310" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/mplus-400.woff2?v=9ee733db26" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/mplus-800.woff2?v=82160a8b4e" as="font" type="font/woff2" crossorigin />
     <style>
       /* 自架字型：只含本站用到的字，改文字後請跑 tools/build-fonts.py 重新產生 */
-      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/mplus-400.woff2?v=7b2b16d34e) format("woff2")}
-      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/mplus-700.woff2?v=2bc8a9ce27) format("woff2")}
-      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/mplus-800.woff2?v=32c04bf310) format("woff2")}
-      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:900;font-display:swap;src:url(assets/fonts/mplus-900.woff2?v=06a544d14b) format("woff2")}
-      @font-face{font-family:"Noto Sans TC";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/notosanstc.woff2?v=659aca1689) format("woff2")}
+      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/mplus-400.woff2?v=9ee733db26) format("woff2")}
+      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/mplus-700.woff2?v=68e5a3b9db) format("woff2")}
+      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/mplus-800.woff2?v=82160a8b4e) format("woff2")}
+      @font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:900;font-display:swap;src:url(assets/fonts/mplus-900.woff2?v=e2c5e807a1) format("woff2")}
+      @font-face{font-family:"Noto Sans TC";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/notosanstc.woff2?v=69ddca575b) format("woff2")}
       :root{
         /* Layout concept: a printed railway route map. Paper ground, white station plates, one coloured line per level. */
         --bg:#F4F5F0; --surface:#FFFFFF; --surface2:#ECEFE8; --ink:#1E2A32; --ink2:#55616A; --line:#D9DED5;
@@ -603,6 +603,17 @@
       .mk-passage p{font-size:1.18rem;line-height:2.35;margin:0 0 16px;word-break:keep-all;overflow-wrap:anywhere}
       .mk-nofuri rt{display:none}
       .mk-left{margin:16px 0 0;text-align:center;color:var(--ink2);font-weight:700}
+      .mk-hist{margin-top:18px;border-top:2px dashed var(--line);padding-top:14px}
+      .mk-hist h3{margin:0 0 8px;font-size:1rem}
+      .mk-hist ul{list-style:none;margin:0;padding:0}
+      .mk-hist li{display:flex;align-items:baseline;gap:10px;padding:5px 0;font-variant-numeric:tabular-nums}
+      .mk-hist li span{flex:1;color:var(--ink2);font-weight:700;font-size:.9rem}
+      .mk-hist li em{font-style:normal;font-size:.78rem;background:var(--surface2);border-radius:8px;padding:1px 6px;margin-left:4px}
+      .mk-hist li small{color:var(--ink2);font-weight:700;min-width:3.2em;text-align:right}
+      .mk-hist .sub{margin:6px 0 0;font-size:.82rem}
+      .mk-trend{position:relative;display:flex;align-items:flex-end;gap:4px;height:56px;margin-top:8px;padding-bottom:2px;border-bottom:2px solid var(--line);background:linear-gradient(to top,transparent calc(60% - 1px),var(--line) calc(60% - 1px),var(--line) 60%,transparent 60%) no-repeat;background-size:100% 100%}
+      .mk-trend i{flex:0 1 18px;min-width:8px;border-radius:5px 5px 0 0;background:color-mix(in srgb,var(--c) 45%,var(--surface))}
+      .mk-trend i.ok{background:var(--c)}
       .gr-chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
       .gr-chip{min-height:42px;padding:6px 15px;border-radius:999px;border:2px solid var(--line);background:var(--surface);font-weight:800;font-size:.88rem}
       .gr-chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -747,10 +758,12 @@
         pracLevelLbl:"選級別", grDrill:"用這些文法做練習",
         drCode:"練習", drTitle:"文法練習", drSub:"每題是一句文章裡的原句，粗體是這句用到的文法。選出它的意思，答完看說明，也可以回原文看上下文。每組 8 題，換級別或再練一組就會重新出題。",
         drQ:"粗體部分是什麼意思？", drOpenArt:"回 {a} 看上下文", drOpenGr:"在文法總覽打開", drDone:"這一組練完了。答錯的文法可以點「在文法總覽打開」再看一次。", drAgain:"再練一組",
-        mkCode:"模考", mkTitle:"考前複習", mkSub:"照 JLPT 讀解的方式：文章沒有單字和文法提示，讀音預設不顯示。時間到了還能寫完，交卷後才會看到答案和解說。",
-        mkInfo:"這一組有 {a} 篇短文、{q} 題，建議時間 {m} 分鐘。按下開始就會計時。", mkStart:"開始計時", mkLeft:"剩下 {t}", mkOver:"時間到了，可以寫完再交卷",
+        mkCode:"模考", mkTitle:"考前複習", mkSub:"照 JLPT 讀解的方式：文章沒有單字和文法提示，讀音預設不顯示。時間到了會自動交卷，交卷後才會看到答案和解說，每次的分數都會記下來。",
+        mkInfo:"這一組有 {a} 篇短文、{q} 題，建議時間 {m} 分鐘。按下開始就會計時。", mkStart:"開始計時", mkLeft:"剩下 {t}", mkOver:"時間到了",
         mkFuri:"顯示讀音", mkPassage:"短文 {n}", mkUnanswered:"還有 {n} 題沒作答", mkAllAnswered:"全部作答完了，可以交卷", mkSubmit:"交卷",
         mkSkipped:"沒作答", mkPass:"答對六成以上，這一級的讀解沒問題。", mkLow:"還差一點。看完解說，回文章再讀一次會更有感覺。", mkAgain:"換一組再考", mkOpenArt:"回 {a} 重讀",
+        mkAuto:"時間到了，已經自動交卷。沒作答的題目算答錯。", mkHist:"這一級最近的成績", mkHistMore:"全部紀錄在「學習紀錄」", mkAutoTag:"自動交卷",
+        stMock:"模擬考成績", stMockSub:"每次交卷都會記下來。長條由舊到新，越高代表答對越多，橫線是六成。", stMockNone:"還沒考過。到「考前複習」考一組，分數就會出現在這裡。", stMockGo:"去考前複習 →", stMockLv:"考了 {n} 次 · 最近 {l} · 最佳 {b}", stMockBar:"{d}：{s} 題答對 {c} 題",
         foot:"讀日文小工程 · 初級到 N1 共 {n} 篇 · 文章為原創內容",
         back:"← 回清單",
         furi:"ふりがな 注音", furiOn:"開", furiOff:"關", furiHint:"讀音先藏起來了，不會唸的字點一下就會顯示。",
@@ -835,10 +848,12 @@
         pracLevelLbl:"Choose a level", grDrill:"Drill these grammar points",
         drCode:"DRL", drTitle:"Grammar Drills", drSub:"Each question is a sentence straight from an article, with its grammar point in bold. Pick what it means, read the note, or jump back to the article for context. Sets have 8 questions; switch level or start a new set for fresh ones.",
         drQ:"What does the bold part mean?", drOpenArt:"Back to {a} for context", drOpenGr:"Open in the Grammar Index", drDone:"Set finished. Open any you missed in the Grammar Index for another look.", drAgain:"New set",
-        mkCode:"EXM", mkTitle:"Exam Prep", mkSub:"JLPT reading style: the passages have no word or grammar help, and furigana starts hidden. You can finish after time runs out; answers and notes appear once you hand in.",
-        mkInfo:"This set has {a} short passages and {q} questions. Suggested time: {m} minutes. The clock starts when you press Start.", mkStart:"Start the clock", mkLeft:"{t} left", mkOver:"Time's up. Finish, then hand in",
+        mkCode:"EXM", mkTitle:"Exam Prep", mkSub:"JLPT reading style: the passages have no word or grammar help, and furigana starts hidden. When time runs out your answers are handed in automatically; answers and notes appear after that, and every score is saved.",
+        mkInfo:"This set has {a} short passages and {q} questions. Suggested time: {m} minutes. The clock starts when you press Start.", mkStart:"Start the clock", mkLeft:"{t} left", mkOver:"Time's up",
         mkFuri:"Show furigana", mkPassage:"Passage {n}", mkUnanswered:"{n} questions still unanswered", mkAllAnswered:"All answered. Ready to hand in", mkSubmit:"Hand in",
         mkSkipped:"Not answered", mkPass:"60% or better: your reading at this level is on track.", mkLow:"Not quite yet. Read the notes, then reread the articles and it will click.", mkAgain:"Try another set", mkOpenArt:"Reread {a}",
+        mkAuto:"Time ran out, so your answers were handed in. Unanswered questions count as wrong.", mkHist:"Recent scores at this level", mkHistMore:"Full history is in Learning Record", mkAutoTag:"auto hand-in",
+        stMock:"Exam scores", stMockSub:"Every hand-in is saved. Bars run oldest to newest; taller means more correct, and the line across marks 60%.", stMockNone:"No exams yet. Take a set in Exam Prep and your score will show here.", stMockGo:"Go to Exam Prep →", stMockLv:"{n} taken · latest {l} · best {b}", stMockBar:"{d}: {c} of {s} correct",
         foot:"Reading Japanese Project · {n} articles from Beginner to N1 · All passages are original",
         back:"← Back to list",
         furi:"Furigana", furiOn:"On", furiOff:"Off", furiHint:"Readings are hidden. Tap a word to show its reading.",
@@ -1021,7 +1036,23 @@
       tomonaruto:{pattern:"〜ともなると",t_zh:"一旦到了〜（就理所當然〜）",t_en:"When it comes to",b_zh:"「名詞／動詞辭書形＋ともなると」表示一旦到了某個程度、立場或階段，自然就會有相應的情況：社長ともなると、休みも 自由には 取れない＝當到社長，休假也不能隨意。「〜ともなれば」意思相同。",b_en:"Noun or dictionary form + ともなると means 'once you reach that level, role or stage, this naturally follows': 社長ともなると、休みも 自由には 取れない = 'once you're the company president, you can't take time off freely'. 〜ともなれば means the same.",exJp:"大学生ともなると、自分の ことは 自分で 決めなければ ならない。",ex_zh:"一旦成了大學生，自己的事就得自己決定。",ex_en:"Once you're at university, you have to make your own decisions."},
       naradeha:{pattern:"〜ならではの",t_zh:"〜特有的；只有〜才有的",t_en:"Unique to",b_zh:"「名詞＋ならではの＋名詞」稱讚只有那個人、地方或事物才有的特色：熊本ならではの 料理＝只有熊本才有的料理。多用於正面評價。",b_en:"Noun + ならではの + noun praises something that only that person, place or thing has: 熊本ならではの 料理 = 'food you can only get in Kumamoto'. It is almost always positive.",exJp:"この 宿では、温泉地ならではの 静かな 時間が 過ごせる。",ex_zh:"在這間旅館，可以度過溫泉鄉特有的寧靜時光。",ex_en:"At this inn you can enjoy the quiet that only a hot-spring town offers."},
       kinjienai:{pattern:"〜を 禁じ得ない",t_zh:"不禁〜；忍不住〜",t_en:"Cannot help feeling",b_zh:"「感情名詞＋を 禁じ得ない」表示看到某件事，忍不住產生某種情感：驚きを 禁じ得ない＝不禁感到驚訝。常接「涙」「同情」「怒り」「感動」等名詞，是很書面的說法。",b_en:"Emotion noun + を 禁じ得ない means you cannot hold back that feeling: 驚きを 禁じ得ない = 'I cannot help being surprised'. It often follows 涙, 同情, 怒り or 感動. It is very formal.",exJp:"被災地の 様子を 見て、涙を 禁じ得なかった。",ex_zh:"看到災區的情況，忍不住流下眼淚。",ex_en:"Seeing the disaster area, I could not hold back my tears."},
-      tohaie:{pattern:"〜とはいえ",t_zh:"雖說〜（但是）",t_en:"Even though; that said",b_zh:"普通形／名詞＋「とはいえ」先承認前面的事實，再說出和預期不同的情況：春とはいえ、まだ 寒い＝雖說是春天，還是很冷。也可以放在句首，當作「話雖如此」。",b_en:"Plain form or noun + とはいえ accepts a fact, then adds something that goes against what you'd expect: 春とはいえ、まだ 寒い = 'it may be spring, but it's still cold'. At the start of a sentence it means 'that said'.",exJp:"便利に なった とはいえ、田舎では まだ 車が 必要だ。",ex_zh:"雖說變方便了，在鄉下還是需要車。",ex_en:"Things have become more convenient, but you still need a car in the countryside."}
+      tohaie:{pattern:"〜とはいえ",t_zh:"雖說〜（但是）",t_en:"Even though; that said",b_zh:"普通形／名詞＋「とはいえ」先承認前面的事實，再說出和預期不同的情況：春とはいえ、まだ 寒い＝雖說是春天，還是很冷。也可以放在句首，當作「話雖如此」。",b_en:"Plain form or noun + とはいえ accepts a fact, then adds something that goes against what you'd expect: 春とはいえ、まだ 寒い = 'it may be spring, but it's still cold'. At the start of a sentence it means 'that said'.",exJp:"便利に なった とはいえ、田舎では まだ 車が 必要だ。",ex_zh:"雖說變方便了，在鄉下還是需要車。",ex_en:"Things have become more convenient, but you still need a car in the countryside."},
+      nimokakawarazu:{pattern:"〜にもかかわらず",t_zh:"儘管〜卻〜",t_en:"Despite",b_zh:"「名詞／普通形＋にもかかわらず」表示前面的情況照理會帶來某種結果，實際上卻相反：雨にもかかわらず、大勢の 人が 来た＝儘管下雨，還是來了很多人。な形容詞和名詞也可以接「である」：不便であるにもかかわらず。語氣比「〜のに」正式。",b_en:"Noun or plain form + にもかかわらず means 'despite': what came before should have led one way, but things went the other. 雨にもかかわらず、大勢の 人が 来た = 'despite the rain, lots of people came'. It is more formal than 〜のに.",exJp:"忙しい にもかかわらず、手伝って くれて ありがとう。",ex_zh:"你明明很忙還來幫忙，謝謝。",ex_en:"Thank you for helping even though you're busy."},
+      karatoitte:{pattern:"〜からといって",t_zh:"雖說〜，但也不能〜",t_en:"Just because",b_zh:"「普通形＋からといって」說「不能只因為〜就〜」，後面常接否定：日本人だからといって、敬語が 上手だとは 限らない＝不能因為是日本人就說他敬語一定好。放在句首時說「だからといって」。",b_en:"Plain form + からといって means 'just because… it doesn't follow that…', usually with a negative after it: 日本人だからといって、敬語が 上手だとは 限らない = 'being Japanese doesn't mean someone is good at keigo'. At the start of a sentence it becomes だからといって.",exJp:"安い からといって、たくさん 買う 必要は ない。",ex_zh:"雖說便宜，也沒必要買那麼多。",ex_en:"Just because it's cheap doesn't mean you need to buy lots."},
+      wakeganai:{pattern:"〜わけが ない",t_zh:"不可能〜；哪有可能〜",t_en:"There's no way",b_zh:"「普通形＋わけが ない」表示說話人很肯定那種事不可能，或根本不應該：あの 人が 嘘を つく わけが ない＝那個人不可能說謊。口語常說「〜わけない」。和「〜わけでは ない（並不是〜）」意思不同。",b_en:"Plain form + わけが ない means you are sure something cannot be so, or must not be: あの 人が 嘘を つく わけが ない = 'there's no way he would lie'. In speech it is often 〜わけない. Don't confuse it with 〜わけでは ない, 'it isn't that…'.",exJp:"一日で 覚えられる わけが ない。",ex_zh:"不可能一天就記住。",ex_en:"There's no way you can learn it in a day."},
+      naikotoniwa:{pattern:"〜ないことには",t_zh:"不先〜的話，就無法〜",t_en:"Unless… first",b_zh:"「動詞否定形（〜ない）＋ことには」後面接否定，表示如果不先做到前面的事，後面就無從談起：実際に 見ない ことには、何とも 言えない＝不實際看看，什麼都沒辦法說。強調前面是必要的第一步。",b_en:"Verb ない-form + ことには, followed by a negative, means 'unless you do this first, the rest can't happen': 実際に 見ない ことには、何とも 言えない = 'I can't say anything until I've actually seen it'. It stresses that the first step is essential.",exJp:"やって みない ことには、うまく いくか どうか わからない。",ex_zh:"不先試試看，不知道會不會順利。",ex_en:"You won't know whether it works until you try."},
+      wohajime:{pattern:"〜を はじめ",t_zh:"以〜為首；〜等等",t_en:"Starting with",b_zh:"「名詞＋を はじめ」先舉出最有代表性的一項，再表示還有其他同類：熊本城を はじめ、県内には 見どころが 多い＝以熊本城為首，縣內有很多景點。修飾名詞時用「〜を はじめと する」。",b_en:"Noun + を はじめ names the leading example and says there are others like it: 熊本城を はじめ、県内には 見どころが 多い = 'there's plenty to see in the prefecture, starting with Kumamoto Castle'. Before a noun it becomes 〜を はじめと する.",exJp:"社長を はじめ、社員 全員が 会議に 出た。",ex_zh:"以社長為首，全體員工都出席了會議。",ex_en:"Everyone, the president included, attended the meeting."},
+      nimotozuite:{pattern:"〜に 基づいて",t_zh:"根據〜；依據〜",t_en:"Based on",b_zh:"「名詞＋に 基づいて」表示以某個事實、資料或規則為根據去做：データに 基づいて 計画を 立てる＝根據數據擬定計畫。修飾名詞時用「〜に 基づいた」或「〜に 基づく」。和「〜を もとに」很像，但更正式。",b_en:"Noun + に 基づいて means doing something on the basis of facts, data or rules: データに 基づいて 計画を 立てる = 'make a plan based on the data'. Before a noun it becomes 〜に 基づいた or 〜に 基づく. It is like 〜を もとに but more formal.",exJp:"この 映画は 実際の 事件に 基づいて 作られた。",ex_zh:"這部電影是根據真實事件拍的。",ex_en:"This film is based on a real incident."},
+      nishitagatte:{pattern:"〜に したがって",t_zh:"隨著〜",t_en:"As (one thing changes)",b_zh:"「動詞辭書形／名詞＋に したがって」表示隨著前面的變化，後面也跟著變化：年を とるに したがって、体力が 落ちる＝隨著年紀增長，體力會下降。和「〜に つれて」意思很接近。也可以表示「遵照〜」：規則に したがって。",b_en:"Dictionary form or noun + に したがって means 'as one thing changes, so does another': 年を とるに したがって、体力が 落ちる = 'as you get older, your stamina drops'. It is close to 〜に つれて. It can also mean 'following (rules or instructions)': 規則に したがって.",exJp:"山を 登るに したがって、空気が 冷たく なった。",ex_zh:"隨著往山上爬，空氣變冷了。",ex_en:"The air grew colder as we climbed."},
+      nikoshitakotowanai:{pattern:"〜に 越した ことは ない",t_zh:"最好是〜；〜再好不過",t_en:"Nothing beats",b_zh:"「名詞／普通形＋に 越した ことは ない」表示當然是那樣最好：安いに 越した ことは ない＝當然是便宜最好。な形容詞和名詞直接接：安全に 越した ことは ない。常用來提出合理的建議。",b_en:"Noun or plain form + に 越した ことは ない means 'it's best if…, of course': 安いに 越した ことは ない = 'cheaper is always better'. Na-adjectives and nouns join directly: 安全に 越した ことは ない. It often gives sensible advice.",exJp:"準備は 早いに 越した ことは ない。",ex_zh:"準備當然是越早越好。",ex_en:"It's always best to get ready early."},
+      naraizashirazu:{pattern:"〜なら いざしらず",t_zh:"如果是〜還另當別論",t_en:"It would be different if",b_zh:"「名詞＋なら いざしらず」表示如果是前面那種情況還可以理解或另當別論，但現在不是：子どもなら いざしらず、大人が そんな ことを する なんて＝小孩也就算了，大人居然做那種事。後面常帶有驚訝或批評的語氣。",b_en:"Noun + なら いざしらず means 'if it were…, that would be another matter, but it isn't': 子どもなら いざしらず、大人が そんな ことを する なんて = 'a child, maybe, but for an adult to do that…'. What follows often sounds surprised or critical.",exJp:"昔なら いざしらず、今は 誰でも 海外に 行ける。",ex_zh:"以前也就算了，現在誰都能出國。",ex_en:"It might have been different in the old days, but now anyone can go abroad."},
+      toiedomo:{pattern:"〜と いえども",t_zh:"即使是〜也〜",t_en:"Even (though it is)",b_zh:"「名詞／普通形＋と いえども」表示即使是前面那種條件很強的人或事物，也還是〜：専門家と いえども、間違える ことは ある＝即使是專家也會出錯。是書面語，意思接近「〜でも」「〜とはいっても」。",b_en:"Noun or plain form + と いえども means 'even…' about something you'd expect to be an exception: 専門家と いえども、間違える ことは ある = 'even experts make mistakes'. It is written style, close to 〜でも.",exJp:"冬と いえども、今日は 暖かい。",ex_zh:"雖說是冬天，今天卻很暖和。",ex_en:"Even though it's winter, today is warm."},
+      taritomo:{pattern:"〜たりとも",t_zh:"即使一〜也（不）〜",t_en:"Not even one",b_zh:"「一＋量詞＋たりとも」後面接否定，強調連最小的量也不行：一円たりとも 無駄に できない＝連一塊錢都不能浪費。常見「一日たりとも」「一瞬たりとも」「一人たりとも」。",b_en:"One + counter + たりとも, with a negative after it, stresses 'not even the smallest amount': 一円たりとも 無駄に できない = 'I can't waste even a single yen'. Common forms are 一日たりとも, 一瞬たりとも and 一人たりとも.",exJp:"試合中は 一瞬たりとも 気を 抜けない。",ex_zh:"比賽中連一瞬間都不能鬆懈。",ex_en:"You can't relax for even a moment during a match."},
+      wooite:{pattern:"〜を おいて ほかに ない",t_zh:"除了〜之外沒有別的",t_en:"None but",b_zh:"「名詞＋を おいて ほかに ない」表示除了這個人或這件事之外，找不到別的：この 仕事を 任せられるのは 彼を おいて ほかに いない＝能託付這份工作的，除了他沒有別人。是給予高度評價的說法。",b_en:"Noun + を おいて ほかに ない (or いない for people) means 'there is nothing or no one but this': この 仕事を 任せられるのは 彼を おいて ほかに いない = 'he is the only one I can trust with this job'. It is high praise.",exJp:"代表に ふさわしいのは 田中さんを おいて ほかに いない。",ex_zh:"最適合當代表的，除了田中先生沒有別人。",ex_en:"No one but Tanaka is right to represent us."},
+      nishite:{pattern:"〜に して",t_zh:"到了〜才〜；就連〜",t_en:"Only at (a stage)",b_zh:"「名詞＋に して」強調到了某個年齡、次數或階段：四十歳に して 初めて 海外へ 行った＝到了四十歲才第一次出國。也可以表示「正因為是〜才能〜」：この 人に して はじめて できる 仕事。",b_en:"Noun + に して stresses an age, a count or a stage: 四十歳に して 初めて 海外へ 行った = 'only at forty did he go abroad for the first time'. It can also mean 'only someone like this could…': この 人に して はじめて できる 仕事.",exJp:"三回目に して、やっと 試験に 合格した。",ex_zh:"考到第三次才終於及格。",ex_en:"I finally passed the exam on my third try."},
+      wohete:{pattern:"〜を 経て",t_zh:"經過〜；歷經〜",t_en:"After going through",b_zh:"「名詞＋を 経て」表示經過某段過程、時間或地點之後才到達結果：三年の 工事を 経て、橋が 完成した＝歷經三年的工程，橋完工了。經過地點時：香港を 経て 台北に 着く＝經香港抵達台北。",b_en:"Noun + を 経て means 'after going through' a process, a period or a place: 三年の 工事を 経て、橋が 完成した = 'after three years of work, the bridge was finished'. With a place it means 'via': 香港を 経て 台北に 着く.",exJp:"長い 話し合いを 経て、計画が 決まった。",ex_zh:"經過長時間的討論，計畫終於定案。",ex_en:"After long discussions, the plan was settled."},
+      toaimatte:{pattern:"〜と 相まって",t_zh:"和〜相互作用；加上〜",t_en:"Combined with",b_zh:"「名詞＋と 相まって」表示兩個因素互相配合，產生更強的效果：音楽が 映像と 相まって、感動的な 場面に なった＝音樂加上影像，成了感人的一幕。也可以說「AとBが 相まって」。",b_en:"Noun + と 相まって means two things work together for a stronger effect: 音楽が 映像と 相まって、感動的な 場面に なった = 'the music, together with the pictures, made a moving scene'. You can also say AとBが 相まって.",exJp:"好天気と 相まって、祭りは 大勢の 人で にぎわった。",ex_zh:"加上好天氣，祭典擠滿了人。",ex_en:"Helped by the fine weather, the festival was packed."},
+      teyamanai:{pattern:"〜て やまない",t_zh:"衷心〜；一直〜",t_en:"Never stop (hoping)",b_zh:"「動詞て形＋やまない」表示某種心情一直持續、非常強烈：皆様の ご健康を 願って やまない＝衷心祝福大家健康。常接「願う」「祈る」「愛する」「期待する」等表示心情的動詞，是很正式的說法。",b_en:"Te-form + やまない means a feeling that never stops and runs deep: 皆様の ご健康を 願って やまない = 'I sincerely wish you all good health'. It goes with verbs of feeling such as 願う, 祈る, 愛する and 期待する, and is very formal.",exJp:"子どもたちの 成長を 願って やまない。",ex_zh:"衷心期盼孩子們的成長。",ex_en:"I sincerely hope the children grow and flourish."}
     };
 
     /* ============ Articles (N5 pilot, original) ============ */
@@ -2085,6 +2116,79 @@
         ]
       },
       {
+        id:"n2f", level:"n2", img:"assets/n2-6.webp", accent:"var(--green-ink)", accentT:"var(--green-t)",
+        titleJp:"お客様の 声", t_zh:"客人的聲音", t_en:"A Customer's Complaint",
+        theme_zh:"熊本日常 · 工作", theme_en:"Kumamoto life · Work",
+        intro_zh:"工作第二年的秋天，琳帶的溫泉一日遊遇上大塞車，隔天收到客人的抱怨信。這篇學「儘管〜」「雖說〜也不能〜」「不可能〜」和「不先〜就無法〜」。",
+        intro_en:"In her second autumn at work, Lin's day trip to a hot-spring town gets stuck in traffic, and a complaint arrives the next day. Learn にもかかわらず, からといって, わけが ない and ないことには.",
+        minutes:5, grammarIds:["nimokakawarazu", "karatoitte", "wakeganai", "naikotoniwa"],
+        vocab:{
+          n2f_tantou:{w:"担当する",r:"たんとうする",pos:"動詞 verb",zh:"負責；擔任",en:"to be in charge of",exJp:"この 地域は 私が 担当して いる。",ex_zh:"這個地區由我負責。",ex_en:"I'm in charge of this area."},
+          n2f_higaeri:{w:"日帰り",r:"ひがえり",pos:"名詞 noun",zh:"當天來回",en:"day trip",exJp:"日帰りで 温泉に 行った。",ex_zh:"當天來回去泡溫泉。",ex_en:"I went to a hot spring on a day trip."},
+          n2f_sankasha:{w:"参加者",r:"さんかしゃ",pos:"名詞 noun",zh:"參加者",en:"participant",exJp:"参加者は 三十人だった。",ex_zh:"參加者有三十人。",ex_en:"There were thirty participants."},
+          n2f_jiko:{w:"事故",r:"じこ",pos:"名詞 noun",zh:"事故",en:"accident",exJp:"駅の 前で 事故が あった。",ex_zh:"車站前發生了事故。",ex_en:"There was an accident in front of the station."},
+          n2f_ayamaru:{w:"謝る",r:"あやまる",pos:"動詞 verb",zh:"道歉",en:"to apologise",exJp:"遅れた ことを 謝った。",ex_zh:"為遲到道了歉。",ex_en:"I apologised for being late."},
+          n2f_tenjouin:{w:"添乗員",r:"てんじょういん",pos:"名詞 noun",zh:"隨團人員；領隊",en:"tour conductor",exJp:"添乗員が バスの 中で 説明した。",ex_zh:"領隊在巴士上做了說明。",ex_en:"The tour conductor explained on the bus."},
+          n2f_kibishii:{w:"厳しい",r:"きびしい",pos:"い形容詞 i-adjective",zh:"嚴厲；嚴格",en:"strict; harsh",exJp:"部長は 時間に 厳しい。",ex_zh:"部長對時間很嚴格。",ex_en:"The manager is strict about time."},
+          n2f_fuman:{w:"不満",r:"ふまん",pos:"名詞 noun",zh:"不滿",en:"dissatisfaction",exJp:"給料に 不満が ある。",ex_zh:"對薪水有所不滿。",ex_en:"I'm not happy with my pay."},
+          n2f_mushi:{w:"無視する",r:"むしする",pos:"動詞 verb",zh:"無視；不理會",en:"to ignore",exJp:"信号を 無視しては いけない。",ex_zh:"不可以闖紅燈。",ex_en:"You mustn't ignore traffic lights."},
+          n2f_damaru:{w:"黙る",r:"だまる",pos:"動詞 verb",zh:"沉默；不說話",en:"to fall silent",exJp:"先生に 聞かれて、黙って しまった。",ex_zh:"被老師一問，就說不出話了。",ex_en:"When the teacher asked, I went quiet."},
+          n2f_fuan:{w:"不安",r:"ふあん",pos:"な形容詞 na-adjective",zh:"不安；擔心",en:"anxious; uneasy",exJp:"初めての 仕事で 不安だ。",ex_zh:"第一次做這份工作，很不安。",ex_en:"I'm nervous about my first job."},
+          n2f_jouhou:{w:"情報",r:"じょうほう",pos:"名詞 noun",zh:"資訊",en:"information",exJp:"新しい 情報を 調べた。",ex_zh:"查了新的資訊。",ex_en:"I looked up the latest information."},
+          n2f_komame:{w:"こまめに",r:"こまめに",pos:"副詞 adverb",zh:"勤快地；常常",en:"frequently; diligently",exJp:"こまめに 水を 飲んで ください。",ex_zh:"請勤補充水分。",ex_en:"Drink water often."},
+          n2f_joukyou:{w:"状況",r:"じょうきょう",pos:"名詞 noun",zh:"狀況",en:"situation",exJp:"今の 状況を 教えて ください。",ex_zh:"請告訴我現在的狀況。",ex_en:"Please tell me how things stand now."}
+        },
+        paragraphs:[
+          [T("入社して","にゅうしゃして"),T("二年目","にねんめ"),T("の"),T("秋","あき"),T("、"),T("私","わたし"),T("は"),T("初めて","はじめて"),T("一人","ひとり"),T("で"),T("黒川温泉","くろかわおんせん"),T("へ"),T("の"),T("日帰り","ひがえり","n2f_higaeri"),T("ツアー"),T("を"),T("担当した","たんとうした","n2f_tantou"),T("。"),T("当日","とうじつ"),T("は"),T("朝","あさ"),T("から"),T("大雨","おおあめ"),T("だった"),T("。"),T("大雨","おおあめ"),T("にもかかわらず","","","nimokakawarazu"),T("、"),T("三十人","さんじゅうにん"),T("の"),T("参加者","さんかしゃ","n2f_sankasha"),T("は"),T("一人","ひとり"),T("も"),T("キャンセルせずに"),T("集まって くれた","あつまって くれた"),T("。")],
+          [T("ところが、"),T("帰り","かえり"),T("の"),T("高速道路","こうそくどうろ"),T("で"),T("事故","じこ","n2f_jiko"),T("が"),T("あり"),T("、"),T("バス"),T("は"),T("二時間","にじかん"),T("近く","ちかく"),T("動けなく なった","うごけなく なった"),T("。"),T("私","わたし"),T("は"),T("車内","しゃない"),T("で"),T("何度も","なんども"),T("謝り","あやまり","n2f_ayamaru"),T("、"),T("会社","かいしゃ"),T("に"),T("連絡して","れんらくして"),T("、"),T("帰り","かえり"),T("が"),T("遅く なる","おそく なる"),T("と"),T("家族","かぞく"),T("に"),T("伝える","つたえる"),T("電話","でんわ"),T("も"),T("手伝った","てつだった"),T("。"),T("それでも、"),T("翌日","よくじつ"),T("会社","かいしゃ"),T("に"),T("届いた","とどいた"),T("メール"),T("に"),T("は"),T("、"),T("「"),T("添乗員","てんじょういん","n2f_tenjouin"),T("の"),T("説明","せつめい"),T("が"),T("足りなかった","たりなかった"),T("」"),T("と"),T("厳しい","きびしい","n2f_kibishii"),T("言葉","ことば"),T("が"),T("並んで いた","ならんで いた"),T("。")],
+          [T("事故","じこ"),T("は"),T("私","わたし"),T("の"),T("せい"),T("で"),T("は"),T("ない"),T("。"),T("しかし、"),T("自分","じぶん"),T("の"),T("せい"),T("で"),T("は"),T("ない"),T("からといって","","","karatoitte"),T("、"),T("お客様","おきゃくさま"),T("の"),T("不満","ふまん","n2f_fuman"),T("を"),T("無視して","むしして","n2f_mushi"),T("いい"),T("わけが ない","","","wakeganai"),T("。"),T("先輩","せんぱい"),T("に"),T("相談する","そうだんする"),T("と"),T("、"),T("「"),T("まず"),T("相手","あいて"),T("の"),T("話","はなし"),T("を"),T("最後","さいご"),T("まで"),T("聞かない","きかない"),T("ことには","","","naikotoniwa"),T("、"),T("何も","なにも"),T("始まらない","はじまらない"),T("よ"),T("」"),T("と"),T("言われた","いわれた"),T("。"),T("私","わたし"),T("は"),T("お客様","おきゃくさま"),T("に"),T("電話","でんわ"),T("を"),T("かけ"),T("、"),T("三十分","さんじゅっぷん"),T("ほど"),T("黙って","だまって","n2f_damaru"),T("話","はなし"),T("を"),T("聞いた","きいた"),T("。")],
+          [T("わかった"),T("の"),T("は"),T("、"),T("お客様","おきゃくさま"),T("が"),T("一番","いちばん"),T("不安","ふあん","n2f_fuan"),T("だった"),T("の"),T("は"),T("、"),T("遅れ","おくれ"),T("そのもの"),T("より"),T("も"),T("「"),T("いつ"),T("着く","つく"),T("か"),T("わからない"),T("こと"),T("」"),T("だった"),T("と"),T("いう"),T("こと"),T("だ"),T("。"),T("私","わたし"),T("が"),T("情報","じょうほう","n2f_jouhou"),T("を"),T("こまめに","","n2f_komame"),T("伝えて いれば","つたえて いれば"),T("、"),T("気持ち","きもち"),T("は"),T("違った","ちがった"),T("はずだ"),T("。"),T("それ以来","それいらい"),T("、"),T("私","わたし"),T("は"),T("バス"),T("の"),T("中","なか"),T("で"),T("三十分ごとに","さんじゅっぷんごとに"),T("状況","じょうきょう","n2f_joukyou"),T("を"),T("説明する","せつめいする"),T("ように"),T("して いる"),T("。"),T("先月","せんげつ"),T("、"),T("同じ","おなじ"),T("お客様","おきゃくさま"),T("から"),T("「"),T("また"),T("あなた"),T("の"),T("ツアー"),T("に"),T("参加したい","さんかしたい"),T("」"),T("と"),T("いう"),T("手紙","てがみ"),T("が"),T("届いた","とどいた"),T("。")]
+        ],
+        quiz:[
+          {q:"ツアーの 当日、参加者は どう したか。",opts:["大雨だったので、半分が キャンセルした", "大雨だったが、全員 集まった", "天気が 良かったので、全員 集まった"],ans:1,why_zh:"第一段：「大雨にもかかわらず」，三十個人一個都沒取消，全都到了。",why_en:"The first paragraph: despite the heavy rain, all thirty came and no one cancelled."},
+          {q:"翌日 届いた メールには 何が 書いて あったか。",opts:["バスの 運転手が 事故を 起こした", "温泉が あまり よく なかった", "添乗員の 説明が 足りなかった"],ans:2,why_zh:"第二段最後：郵件裡寫著「添乗員の 説明が 足りなかった」，也就是抱怨領隊說明不夠。",why_en:"The end of the second paragraph: the email said the tour conductor hadn't explained enough."},
+          {q:"先輩は 筆者に 何と アドバイスしたか。",opts:["まず お客様の 話を 最後まで 聞く こと", "すぐに 手紙を 書いて 謝る こと", "事故の 原因を くわしく 説明する こと"],ans:0,why_zh:"第三段：前輩說「不先把對方的話聽到最後，什麼都無法開始」。",why_en:"The third paragraph: the senior colleague said nothing can start until you hear the person out."},
+          {q:"筆者が 今 バスの 中で 気を つけて いる ことは どれか。",opts:["何度も お客様に 謝る", "お客様の 家族に 電話を かける", "三十分ごとに 状況を 説明する"],ans:2,why_zh:"第四段：她發現客人最不安的是「不知道什麼時候會到」，所以之後在車上每三十分鐘說明一次狀況。",why_en:"The fourth paragraph: she learned the worst part was not knowing when they'd arrive, so now she updates everyone every thirty minutes."}
+        ]
+      },
+      {
+        id:"n2g", level:"n2", img:"assets/n2-7.webp", accent:"var(--green-ink)", accentT:"var(--green-t)",
+        titleJp:"天草の 海", t_zh:"天草的海", t_en:"The Sea at Amakusa",
+        theme_zh:"熊本日常 · 歷史與自然", theme_en:"Kumamoto life · History and nature",
+        intro_zh:"公司要推出天草的新行程，琳也加入了企劃小組。這篇學「以〜為首」「根據〜」「隨著〜」和「〜再好不過」。",
+        intro_en:"Lin joins the team planning a new tour to the Amakusa islands. Learn を はじめ, に 基づいて, に したがって and に 越した ことは ない.",
+        minutes:6, grammarIds:["wohajime", "nimotozuite", "nishitagatte", "nikoshitakotowanai"],
+        vocab:{
+          n2g_kikaku:{w:"企画",r:"きかく",pos:"名詞 noun",zh:"企劃",en:"planning; project",exJp:"新しい ツアーの 企画を 考える。",ex_zh:"構思新行程的企劃。",ex_en:"I'm working on plans for a new tour."},
+          n2g_shima:{w:"島",r:"しま",pos:"名詞 noun",zh:"島",en:"island",exJp:"船で 小さな 島に 渡った。",ex_zh:"搭船到小島去。",ex_en:"We crossed to a small island by boat."},
+          n2g_ankeeto:{w:"アンケート",r:"アンケート",pos:"名詞 noun",zh:"問卷調查",en:"questionnaire",exJp:"お客様に アンケートを お願いした。",ex_zh:"請客人填了問卷。",ex_en:"We asked customers to fill in a questionnaire."},
+          n2g_sekaiisan:{w:"世界遺産",r:"せかいいさん",pos:"名詞 noun",zh:"世界遺產",en:"World Heritage site",exJp:"この 寺は 世界遺産だ。",ex_zh:"這座寺廟是世界遺產。",ex_en:"This temple is a World Heritage site."},
+          n2g_kyoukai:{w:"教会",r:"きょうかい",pos:"名詞 noun",zh:"教堂",en:"church",exJp:"日曜日に 教会へ 行く。",ex_zh:"星期天去教堂。",ex_en:"I go to church on Sundays."},
+          n2g_minatomachi:{w:"港町",r:"みなとまち",pos:"名詞 noun",zh:"港町；港口小鎮",en:"port town",exJp:"小さな 港町で 育った。",ex_zh:"在小港町長大。",ex_en:"I grew up in a small port town."},
+          n2g_kinshi:{w:"禁止する",r:"きんしする",pos:"動詞 verb",zh:"禁止",en:"to prohibit",exJp:"ここで タバコを 吸う ことは 禁止されて いる。",ex_zh:"這裡禁止吸菸。",ex_en:"Smoking is prohibited here."},
+          n2g_shinkou:{w:"信仰",r:"しんこう",pos:"名詞 noun",zh:"信仰",en:"faith; belief",exJp:"祖父母は 信仰を 大切に して いた。",ex_zh:"祖父母很重視信仰。",ex_en:"My grandparents held their faith dear."},
+          n2g_hisoka:{w:"ひそかに",r:"ひそかに",pos:"副詞 adverb",zh:"暗中；悄悄地",en:"secretly",exJp:"ひそかに 準備を 進めた。",ex_zh:"悄悄地進行準備。",ex_en:"We quietly went ahead with the preparations."},
+          n2g_yasei:{w:"野生",r:"やせい",pos:"名詞 noun",zh:"野生",en:"wild",exJp:"野生の シカを 見た。",ex_zh:"看到了野生的鹿。",ex_en:"I saw a wild deer."},
+          n2g_iruka:{w:"イルカ",r:"イルカ",pos:"名詞 noun",zh:"海豚",en:"dolphin",exJp:"イルカが 海で 泳いで いる。",ex_zh:"海豚在海裡游。",ex_en:"Dolphins are swimming in the sea."},
+          n2g_sayuu:{w:"左右される",r:"さゆうされる",pos:"動詞 verb",zh:"受〜左右",en:"to be affected by",exJp:"米の 値段は 天気に 左右される。",ex_zh:"米價受天氣影響。",ex_en:"The price of rice depends on the weather."},
+          n2g_boshuu:{w:"募集",r:"ぼしゅう",pos:"名詞 noun",zh:"招募；招攬",en:"recruitment; call for applications",exJp:"アルバイトを 募集して いる。",ex_zh:"正在徵打工人員。",ex_en:"They're looking for part-time staff."},
+          n2g_manseki:{w:"満席",r:"まんせき",pos:"名詞 noun",zh:"客滿",en:"fully booked",exJp:"週末の 電車は 満席だった。",ex_zh:"週末的電車客滿了。",ex_en:"The weekend trains were fully booked."},
+          n2g_miryoku:{w:"魅力",r:"みりょく",pos:"名詞 noun",zh:"魅力",en:"appeal; charm",exJp:"この 町の 魅力は 人の 優しさだ。",ex_zh:"這個城鎮的魅力在於人的溫暖。",ex_en:"What makes this town special is how kind people are."}
+        },
+        paragraphs:[
+          [T("会社","かいしゃ"),T("で"),T("天草","あまくさ"),T("の"),T("新しい","あたらしい"),T("ツアー"),T("を"),T("作る","つくる"),T("こと"),T("に"),T("なり"),T("、"),T("私","わたし"),T("も"),T("企画","きかく","n2g_kikaku"),T("の"),T("チーム"),T("に"),T("入った","はいった"),T("。"),T("天草","あまくさ"),T("は"),T("熊本市","くまもとし"),T("から"),T("車","くるま"),T("で"),T("二時間","にじかん"),T("ほど"),T("の"),T("、"),T("大小","だいしょう"),T("百二十","ひゃくにじゅう"),T("ほど"),T("の"),T("島","しま","n2g_shima"),T("から"),T("なる"),T("地域","ちいき"),T("だ"),T("。")],
+          [T("まず、"),T("去年","きょねん"),T("の"),T("ツアー参加者","ツアーさんかしゃ"),T("へ"),T("の"),T("アンケート","","n2g_ankeeto"),T("に 基づいて","に もとづいて","","nimotozuite"),T("、"),T("行きたい","いきたい"),T("場所","ばしょ"),T("を"),T("調べた","しらべた"),T("。"),T("すると、"),T("世界遺産","せかいいさん","n2g_sekaiisan"),T("の"),T("崎津集落","さきつしゅうらく"),T("を はじめ","","","wohajime"),T("、"),T("海","うみ"),T("の"),T("見える","みえる"),T("教会","きょうかい","n2g_kyoukai"),T("や"),T("港町","みなとまち","n2g_minatomachi"),T("の"),T("景色","けしき"),T("を"),T("見たい","みたい"),T("と"),T("いう"),T("声","こえ"),T("が"),T("多かった","おおかった"),T("。"),T("江戸時代","えどじだい"),T("、"),T("キリスト教","キリストきょう"),T("が"),T("禁止されて いた","きんしされて いた","n2g_kinshi"),T("ころ"),T("に"),T("も"),T("、"),T("ここ"),T("の"),T("人々","ひとびと"),T("は"),T("ひそかに","","n2g_hisoka"),T("信仰","しんこう","n2g_shinkou"),T("を"),T("守り続けた","まもりつづけた"),T("。"),T("その"),T("歴史","れきし"),T("が"),T("認められ","みとめられ"),T("、"),T("2018年","にせんじゅうはちねん"),T("に"),T("世界遺産","せかいいさん"),T("に"),T("なった"),T("の"),T("だ"),T("。")],
+          [T("もう"),T("一つ","ひとつ"),T("の"),T("目玉","めだま"),T("は"),T("、"),T("野生","やせい","n2g_yasei"),T("の"),T("イルカ","","n2g_iruka"),T("を"),T("見る","みる"),T("船","ふね"),T("だ"),T("。"),T("天草","あまくさ"),T("の"),T("海","うみ"),T("に"),T("は"),T("二百頭","にひゃくとう"),T("ほど"),T("の"),T("イルカ"),T("が"),T("住んで いる","すんで いる"),T("と"),T("言われ","いわれ"),T("、"),T("一年中","いちねんじゅう"),T("見る","みる"),T("こと"),T("が"),T("できる"),T("。"),T("ただ、"),T("船","ふね"),T("が"),T("出せる","だせる"),T("か"),T("どう"),T("か"),T("は"),T("天気","てんき"),T("に"),T("左右される","さゆうされる","n2g_sayuu"),T("。"),T("部長","ぶちょう"),T("は"),T("「"),T("お客様","おきゃくさま"),T("の"),T("安全","あんぜん"),T("に 越した ことは ない","に こした ことは ない","","nikoshitakotowanai"),T("。"),T("波","なみ"),T("が"),T("高い","たかい"),T("日","ひ"),T("は"),T("無理","むり"),T("を"),T("しないで"),T("、"),T("別","べつ"),T("の"),T("プラン"),T("を"),T("用意して おこう","よういして おこう"),T("」"),T("と"),T("言った","いった"),T("。")],
+          [T("募集","ぼしゅう","n2g_boshuu"),T("を"),T("始める","はじめる"),T("と"),T("、"),T("出発日","しゅっぱつび"),T("が"),T("近づく","ちかづく"),T("に したがって","","","nishitagatte"),T("申し込み","もうしこみ"),T("が"),T("増え","ふえ"),T("、"),T("最後","さいご"),T("は"),T("満席","まんせき","n2g_manseki"),T("に"),T("なった"),T("。"),T("当日","とうじつ"),T("は"),T("よく"),T("晴れ","はれ"),T("、"),T("イルカ"),T("の"),T("群れ","むれ"),T("が"),T("現れた","あらわれた"),T("瞬間","しゅんかん"),T("、"),T("船","ふね"),T("の"),T("上","うえ"),T("で"),T("大きな","おおきな"),T("歓声","かんせい"),T("が"),T("上がった","あがった"),T("。"),T("地図","ちず"),T("を"),T("見る","みる"),T("だけ"),T("で"),T("は"),T("わからない"),T("天草","あまくさ"),T("の"),T("魅力","みりょく","n2g_miryoku"),T("を"),T("、"),T("これから"),T("も"),T("伝えて いきたい","つたえて いきたい"),T("。")]
+        ],
+        quiz:[
+          {q:"ツアーで 行く 場所は、何を もとに 決めたか。",opts:["去年の 参加者が 答えた アンケート", "部長が 好きな 場所", "インターネットの 人気ランキング"],ans:0,why_zh:"第二段：「去年の ツアー参加者への アンケートに 基づいて」調查了想去的地方。",why_en:"The second paragraph: they chose places based on last year's questionnaire to tour participants."},
+          {q:"崎津集落が 世界遺産に なった 理由として、本文に 合う ものは どれか。",opts:["日本で 一番 古い 教会が ある こと", "キリスト教が 禁止されて いた 時代にも 人々が 信仰を 守った 歴史", "野生の イルカが たくさん 見られる こと"],ans:1,why_zh:"第二段：江戶時代禁止基督教時，這裡的人仍暗中守著信仰，「その 歴史が 認められ」才成為世界遺產。",why_en:"The second paragraph: people kept their faith in secret while Christianity was banned, and that history was recognised."},
+          {q:"波が 高い 日に ついて、部長は どう 言ったか。",opts:["時間を 短く して 船を 出す", "無理を せず、別の プランを 用意して おく", "ツアーを すべて 中止に する"],ans:1,why_zh:"第三段：部長說客人的安全最重要，浪大的日子不要勉強，準備別的方案。",why_en:"The third paragraph: the manager said safety comes first, so on rough days don't push it and have another plan ready."},
+          {q:"ツアーの 申し込みは どう なったか。",opts:["出発日が 近づくに つれて 増え、満席に なった", "募集を 始めた 日に 満席に なった", "思ったより 少なく、中止に なった"],ans:0,why_zh:"第四段：「出発日が 近づくに したがって 申し込みが 増え」，最後客滿了。",why_en:"The fourth paragraph: bookings grew as the departure date approached, and in the end it was full."}
+        ]
+      },
+      {
         id:"n2e", level:"n2", img:"assets/n2-5.webp", accent:"var(--green-ink)", accentT:"var(--green-t)",
         titleJp:"五年後の 私へ", t_zh:"給五年後的我", t_en:"To Me, Five Years from Now",
         theme_zh:"熊本日常 · 未來", theme_en:"Kumamoto life · The future",
@@ -2192,6 +2296,80 @@
           {q:"わからない 言葉が 出て きた とき、筆者は どう するか。",opts:["恥ずかしがらずに 聞き返す", "わかった ふりを して 続ける", "会議の あとで 単語帳を 見る"],ans:0,why_zh:"第二段寫「わからない 言葉が 出て きたら、恥ずかしがらずに 聞き返す」，還說假裝聽懂才是最危險的。",why_en:"The second paragraph says she asks again without embarrassment, and that pretending to understand is the most dangerous thing."},
           {q:"筆者に よると、通訳とは どんな 仕事か。",opts:["言葉を そのまま 別の 言語に 置き換える 仕事", "自分の 意見を 相手に 伝える 仕事", "言葉の 裏に ある 意図や 気持ちを 相手に 届ける 仕事"],ans:2,why_zh:"第三段：口譯「無非是」把話背後的意圖和心情傳給對方，不只是換成另一種語言。",why_en:"The third paragraph: interpreting is nothing other than conveying the intention and feeling behind the words, not just swapping languages."},
           {q:"筆者が「検討します」の 例を 出したのは なぜか。",opts:["日本の 会議は 長いと 言う ため", "同じ 言葉でも、本当の 意味が 違う ことが あると 示す ため", "台湾の 技術者は 日本語が わからないと 言う ため"],ans:1,why_zh:"第三段先說要傳達話背後的意圖，再舉「検討します」有時其實是「できません」的例子，說明字面和真正的意思可能不同。",why_en:"The third paragraph first says the job is conveying intent, then shows that 検討します can really mean 'we can't' — the words and the meaning can differ."}
+        ]
+      },
+      {
+        id:"n1d", level:"n1", img:"assets/n1-4.webp", accent:"var(--ink)", accentT:"var(--surface2)",
+        titleJp:"機械と 通訳", t_zh:"機器與口譯", t_en:"Machines and Interpreters",
+        theme_zh:"熊本日常 · 工作與科技", theme_en:"Kumamoto life · Work and technology",
+        intro_zh:"翻譯 App 越來越厲害，常有人開玩笑說口譯快要失業了。這篇學「如果是〜還另當別論」「即使是〜也」「連一〜也不」和「除了〜沒有別的」。",
+        intro_en:"Translation apps keep improving, and people joke that interpreters will soon be out of work. Learn なら いざしらず, と いえども, たりとも and を おいて ほかに ない.",
+        minutes:7, grammarIds:["naraizashirazu", "toiedomo", "taritomo", "wooite"],
+        vocab:{
+          n1d_honyaku:{w:"翻訳",r:"ほんやく",pos:"名詞 noun",zh:"翻譯（筆譯）",en:"translation",exJp:"この 本は 英語から 翻訳された。",ex_zh:"這本書是從英文翻譯過來的。",ex_en:"This book was translated from English."},
+          n1d_joudan:{w:"冗談",r:"じょうだん",pos:"名詞 noun",zh:"玩笑",en:"joke",exJp:"冗談を 言って みんなを 笑わせた。",ex_zh:"開玩笑逗大家笑。",ex_en:"I made everyone laugh with a joke."},
+          n1d_shinpo:{w:"進歩",r:"しんぽ",pos:"名詞 noun",zh:"進步",en:"progress",exJp:"科学の 進歩は 速い。",ex_zh:"科學的進步很快。",ex_en:"Science moves fast."},
+          n1d_mezamashii:{w:"目覚ましい",r:"めざましい",pos:"い形容詞 i-adjective",zh:"驚人的；顯著的",en:"remarkable",exJp:"彼の 日本語は 目覚ましく 上達した。",ex_zh:"他的日文進步得很驚人。",ex_en:"His Japanese has improved remarkably."},
+          n1d_koushuu:{w:"講習",r:"こうしゅう",pos:"名詞 noun",zh:"講習；培訓課程",en:"training session",exJp:"運転の 講習を 受けた。",ex_zh:"上了駕駛講習。",ex_en:"I took a driving course."},
+          n1d_kubiwokashigeru:{w:"首を かしげる",r:"くびを かしげる",pos:"動詞 verb",zh:"歪著頭（表示疑惑）",en:"to tilt one's head (puzzled)",exJp:"答えを 聞いて、みんな 首を かしげた。",ex_zh:"聽到答案，大家都一臉疑惑。",ex_en:"Everyone looked puzzled at the answer."},
+          n1d_haikei:{w:"背景",r:"はいけい",pos:"名詞 noun",zh:"背景",en:"background",exJp:"事件の 背景を 調べる。",ex_zh:"調查事件的背景。",ex_en:"Look into the background of the incident."},
+          n1d_kakawaru:{w:"関わる",r:"かかわる",pos:"動詞 verb",zh:"關係到；涉及",en:"to concern; to affect",exJp:"命に 関わる 問題だ。",ex_zh:"這是攸關性命的問題。",ex_en:"This is a matter of life and death."},
+          n1d_gokai:{w:"誤解",r:"ごかい",pos:"名詞 noun",zh:"誤解",en:"misunderstanding",exJp:"誤解を 招く 言い方は 避けたい。",ex_zh:"想避免容易引起誤解的說法。",ex_en:"I want to avoid wording that could be misunderstood."},
+          n1d_hyoujou:{w:"表情",r:"ひょうじょう",pos:"名詞 noun",zh:"表情",en:"expression (on a face)",exJp:"彼女は 明るい 表情で 話した。",ex_zh:"她帶著開朗的表情說話。",ex_en:"She spoke with a bright expression."},
+          n1d_yakuwari:{w:"役割",r:"やくわり",pos:"名詞 noun",zh:"角色；任務",en:"role",exJp:"大切な 役割を 果たした。",ex_zh:"發揮了重要的作用。",ex_en:"She played an important role."},
+          n1d_minasu:{w:"見なす",r:"みなす",pos:"動詞 verb",zh:"看作；視為",en:"to regard as",exJp:"返事が なければ、賛成と 見なします。",ex_zh:"沒回覆的話，就視為贊成。",ex_en:"No reply will be taken as agreement."},
+          n1d_shitayaku:{w:"下訳",r:"したやく",pos:"名詞 noun",zh:"初稿翻譯",en:"rough first translation",exJp:"まず 下訳を 作って から 直す。",ex_zh:"先做初譯再修改。",ex_en:"I make a rough translation first, then polish it."},
+          n1d_makaseru:{w:"任せる",r:"まかせる",pos:"動詞 verb",zh:"託付；交給",en:"to leave to",exJp:"この 仕事は 君に 任せる。",ex_zh:"這份工作就交給你了。",ex_en:"I'm leaving this job to you."},
+          n1d_arikata:{w:"あり方",r:"ありかた",pos:"名詞 noun",zh:"應有的樣子；型態",en:"the way something should be",exJp:"これからの 学校の あり方を 考える。",ex_zh:"思考今後學校應有的樣貌。",ex_en:"We think about what schools should be like in future."}
+        },
+        paragraphs:[
+          [T("最近","さいきん"),T("、"),T("打ち合わせ","うちあわせ"),T("の"),T("席","せき"),T("で"),T("「"),T("リンさん"),T("、"),T("もう"),T("翻訳","ほんやく","n1d_honyaku"),T("アプリ"),T("が"),T("ある"),T("から"),T("、"),T("通訳","つうやく"),T("は"),T("いらなく"),T("なるんじゃない？"),T("」"),T("と"),T("冗談","じょうだん","n1d_joudan"),T("を"),T("言われる","いわれる"),T("こと"),T("が"),T("増えた","ふえた"),T("。"),T("確かに","たしかに"),T("、"),T("機械翻訳","きかいほんやく"),T("の"),T("進歩","しんぽ","n1d_shinpo"),T("は"),T("目覚ましい","めざましい","n1d_mezamashii"),T("。"),T("数年前","すうねんまえ"),T("なら いざしらず","","","naraizashirazu"),T("、"),T("今","いま"),T("は"),T("日常会話","にちじょうかいわ"),T("なら"),T("アプリ"),T("で"),T("十分","じゅうぶん"),T("通じる","つうじる"),T("。")],
+          [T("先日","せんじつ"),T("、"),T("工場","こうじょう"),T("の"),T("安全講習","あんぜんこうしゅう","n1d_koushuu"),T("で"),T("、"),T("試しに","ためしに"),T("アプリ"),T("に"),T("通訳","つうやく"),T("を"),T("させて みた"),T("。"),T("ところが、"),T("「"),T("ヒヤリハット"),T("」"),T("と"),T("いう"),T("言葉","ことば"),T("が"),T("「"),T("冷たい","つめたい"),T("帽子","ぼうし"),T("」"),T("の"),T("ような"),T("意味","いみ"),T("に"),T("訳され","やくされ"),T("、"),T("台湾","たいわん"),T("の"),T("技術者たち","ぎじゅつしゃたち"),T("は"),T("首を かしげて","くびを かしげて","n1d_kubiwokashigeru"),T("しまった"),T("。"),T("事故","じこ"),T("に"),T("なりかけた"),T("経験","けいけん"),T("を"),T("指す","さす"),T("、"),T("現場ならではの","げんばならではの"),T("言葉","ことば"),T("だ"),T("。"),T("こうした"),T("言葉","ことば"),T("の"),T("背景","はいけい","n1d_haikei"),T("まで"),T("は"),T("、"),T("最新","さいしん"),T("の"),T("機械","きかい"),T("と いえども","","","toiedomo"),T("正しく","ただしく"),T("理解できない","りかいできない"),T("こと"),T("が"),T("ある"),T("。")],
+          [T("命","いのち"),T("に"),T("関わる","かかわる","n1d_kakawaru"),T("説明","せつめい"),T("で"),T("は"),T("、"),T("一語","いちご"),T("たりとも","","","taritomo"),T("誤解","ごかい","n1d_gokai"),T("が"),T("あっては"),T("ならない"),T("。"),T("言葉","ことば"),T("を"),T("訳す","やくす"),T("だけ"),T("で"),T("なく"),T("、"),T("相手","あいて"),T("が"),T("本当に","ほんとうに"),T("理解した","りかいした"),T("か"),T("どう"),T("か"),T("を"),T("、"),T("表情","ひょうじょう","n1d_hyoujou"),T("を"),T("見ながら","みながら"),T("確かめる","たしかめる"),T("必要","ひつよう"),T("が"),T("ある"),T("。"),T("そうした"),T("役割","やくわり","n1d_yakuwari"),T("を"),T("果たせる","はたせる"),T("の"),T("は"),T("、"),T("今","いま"),T("の"),T("ところ"),T("、"),T("人間","にんげん"),T("を おいて ほかに ない","","","wooite"),T("と"),T("私","わたし"),T("は"),T("考えて いる","かんがえて いる"),T("。")],
+          [T("もっとも、"),T("機械","きかい"),T("を"),T("敵","てき"),T("と"),T("見なす","みなす","n1d_minasu"),T("つもり"),T("は"),T("ない"),T("。"),T("資料","しりょう"),T("の"),T("下訳","したやく","n1d_shitayaku"),T("や"),T("用語","ようご"),T("の"),T("確認","かくにん"),T("に"),T("は"),T("、"),T("私","わたし"),T("も"),T("毎日","まいにち"),T("アプリ"),T("を"),T("使って いる","つかって いる"),T("。"),T("機械","きかい"),T("に"),T("任せられる","まかせられる","n1d_makaseru"),T("こと"),T("は"),T("任せ","まかせ"),T("、"),T("人","ひと"),T("に"),T("しか"),T("できない"),T("こと"),T("に"),T("力","ちから"),T("を"),T("注ぐ","そそぐ"),T("。"),T("それ"),T("が"),T("、"),T("これから"),T("の"),T("通訳","つうやく"),T("の"),T("あり方","ありかた","n1d_arikata"),T("なのだろう"),T("。")]
+        ],
+        quiz:[
+          {q:"最近、筆者が よく 言われる 冗談は どんな ものか。",opts:["通訳の 仕事は 体力が 必要だ", "工場の 打ち合わせは 長すぎる", "翻訳アプリが あるから、通訳は いらなく なる"],ans:2,why_zh:"第一段：常被開玩笑說「已經有翻譯 App 了，口譯不就不需要了嗎」。",why_en:"The first paragraph: people joke that with translation apps, interpreters won't be needed."},
+          {q:"安全講習で アプリを 使った とき、何が 起きたか。",opts:["現場の 言葉が 正しく 訳されず、技術者たちが 理解できなかった", "アプリが 途中で 動かなく なった", "技術者たちが 筆者の 説明より よく わかった"],ans:0,why_zh:"第二段：「ヒヤリハット」被翻成像「冷帽子」的意思，台灣技術人員一臉疑惑。",why_en:"The second paragraph: ヒヤリハット came out as something like 'cold hat', and the engineers were puzzled."},
+          {q:"筆者が「人間を おいて ほかに ない」と 考えて いる 役割は どれか。",opts:["単語の 意味を すばやく 調べる こと", "資料の 下訳を たくさん 作る こと", "相手が 本当に 理解したか、表情を 見て 確かめる こと"],ans:2,why_zh:"第三段：不只翻譯字句，還要看對方表情確認是否真的理解，能擔任這個角色的「除了人沒有別的」。",why_en:"The third paragraph: checking from people's faces that they really understood is a role only a human can play for now."},
+          {q:"機械翻訳に ついて、筆者の 考えに 最も 近い ものは どれか。",opts:["通訳の 敵なので、なるべく 使わない ほうが いい", "任せられる ことは 機械に 任せ、人に しか できない ことに 力を 注ぐ", "いずれ 人間の 通訳は 必要なく なる"],ans:1,why_zh:"最後一段：她並不把機器當敵人，交給機器能做的，自己專注在只有人能做的事。",why_en:"The last paragraph: she doesn't see machines as the enemy; let them do what they can, and focus on what only people can do."}
+        ]
+      },
+      {
+        id:"n1e", level:"n1", img:"assets/n1-5.webp", accent:"var(--ink)", accentT:"var(--surface2)",
+        titleJp:"父の 来日", t_zh:"父親來日本", t_en:"My Father's Visit",
+        theme_zh:"熊本日常 · 家人", theme_en:"Kumamoto life · Family",
+        intro_zh:"來熊本第七年的秋天，很少出國的父親第一次來看琳。這篇學「到了〜才〜」「經過〜」「和〜相互作用」和「衷心〜」。",
+        intro_en:"In Lin's seventh autumn in Kumamoto, her father, who hardly ever travels, comes to visit for the first time. Learn に して, を 経て, と 相まって and て やまない.",
+        minutes:7, grammarIds:["nishite", "wohete", "toaimatte", "teyamanai"],
+        vocab:{
+          n1e_otozureru:{w:"訪れる",r:"おとずれる",pos:"動詞 verb",zh:"造訪；到來",en:"to visit",exJp:"毎年 多くの 人が この 町を 訪れる。",ex_zh:"每年很多人造訪這個小鎮。",ex_en:"Many people visit this town every year."},
+          n1e_itonamu:{w:"営む",r:"いとなむ",pos:"動詞 verb",zh:"經營",en:"to run (a business)",exJp:"祖父は 小さな 店を 営んで いた。",ex_zh:"祖父經營過一家小店。",ex_en:"My grandfather ran a small shop."},
+          n1e_hitosuji:{w:"一筋",r:"ひとすじ",pos:"名詞 noun",zh:"一心一意；專心於",en:"single-minded devotion",exJp:"彼は 三十年 野球一筋だ。",ex_zh:"他三十年來一心打棒球。",ex_en:"He's devoted himself to baseball for thirty years."},
+          n1e_hitoritabi:{w:"一人旅",r:"ひとりたび",pos:"名詞 noun",zh:"獨自旅行",en:"travelling alone",exJp:"初めての 一人旅で 京都へ 行った。",ex_zh:"第一次獨自旅行去了京都。",ex_en:"My first solo trip was to Kyoto."},
+          n1e_mukaeru:{w:"迎える",r:"むかえる",pos:"動詞 verb",zh:"迎接",en:"to welcome; to meet",exJp:"駅まで 友だちを 迎えに 行った。",ex_zh:"去車站接朋友。",ex_en:"I went to the station to meet my friend."},
+          n1e_kibou:{w:"希望",r:"きぼう",pos:"名詞 noun",zh:"希望；要求",en:"wish; request",exJp:"お客様の 希望を 聞く。",ex_zh:"聽取客人的需求。",ex_en:"We listen to what the customer would like."},
+          n1e_koushou:{w:"交渉",r:"こうしょう",pos:"名詞 noun",zh:"交涉",en:"negotiation",exJp:"値段の 交渉を した。",ex_zh:"進行了價格的交涉。",ex_en:"We negotiated the price."},
+          n1e_yuuhi:{w:"夕日",r:"ゆうひ",pos:"名詞 noun",zh:"夕陽",en:"setting sun",exJp:"海に 沈む 夕日が きれいだ。",ex_zh:"沉入海中的夕陽很美。",ex_en:"The sun setting over the sea is beautiful."},
+          n1e_hantai:{w:"反対",r:"はんたい",pos:"名詞 noun",zh:"反對",en:"opposition",exJp:"両親は 私の 留学に 反対した。",ex_zh:"父母反對我去留學。",ex_en:"My parents were against me studying abroad."},
+          n1e_potsurito:{w:"ぽつりと",r:"ぽつりと",pos:"副詞 adverb",zh:"低聲地、冷不防地（說一句）",en:"quietly (say a few words)",exJp:"祖母が ぽつりと 「寂しいね」と 言った。",ex_zh:"奶奶低聲說了句「好寂寞喔」。",ex_en:"Grandma said quietly, 'It's lonely, isn't it?'"},
+          n1e_bukiyou:{w:"不器用",r:"ぶきよう",pos:"な形容詞 na-adjective",zh:"笨拙；不善表達",en:"clumsy; awkward",exJp:"父は 不器用だが、優しい 人だ。",ex_zh:"爸爸雖然不善表達，卻是個溫柔的人。",ex_en:"Dad is awkward, but he's a kind man."},
+          n1e_yuuyake:{w:"夕焼け",r:"ゆうやけ",pos:"名詞 noun",zh:"晚霞",en:"sunset glow",exJp:"空が 夕焼けで 赤く なった。",ex_zh:"天空被晚霞染紅了。",ex_en:"The sky turned red in the sunset."},
+          n1e_munenishimiru:{w:"胸に しみる",r:"むねに しみる",pos:"動詞 verb",zh:"打動人心；深深觸動",en:"to touch one's heart",exJp:"母の 言葉が 胸に しみた。",ex_zh:"媽媽的話深深打動了我。",ex_en:"My mother's words went straight to my heart."},
+          n1e_hokori:{w:"誇り",r:"ほこり",pos:"名詞 noun",zh:"驕傲；自豪",en:"pride",exJp:"自分の 仕事に 誇りを 持つ。",ex_zh:"對自己的工作感到自豪。",ex_en:"I take pride in my work."},
+          n1e_mimamoru:{w:"見守る",r:"みまもる",pos:"動詞 verb",zh:"守護；關注著",en:"to watch over",exJp:"家族が いつも 見守って くれる。",ex_zh:"家人總是在背後守護著我。",ex_en:"My family is always watching over me."}
+        },
+        paragraphs:[
+          [T("熊本","くまもと"),T("に"),T("来て","きて"),T("七年目","ななねんめ"),T("の"),T("秋","あき"),T("、"),T("父","ちち"),T("が"),T("初めて","はじめて"),T("熊本","くまもと"),T("を"),T("訪れた","おとずれた","n1e_otozureru"),T("。"),T("台湾","たいわん"),T("で"),T("長年","ながねん"),T("小さな","ちいさな"),T("工場","こうじょう"),T("を"),T("営んで きた","いとなんで きた","n1e_itonamu"),T("父","ちち"),T("は"),T("、"),T("仕事一筋","しごとひとすじ","n1e_hitosuji"),T("の"),T("人","ひと"),T("で"),T("、"),T("海外","かいがい"),T("に"),T("出た","でた"),T("こと"),T("は"),T("数える","かぞえる"),T("ほど"),T("しか"),T("ない"),T("。"),T("六十八歳","ろくじゅうはっさい"),T("に して","","","nishite"),T("初めて","はじめて"),T("の"),T("一人旅","ひとりたび","n1e_hitoritabi"),T("だった"),T("。")],
+          [T("空港","くうこう"),T("へ"),T("迎え","むかえ","n1e_mukaeru"),T("に"),T("行く","いく"),T("と"),T("、"),T("父","ちち"),T("は"),T("少し","すこし"),T("緊張した","きんちょうした"),T("顔","かお"),T("で"),T("「"),T("こっち"),T("は"),T("寒いな","さむいな"),T("」"),T("と"),T("だけ"),T("言った","いった"),T("。"),T("阿蘇","あそ"),T("の"),T("草原","そうげん"),T("や"),T("熊本城","くまもとじょう"),T("を"),T("案内する","あんないする"),T("間","あいだ"),T("も"),T("、"),T("父","ちち"),T("は"),T("ほとんど"),T("何も","なにも"),T("言わず","いわず"),T("、"),T("ただ"),T("写真","しゃしん"),T("を"),T("撮って いた","とって いた"),T("。"),T("楽しんで いる","たのしんで いる"),T("の"),T("か"),T("どう"),T("か"),T("、"),T("私","わたし"),T("に"),T("は"),T("わからなかった"),T("。")],
+          [T("三日目","みっかめ"),T("、"),T("父","ちち"),T("の"),T("希望","きぼう","n1e_kibou"),T("で"),T("、"),T("私","わたし"),T("が"),T("通訳","つうやく"),T("を"),T("して いる"),T("菊陽","きくよう"),T("の"),T("工場","こうじょう"),T("を"),T("外","そと"),T("から"),T("見","み"),T("に"),T("行った","いった"),T("。"),T("台湾","たいわん"),T("の"),T("会社","かいしゃ"),T("が"),T("何年","なんねん"),T("も"),T("の"),T("交渉","こうしょう","n1e_koushou"),T("を 経て","を へて","","wohete"),T("建てた","たてた"),T("工場","こうじょう"),T("だ"),T("。"),T("夕日","ゆうひ","n1e_yuuhi"),T("の"),T("中","なか"),T("に"),T("並ぶ","ならぶ"),T("建物","たてもの"),T("を"),T("見ながら","みながら"),T("、"),T("父","ちち"),T("は"),T("「"),T("お前","おまえ"),T("が"),T("日本","にほん"),T("へ"),T("行く","いく"),T("と"),T("言った","いった"),T("とき"),T("、"),T("本当","ほんとう"),T("は"),T("反対だったんだ","はんたいだったんだ","n1e_hantai"),T("」"),T("と"),T("ぽつりと","","n1e_potsurito"),T("言った","いった"),T("。")],
+          [T("父","ちち"),T("の"),T("不器用な","ぶきような","n1e_bukiyou"),T("言葉","ことば"),T("が"),T("、"),T("夕焼け","ゆうやけ","n1e_yuuyake"),T("の"),T("美しさ","うつくしさ"),T("と 相まって","と あいまって","","toaimatte"),T("、"),T("胸に しみた","むねに しみた","n1e_munenishimiru"),T("。"),T("最後","さいご"),T("の"),T("夜","よる"),T("、"),T("父","ちち"),T("は"),T("「"),T("お前","おまえ"),T("の"),T("仕事","しごと"),T("を"),T("誇り","ほこり","n1e_hokori"),T("に"),T("思う","おもう"),T("」"),T("と"),T("だけ"),T("言って","いって"),T("、"),T("台湾","たいわん"),T("へ"),T("帰って いった","かえって いった"),T("。"),T("二つ","ふたつ"),T("の"),T("国","くに"),T("を"),T("つなぐ"),T("この"),T("仕事","しごと"),T("を"),T("、"),T("父","ちち"),T("が"),T("いつまでも"),T("元気","げんき"),T("で"),T("見守って くれる","みまもって くれる","n1e_mimamoru"),T("こと"),T("を"),T("、"),T("私","わたし"),T("は"),T("願って やまない","ねがって やまない","","teyamanai"),T("。")]
+        ],
+        quiz:[
+          {q:"筆者の 父は どんな 人か。",opts:["海外旅行が 好きで、よく 日本に 来る 人", "日本で 働いた ことの ある 人", "長年 工場を 営み、仕事ばかり して きた 人"],ans:2,why_zh:"第一段：父親在台灣經營小工廠多年，是「仕事一筋」的人，幾乎沒出過國。",why_en:"The first paragraph: he has run a small factory for years, lives for his work and has hardly ever been abroad."},
+          {q:"熊本を 案内して いる 間、父は どう して いたか。",opts:["寒いと 何度も 文句を 言って いた", "ほとんど 話さず、写真を 撮って いた", "熊本城の 歴史を 筆者に 説明して いた"],ans:1,why_zh:"第二段：帶他去阿蘇和熊本城時，父親幾乎什麼都沒說，只是一直拍照。",why_en:"The second paragraph: while she showed him around, he barely said a word and just took photos."},
+          {q:"工場の 前で、父は 何を 打ち明けたか。",opts:["筆者が 日本へ 行く ことに、本当は 反対だった", "工場の 中を 見学したかった", "そろそろ 台湾に 帰って きて ほしい"],ans:0,why_zh:"第三段：父親說「你說要去日本的時候，其實我是反對的」。",why_en:"The third paragraph: he admitted he had really been against her going to Japan."},
+          {q:"最後の 段落で、筆者が 願って いる ことは 何か。",opts:["父が 元気で、自分の 仕事を 見守って くれる こと", "父が 熊本で 一緒に 暮らす こと", "父が また 一人旅を する こと"],ans:0,why_zh:"最後一段：她衷心希望父親一直健康，在旁守護著她這份連接兩個國家的工作。",why_en:"The last paragraph: she sincerely hopes her father stays well and keeps watching over her work linking the two countries."}
         ]
       },
       {
@@ -2327,7 +2505,7 @@
       "三月":"さんがつ","五月":"ごがつ","二つ":"ふたつ","旅行先":"りょこうさき","一冊":"いっさつ","二冊":"にさつ","三冊":"さんさつ","何冊":"なんさつ","出ました":"でました","一匹":"いっぴき","二匹":"にひき","三匹":"さんびき",
       "市電":"しでん","教室":"きょうしつ","星":"ほし","服":"ふく","一枚":"いちまい","二枚":"にまい","三枚":"さんまい","何枚":"なんまい","歯":"は","水":"みず","犬":"いぬ","紙":"かみ","花":"はな","質問":"しつもん",
       "雪":"ゆき","果物":"くだもの","黒":"くろ","赤":"あか","大人":"おとな","泳いで":"およいで","話します":"はなします","話して":"はなして","起きます":"おきます","笑って":"わらって","食べて":"たべて","食べ":"たべ","土曜日":"どようび","友だち":"ともだち","三人":"さんにん","魚":"さかな","一時":"いちじ","下が":"さが","中国":"ちゅうごく","事故":"じこ","井戸":"いど","今月":"こんげつ","今朝":"けさ","休業":"きゅうぎょう","似":"に","住所":"じゅうしょ","余儀":"よぎ","例":"れい","信じ":"しんじ","値段":"ねだん","免許":"めんきょ","全国":"ぜんこく","公演":"こうえん","出か":"でか","出し":"だし","出れ":"でれ","列":"れつ","努力":"どりょく","務め":"つとめ","勤め":"つとめ","医学":"いがく","半分":"はんぶん","危険":"きけん","原因":"げんいん","叱":"しか","司会":"しかい","合":"あ","向け":"むけ","呼ば":"よば","土産":"みやげ","温泉地":"おんせんち","観光地":"かんこうち","壊れ":"こわれ","変わ":"かわ","変更":"へんこう","夜中":"よなか","天候":"てんこう","失っ":"うしなっ","安心":"あんしん","実家":"じっか","客":"きゃく","家賃":"やちん","宿":"やど","対策":"たいさく","小説":"しょうせつ","少な":"すくな","工事":"こうじ","市":"し","強":"つよ","忙し":"いそがし","性":"しょう","愛情":"あいじょう","感じ":"かんじ","態度":"たいど","成功":"せいこう","成績":"せいせき","戸惑":"とまど","持":"も","探し":"さがし","支え":"ささえ","教師":"きょうし","文化":"ぶんか","文句":"もんく","作り方":"つくりかた","時計":"とけい","本当":"ほんとう","本文":"ほんぶん","案":"あん","次第":"しだい","歌手":"かしゅ","歴史":"れきし","毎月":"まいつき","決め":"きめ","海外":"かいがい","涙":"なみだ","深":"ふか","大学生":"だいがくせい","田舎":"いなか","登録":"とうろく","皮切り":"かわきり","皿":"さら","相次":"あいつ","着き":"つき","知":"し","示":"しめ","社長":"しゃちょう","神様":"かみさま","禁じ":"きんじ","移り":"うつり","立ち":"たち","筆者":"ひっしゃ","答え":"こたえ","米":"こめ","結果":"けっか","翻訳":"ほんやく","自由":"じゆう","良":"よ","被災地":"ひさいち","計画":"けいかく","調査":"ちょうさ","財布":"さいふ","車":"くるま","農業":"のうぎょう","込":"こ","連休":"れんきゅう","進学先":"しんがくさき","閉め":"しめ","開か":"ひらか","開け":"あけ","駅":"えき","高速":"こうそく","鳴":"な","駅前":"えきまえ","間に合":"まにあ","前向き":"まえむき",
-      "丁寧":"ていねい","会議中":"かいぎちゅう","匹":"ひき","枚":"まい","二時間":"にじかん","三時間":"さんじかん","五時間":"ごじかん","二キロ":"にキロ","十時":"じゅうじ","十ページ":"じゅうページ","十年":"じゅうねん","入りたく":"はいりたく","入り方":"はいりかた","運動会":"うんどうかい","言い方":"いいかた","進め方":"すすめかた","得ない":"えない","得なかった":"えなかった","役に":"やくに","回復":"かいふく","外国語":"がいこくご","流れて":"ながれて","人口":"じんこう","学ぶ":"まなぶ","学べる":"まなべる","景気":"けいき","留守":"るす","泣かず":"なかず","注意":"ちゅうい","消えて":"きえて","謝る":"あやまる","違いない":"ちがいない","大事":"だいじ","今夜":"こんや","分けて":"わけて","季節":"きせつ","応じて":"おうじて","彼女":"かのじょ","彼":"かれ","伝えて":"つたえて","何年":"なんねん","兄弟":"きょうだい","冬":"ふゆ","出にくく":"でにくく","切って":"きって","刈った":"かった","北":"きた","台所":"だいどころ","困った":"こまった","増える":"ふえる","夫":"おっと","完全":"かんぜん","就職":"しゅうしょく","後悔":"こうかい","悪く":"わるく","手伝った":"てつだった","枯れて":"かれて","橋":"はし","港":"みなと","焼かない":"やかない","焼きました":"やきました","狭く":"せまく","祖父":"そふ","立たなかった":"たたなかった","緊張":"きんちょう","育てて":"そだてて","苦労":"くろう","誘いました":"さそいました","起きた":"おきた","隣":"となり","面接":"めんせつ"};
+      "丁寧":"ていねい","会議中":"かいぎちゅう","匹":"ひき","枚":"まい","二時間":"にじかん","三時間":"さんじかん","五時間":"ごじかん","二キロ":"にキロ","十時":"じゅうじ","十ページ":"じゅうページ","十年":"じゅうねん","入りたく":"はいりたく","入り方":"はいりかた","運動会":"うんどうかい","言い方":"いいかた","進め方":"すすめかた","得ない":"えない","得なかった":"えなかった","役に":"やくに","回復":"かいふく","外国語":"がいこくご","流れて":"ながれて","人口":"じんこう","学ぶ":"まなぶ","学べる":"まなべる","景気":"けいき","留守":"るす","泣かず":"なかず","注意":"ちゅうい","消えて":"きえて","謝る":"あやまる","違いない":"ちがいない","大事":"だいじ","今夜":"こんや","分けて":"わけて","季節":"きせつ","応じて":"おうじて","彼女":"かのじょ","彼":"かれ","伝えて":"つたえて","何年":"なんねん","兄弟":"きょうだい","冬":"ふゆ","出にくく":"でにくく","切って":"きって","刈った":"かった","北":"きた","台所":"だいどころ","困った":"こまった","増える":"ふえる","夫":"おっと","完全":"かんぜん","就職":"しゅうしょく","後悔":"こうかい","悪く":"わるく","手伝った":"てつだった","枯れて":"かれて","橋":"はし","港":"みなと","焼かない":"やかない","焼きました":"やきました","狭く":"せまく","祖父":"そふ","立たなかった":"たたなかった","緊張":"きんちょう","育てて":"そだてて","苦労":"くろう","誘いました":"さそいました","起きた":"おきた","隣":"となり","面接":"めんせつ","一円":"いちえん","三年":"さんねん","上達":"じょうたつ","不便":"ふべん","両親":"りょうしん","試合中":"しあいちゅう","事件":"じけん","京都":"きょうと","代表":"だいひょう","信号":"しんごう","全員":"ぜんいん","出す":"だす","三十年":"さんじゅうねん","野球":"やきゅう","動かなく":"うごかなく","感動的":"かんどうてき","三回目":"さんかいめ","台北":"たいぺい","君":"きみ","吸う":"すう","問題":"もんだい","営み":"いとなみ","営んで":"いとなんで","嘘":"うそ","四十歳":"よんじゅっさい","基づ":"もとづ","完成":"かんせい","実際":"じっさい","寂しい":"さびしい","寺":"てら","専門家":"せんもんか","愛する":"あいする","成長":"せいちょう","運転手":"うんてんしゅ","打ち明け":"うちあけ","抜けない":"ぬけない","担当":"たんとう","招く":"まねく","映像":"えいぞう","時代":"じだい","最も":"もっとも","期待":"きたい","来日":"らいにち","果たした":"はたした","段落":"だんらく","祖父母":"そふぼ","決まった":"きまった","沈む":"しずむ","渡った":"わたった","無駄":"むだ","理由":"りゆう","理解":"りかい","用意":"ようい","皆様":"みなさま","目覚まし":"めざまし","直す":"なおす","相まって":"あいまって","短く":"みじかく","社員":"しゃいん","祈る":"いのる","禁止":"きんし","科学":"かがく","空気":"くうき","立てる":"たてる","経て":"へて","給料":"きゅうりょう","育った":"そだった","胸":"むね","見学":"けんがく","見守":"みまも","規則":"きそく","誰":"だれ","謝った":"あやまった","賛成":"さんせい","起こした":"おこした","越した":"こした","返事":"へんじ","避け":"さけ","集まった":"あつまった","お願":"おねが","願":"ねが","首":"くび","香港":"ほんこん","好天気":"こうてんき","現場":"げんば","教が":"きょうが","話さ":"はなさ","話し":"はなし"};
     /* single kanji verb / adjective stems, used only when a kanji is followed by hiragana (書きやすい, 降ったら, 楽しかった…).
        Kanji with more than one common reading (着, 出, 入, 空, 行く/行う…) stay out of this table and get full-word entries above. */
     var FURI_STEM = {"行":"い","思":"おも","飲":"の","書":"か","食":"た","帰":"かえ","降":"ふ","寝":"ね","使":"つか","聞":"き","待":"ま","読":"よ","話":"はな","終":"お","始":"はじ","覚":"おぼ",
@@ -2614,7 +2792,7 @@
     }
     /* 分かち書き: a space between phrases, the way N5 readers and the JLPT write beginner texts.
        Particles, です and punctuation attach to the word before them. */
-    var ATTACH = {"は":1,"が":1,"を":1,"に":1,"へ":1,"で":1,"と":1,"も":1,"の":1,"には":1,"から、":1,"で、":1,"に、":1,"じゃ":1,"か":1,"や":1,"でした":1,"だけ":1,"しか":1,"だ":1,"だった":1,"だが":1,"に とって":1,"ものの":1,"なら":1,"では":1,"だろう":1,"に よる":1,"そうだ":1,"なのだ":1,"に ついて":1,"ように":1,"に かけて":1,"と ともに":1,"の ように":1,"の ような":1,"を きっかけに":1,"に 限らず":1,"に 応じて":1,"なのだろう":1,"ですね":1,"なのだから":1,"を 通して":1,"と しても":1,"のですから":1,"に わたって":1,"に 違いない":1,"でも":1,"ばかり":1,"より":1,"から":1,"まで":1,"よ":1,"ね":1,"ぐらい":1,"ので":1,"さんは":1,"です":1,"だよ":1,"よ」":1,"」":1,"までに":1,"として":1,"に 比べて":1,"に つれて":1,"を 皮切りに":1,"とあって":1,"を 余儀なくされた":1,"いかんで":1,"に ほかならない":1,"ともなると":1,"ならではの":1,"を 禁じ得ません":1,"とはいえ":1};
+    var ATTACH = {"は":1,"が":1,"を":1,"に":1,"へ":1,"で":1,"と":1,"も":1,"の":1,"には":1,"から、":1,"で、":1,"に、":1,"じゃ":1,"か":1,"や":1,"でした":1,"だけ":1,"しか":1,"だ":1,"だった":1,"だが":1,"に とって":1,"ものの":1,"なら":1,"では":1,"だろう":1,"に よる":1,"そうだ":1,"なのだ":1,"に ついて":1,"ように":1,"に かけて":1,"と ともに":1,"の ように":1,"の ような":1,"を きっかけに":1,"に 限らず":1,"に 応じて":1,"なのだろう":1,"ですね":1,"なのだから":1,"を 通して":1,"と しても":1,"のですから":1,"に わたって":1,"に 違いない":1,"でも":1,"ばかり":1,"より":1,"から":1,"まで":1,"よ":1,"ね":1,"ぐらい":1,"ので":1,"さんは":1,"です":1,"だよ":1,"よ」":1,"」":1,"までに":1,"として":1,"に 比べて":1,"に つれて":1,"を 皮切りに":1,"とあって":1,"を 余儀なくされた":1,"いかんで":1,"に ほかならない":1,"ともなると":1,"ならではの":1,"を 禁じ得ません":1,"とはいえ":1,"にもかかわらず":1,"からといって":1,"に 基づいて":1,"を はじめ":1,"に したがって":1,"に 越した ことは ない":1,"なら いざしらず":1,"と いえども":1,"たりとも":1,"を おいて ほかに ない":1,"に して":1,"を 経て":1,"と 相まって":1};
     function spaceBefore(prev, t){
       if(ATTACH[t.s]) return false;
       if(/^[、。」「]/.test(t.s)) return false;
@@ -3176,10 +3354,17 @@
     });
 
     /* Exam-style review: no word or grammar help, a time limit, answers shown only after handing in */
-    var mkLevel = null, mkSet = null, mkAns = {}, mkState = "ready", mkEnd = 0, mkTimer = null, mkFuri = false;
+    var mkLevel = null, mkSet = null, mkAns = {}, mkState = "ready", mkEnd = 0, mkTimer = null, mkFuri = false, mkWasAuto = false;
+    // Saved results, oldest first: {t: time, lv: level id, sc: correct, n: questions, auto: 1 when time ran out}
+    var MK_MAX = 60, mkHist = load("drw_mock", []);
+    if(!Array.isArray(mkHist)) mkHist = [];
+    mkHist = mkHist.filter(function(r){ return r && typeof r.lv === "string" && r.n > 0 && r.sc >= 0 && r.sc <= r.n && isFinite(r.t); });
+    function mkHistFor(lid){ return mkHist.filter(function(r){ return r.lv === lid; }); }
+    function mkPct(r){ return Math.round(r.sc / r.n * 100); }
+    function mkWhen(t){ var d = new Date(t), m = d.getMinutes(); return (d.getMonth() + 1) + "/" + d.getDate() + " " + d.getHours() + ":" + (m < 10 ? "0" : "") + m; }
     function mkBuild(lid){
       mkLevel = lid; mkSet = shuf(levelArticles(lid)).slice(0, 2).map(function(a){ return a.id; });
-      mkAns = {}; mkState = "ready"; mkEnd = 0; mkStop();
+      mkAns = {}; mkState = "ready"; mkEnd = 0; mkWasAuto = false; mkStop();
     }
     function mkStop(){ if(mkTimer){ clearInterval(mkTimer); mkTimer = null; } }
     function mkMinutes(){ return mkSet.reduce(function(n, id){ return n + artById(id).minutes; }, 0); }
@@ -3189,10 +3374,31 @@
       return left ? s.mkLeft.replace("{t}", Math.floor(left / 60) + ":" + (left % 60 < 10 ? "0" : "") + left % 60) : s.mkOver;
     }
     function mkTick(){
-      var c = document.getElementById("mk-clock"); if(!c){ return; }
+      if(mkState !== "run"){ mkStop(); return; }
+      // the clock keeps running when the learner leaves this page, so time is checked before the page is
+      if(Date.now() >= mkEnd){ mkHandIn(true); return; }
+      var c = document.getElementById("mk-clock"); if(!c) return;
       var txt = mkClockText();
-      if(c.textContent !== txt){ c.textContent = txt; c.classList.toggle("over", Date.now() >= mkEnd); }
-      if(Date.now() >= mkEnd) mkStop();
+      if(c.textContent !== txt) c.textContent = txt;
+    }
+    function mkHandIn(auto){
+      if(mkState !== "run") return;
+      mkStop(); mkState = "done"; mkWasAuto = !!auto;
+      var qs = mkQs(), sc = 0;
+      qs.forEach(function(x){ var ch = mkAns[x.a + "-" + x.i]; if(ch !== undefined){ logAct("a"); if(ch === x.q.ans){ logAct("c"); sc++; } } });
+      mkHist.push({t:Date.now(), lv:mkLevel, sc:sc, n:qs.length, auto:auto ? 1 : 0});
+      if(mkHist.length > MK_MAX) mkHist = mkHist.slice(-MK_MAX);
+      save("drw_mock", mkHist);
+      if(view === "stats") renderStats();
+      if(view !== "mock") return;
+      renderMock(); var r = document.getElementById("mk-result"); if(r){ r.scrollIntoView({block:"center"}); try{ r.focus({preventScroll:true}); }catch(err){} }
+    }
+    function mkHistHtml(lid){
+      var s = S(), rs = mkHistFor(lid).slice(-5).reverse();
+      if(!rs.length) return "";
+      var h = '<div class="mk-hist"><h3 class="maru">' + esc(s.mkHist) + "</h3><ul>";
+      rs.forEach(function(r){ h += "<li><span>" + esc(mkWhen(r.t)) + (r.auto ? ' <em>' + esc(s.mkAutoTag) + "</em>" : "") + "</span><b>" + r.sc + " / " + r.n + "</b><small>" + mkPct(r) + "%</small></li>"; });
+      return h + '</ul><p class="sub">' + esc(s.mkHistMore) + "</p></div>";
     }
     function plainPara(p){
       var out = "";
@@ -3207,7 +3413,7 @@
       h += '<div class="reader-head"><p>' + esc(s.mkSub) + "</p></div>" + pracChips("data-mkl", mkLevel);
       if(mkState === "ready"){
         h += '<section class="panel"><p class="mk-info">' + esc(s.mkInfo.replace("{a}", mkSet.length).replace("{q}", qs.length).replace("{m}", mkMinutes())) + "</p>";
-        h += '<button class="nextbtn" id="mk-start">' + esc(s.mkStart) + "</button></section>";
+        h += '<button class="nextbtn" id="mk-start">' + esc(s.mkStart) + "</button>" + mkHistHtml(mkLevel) + "</section>";
         document.getElementById("view-mock").innerHTML = h; return;
       }
       if(mkState === "run") h += '<div class="mk-bar"><span id="mk-clock" role="timer" class="' + (Date.now() >= mkEnd ? "over" : "") + '">' + esc(mkClockText()) + '</span><button type="button" class="dr-link" id="mk-furi" aria-pressed="' + mkFuri + '">' + esc(s.mkFuri) + "</button></div>";
@@ -3242,7 +3448,7 @@
         h += '<p class="mk-left" id="mk-left" aria-live="polite">' + esc(left ? s.mkUnanswered.replace("{n}", left) : s.mkAllAnswered) + '</p><button class="nextbtn" id="mk-submit">' + esc(s.mkSubmit) + "</button>";
       } else {
         var sc = qs.filter(function(x){ return mkAns[x.a + "-" + x.i] === x.q.ans; }).length;
-        h += '<div class="quiz-result show" id="mk-result" tabindex="-1"><span class="score">' + sc + " / " + qs.length + "</span>" + esc(sc * 10 >= qs.length * 6 ? s.mkPass : s.mkLow) + "</div>";
+        h += '<div class="quiz-result show" id="mk-result" tabindex="-1"><span class="score">' + sc + " / " + qs.length + "</span>" + (mkWasAuto ? esc(s.mkAuto) + " " : "") + esc(sc * 10 >= qs.length * 6 ? s.mkPass : s.mkLow) + "</div>";
         h += '<button class="nextbtn" id="mk-again">' + esc(s.mkAgain) + "</button>";
       }
       document.getElementById("view-mock").innerHTML = h;
@@ -3267,11 +3473,7 @@
         renderMock(); var p = document.querySelector("#view-mock .mk-part"); if(p) p.scrollIntoView({block:"start"}); return;
       }
       if(e.target.closest("#mk-furi")){ mkFuri = !mkFuri; renderMock(); return; }
-      if(e.target.closest("#mk-submit")){
-        mkStop(); mkState = "done";
-        mkQs().forEach(function(x){ var ch = mkAns[x.a + "-" + x.i]; if(ch !== undefined){ logAct("a"); if(ch === x.q.ans) logAct("c"); } });
-        renderMock(); var r = document.getElementById("mk-result"); if(r){ r.scrollIntoView({block:"center"}); try{ r.focus({preventScroll:true}); }catch(err){} } return;
-      }
+      if(e.target.closest("#mk-submit")){ mkHandIn(false); return; }
       if(e.target.closest("#mk-again")){ mkBuild(mkLevel); renderMock(); window.scrollTo(0, 0); return; }
       var oa = e.target.closest("[data-open-a]"); if(oa) openArticle(oa.getAttribute("data-open-a"));
     });
@@ -3320,9 +3522,28 @@
         h += "<small>" + esc(la ? s.stLvAcc.replace("{p}", Math.round(lo / la * 100)).replace("{n}", la) : s.stLvNoQ) + "</small></div>";
       });
       h += "</section>";
+
+      h += '<section class="panel"><h3 class="maru">' + esc(s.stMock) + "</h3>";
+      var mkLvs = grLevels().filter(function(lv){ return mkHistFor(lv.id).length; });
+      if(!mkLvs.length) h += '<p class="sub">' + esc(s.stMockNone) + '</p><div class="dr-links"><button type="button" class="dr-link" id="st-mock">' + esc(s.stMockGo) + "</button></div>";
+      else {
+        h += '<p class="sub">' + esc(s.stMockSub) + "</p>";
+        mkLvs.forEach(function(lv){
+          var rs = mkHistFor(lv.id), last = rs[rs.length - 1], best = rs.reduce(function(b, r){ return mkPct(r) > mkPct(b) ? r : b; }, rs[0]);
+          h += '<div class="lvp" style="--c:' + LINE_COLOR[lv.id] + '"><div class="lvp-h"><b>' + esc(levelName(lv)) + "</b><span>" + esc(s.stMockLv.replace("{n}", rs.length).replace("{l}", mkPct(last) + "%").replace("{b}", mkPct(best) + "%")) + "</span></div>";
+          h += '<div class="mk-trend" role="list">';
+          rs.slice(-12).forEach(function(r){
+            var tip = s.stMockBar.replace("{d}", mkWhen(r.t)).replace("{s}", r.n).replace("{c}", r.sc);
+            h += '<i role="listitem" class="' + (r.sc * 10 >= r.n * 6 ? "ok" : "") + '" style="height:' + Math.max(6, mkPct(r)) + '%" title="' + esc(tip) + '"><span class="sr">' + esc(tip) + "</span></i>";
+          });
+          h += "</div></div>";
+        });
+      }
+      h += "</section>";
       if(!done && !ans && !wordbook.length) h += '<button class="nextbtn" id="st-go">' + esc(s.stGo) + "</button>";
       document.getElementById("view-stats").innerHTML = h;
       var go = document.getElementById("st-go"); if(go) go.addEventListener("click", function(){ openArticle(ARTICLES[0].id); });
+      var gm = document.getElementById("st-mock"); if(gm) gm.addEventListener("click", function(){ openMock(); });
     }
 
     /* ---------- Read aloud and listening mode ---------- */

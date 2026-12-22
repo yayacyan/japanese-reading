@@ -11,6 +11,7 @@
 | `grammar_n3.py`、`n3.py` | `gen3.py` | `out3.json` |
 | `grammar_n2.py`、`n2.py` | `gen2.py` | `out2.json` |
 | `grammar_more.py`、`more.py`（N4 06–07、N3 05–06、N1 01–03） | `gen_more.py` | `out_more.json` |
+| `grammar_more2.py`、`more2.py`（N2 05–06、N1 03–04） | `gen_more2.py` | `out_more2.json` |
 
 N5 01–03 是早期直接寫在 `index.html` 裡的，沒有原稿。
 
