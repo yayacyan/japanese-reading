@@ -12,8 +12,11 @@
 | `grammar_n2.py`、`n2.py` | `gen2.py` | `out2.json` |
 | `grammar_more.py`、`more.py`（N4 06–07、N3 05–06、N1 01–03） | `gen_more.py` | `out_more.json` |
 | `grammar_more2.py`、`more2.py`（N2 05–06、N1 03–04） | `gen_more2.py` | `out_more2.json` |
+| `grammar_sp.py`、`special.py`（特別篇 01–03：半導體現場） | `gen_sp.py` | `out_sp.json` |
 
 N5 01–03 是早期直接寫在 `index.html` 裡的，沒有原稿。
+
+特別篇（級別 `sp`）接在 N1 後面。文章加了 `glossary:true`，閱讀頁會多一張「本篇用語表」，把每個單字的日文、讀音、中文、英文並排列出，所以這三篇的 `zh`、`en` 要寫業界實際用的說法。`gen_sp.py` 另外會檢查每個含漢字的詞都有讀音。
 
 ## 寫法
 

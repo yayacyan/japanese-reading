@@ -1,0 +1,58 @@
+from grammar import G
+
+# Grammar for the special edition (特別篇) in special.py: Japanese heard on a semiconductor plant floor.
+# Rules, procedures and safety warnings, the way they are said in a factory.
+
+GRAMMAR_SP = {
+    # ---------------- 01 クリーンルームの 入り口で ----------------
+    "kotoninatteiru": G("〜ことに なって いる", "規定要〜；按規定〜", "Is the rule",
+        "「動詞辭書形／ない形＋ことに なって いる」表示公司、學校或社會已經定好的規則、慣例，不是說話人自己決定的：この 部屋では 靴を 脱ぐ ことに なって いる＝這個房間規定要脫鞋。和「〜ことに なりました（決定了〜）」不同，這個說的是一直存在的規定。",
+        "Dictionary or ない-form + ことに なって いる describes a rule or custom already set by a company, school or society, not something the speaker decided: この 部屋では 靴を 脱ぐ ことに なって いる = 'the rule is that you take your shoes off in this room'. Unlike 〜ことに なりました ('it was decided'), it describes a rule that is already in place.",
+        "工場では、毎朝 八時に 朝礼を する ことに なって いる。", "工廠規定每天早上八點開朝會。", "At the plant, there's a morning meeting at eight every day."),
+    "nisakidatte": G("〜に 先立って", "在〜之前（先）", "Before; prior to",
+        "「名詞／動詞辭書形＋に 先立って」表示在某件正式的事開始之前，先做好準備的動作：工事に 先立って、説明会が 開かれた＝在施工之前先開了說明會。比「〜前に」正式，常用在公告、新聞和工作場合。",
+        "Noun or dictionary form + に 先立って means doing something first, ahead of a formal event: 工事に 先立って、説明会が 開かれた = 'a briefing was held before the construction started'. It is more formal than 〜前に and is common in notices, news and at work.",
+        "新しい 装置の 導入に 先立って、操作の 研修が 行われた。", "在導入新機台之前，先辦了操作訓練。", "Operator training was held before the new tool was brought in."),
+    "kagiri": G("〜限り", "只要〜（就〜）", "As long as",
+        "「動詞普通形／名詞＋である＋限り」表示「只要這個狀態持續，後面的情況就一直成立」：ここに いる 限り、安全だ＝只要待在這裡就安全。前面也常接「ている」：働いて いる 限り＝只要還在工作。",
+        "Plain form + 限り means 'as long as this holds, so does what follows': ここに いる 限り、安全だ = 'as long as you stay here, you're safe'. It often follows a ている form: 働いて いる 限り = 'as long as I'm working'.",
+        "ルールを 守って いる 限り、事故は 起きない はずだ。", "只要遵守規則，應該就不會出事。", "As long as the rules are followed, there shouldn't be any accidents."),
+    "kanenai": G("〜かねない", "很可能會〜；說不定會〜", "Could well",
+        "「動詞ます形去掉ます＋かねない」表示有可能造成不好的結果，帶有擔心、警告的語氣：このままでは 事故に なりかねない＝再這樣下去很可能出事。只用在壞的結果，不能說「合格しかねない」。",
+        "Verb stem + かねない means something bad could well happen, with a note of worry or warning: このままでは 事故に なりかねない = 'at this rate it could end in an accident'. It is only used for bad outcomes.",
+        "寝不足で 運転すると、事故を 起こしかねない。", "睡眠不足開車，很可能會出車禍。", "Driving without enough sleep could well cause an accident."),
+    # ---------------- 02 ウェーハの 旅 ----------------
+    "shidai": G("〜次第", "一〜就馬上〜", "As soon as",
+        "「動詞ます形去掉ます，或「する」動詞的名詞＋次第」表示前面的事一完成，就馬上做後面的事：届き次第、連絡します＝一送到就馬上聯絡您。後面接說話人的行動或請求，不接過去式。常見於商務、工作場合。",
+        "Verb stem (or a する-noun) + 次第 means 'as soon as this happens, the next thing will be done': 届き次第、連絡します = 'I'll contact you as soon as it arrives'. What follows is an action or request, not a past event. It is common at work and in business.",
+        "結果が わかり次第、お知らせします。", "結果一出來，就馬上通知您。", "I'll let you know as soon as I have the results."),
+    "nisotte": G("〜に 沿って", "按照〜；沿著〜", "In line with; following",
+        "「名詞＋に 沿って」表示照著規則、計畫、方針去做，也可以指沿著河流、道路：手順書に 沿って 作業する＝按照作業手冊作業。修飾名詞時用「〜に 沿った」：計画に 沿った 進め方。",
+        "Noun + に 沿って means doing something in line with a rule, plan or policy, or running along a river or road: 手順書に 沿って 作業する = 'work following the procedure'. Before a noun it becomes 〜に 沿った.",
+        "川に 沿って、桜の 木が 並んで いる。", "沿著河岸種著一排櫻花樹。", "Cherry trees line the river."),
+    "nitomonatte": G("〜に 伴って", "隨著〜", "Along with; as",
+        "「名詞／動詞辭書形＋に 伴って」表示一件事改變，另一件事也跟著改變：人口の 増加に 伴って、交通量も 増えた＝隨著人口增加，交通量也變多了。比「〜に つれて」正式，多用在書面和新聞。",
+        "Noun or dictionary form + に 伴って means that as one thing changes, another changes with it: 人口の 増加に 伴って、交通量も 増えた = 'traffic grew along with the population'. It is more formal than 〜に つれて and common in writing and the news.",
+        "工場の 建設に 伴って、町の 人口が 増えた。", "隨著工廠的興建，鎮上的人口增加了。", "The town's population grew as the plant was built."),
+    "wotowazu": G("〜を 問わず", "不論〜；不管〜", "Regardless of",
+        "「名詞＋を 問わず」表示不管前面的條件怎樣都一樣，前面常接成對或範圍的詞：年齢を 問わず＝不論年齡，昼夜を 問わず＝不分晝夜，経験の 有無を 問わず＝不論有無經驗。常見於徵人廣告。",
+        "Noun + を 問わず means 'regardless of', and often follows a pair or a range: 年齢を 問わず = 'regardless of age', 昼夜を 問わず = 'day and night', 経験の 有無を 問わず = 'with or without experience'. It is common in job ads.",
+        "この 仕事は 経験の 有無を 問わず、だれでも 応募できる。", "這份工作不論有無經驗，誰都可以應徵。", "Anyone can apply for this job, with or without experience."),
+    # ---------------- 03 突然の 薬品名 ----------------
+    "osoregaaru": G("〜おそれが ある", "恐怕會〜；有〜的危險", "There's a risk that",
+        "「動詞辭書形／名詞＋の＋おそれが ある」表示有發生壞事的可能，語氣客觀、正式，常見於新聞、警告和說明書：大雨の おそれが ある＝恐怕會下大雨。和「〜かねない」相比，比較像公告或報導的說法。",
+        "Dictionary form or noun + の + おそれが ある means there's a risk something bad will happen. It sounds objective and formal, and is common in news, warnings and manuals: 大雨の おそれが ある = 'heavy rain is possible'. Compared with 〜かねない, it sounds more like a notice or report.",
+        "この 薬は 眠く なる おそれが ある ので、運転前は 飲まないで ください。", "這種藥可能會讓人想睡，開車前請不要服用。", "This medicine may make you drowsy, so don't take it before driving."),
+    "nisaishite": G("〜に 際して", "在〜之際；〜的時候", "When; on the occasion of",
+        "「名詞／動詞辭書形＋に 際して」表示在做某件特別、正式的事的時候：入社に 際して、書類を 提出した＝進公司的時候交了文件。比「〜とき」正式，常和「は」連用說「〜に 際しては」。",
+        "Noun or dictionary form + に 際して means 'when doing (something special or formal)': 入社に 際して、書類を 提出した = 'I handed in documents when I joined the company'. It is more formal than 〜とき and often appears as 〜に 際しては.",
+        "ご利用に 際しては、注意事項を よく お読み ください。", "使用時請仔細閱讀注意事項。", "Please read the precautions carefully before use."),
+    "nikakawaru": G("〜に かかわる", "關係到〜；攸關〜", "Affecting; a matter of",
+        "「名詞＋に かかわる」表示和某件重要的事直接有關，常接「命」「名誉」「将来」等很重的詞：命に かかわる 病気＝攸關性命的病。接在名詞前修飾，也可以放在句尾：会社の 信用に かかわる＝關係到公司的信譽。",
+        "Noun + に かかわる means something bears directly on a serious matter, often 命 (life), 名誉 (honour) or 将来 (future): 命に かかわる 病気 = 'a life-threatening illness'. It can come before a noun or end a sentence: 会社の 信用に かかわる = 'it affects the company's reputation'.",
+        "小さな ミスでも、会社の 信用に かかわる ことが ある。", "就算是小錯，也可能關係到公司的信譽。", "Even a small mistake can affect the company's reputation."),
+    "tekaradenaito": G("〜て からでないと", "不先〜的話，就不能〜", "Not until",
+        "「動詞て形＋からでないと」後面接否定或「不可能」的意思，表示一定要先完成前面的事，後面才能做：確認して からでないと、始められない＝不先確認就不能開始。也說「〜て からでなければ」。",
+        "Verb te-form + からでないと, followed by a negative, means you can't do the second thing until the first is done: 確認して からでないと、始められない = 'we can't start until we've checked'. 〜て からでなければ means the same.",
+        "お金を 払って からでないと、商品は 受け取れない。", "不先付錢的話，就不能領取商品。", "You can't collect the item until you've paid."),
+}
