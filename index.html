@@ -37,7 +37,7 @@
         --gram-bg:#F2ECFF; --shadow:0 1px 2px rgba(30,42,50,.06),0 6px 18px rgba(30,42,50,.07); --shadow-lg:0 2px 4px rgba(30,42,50,.08),0 14px 34px rgba(30,42,50,.12);
         --radius:24px; --top-h:66px;
         /* text and filled-button colors that pass WCAG AA contrast */
-        --coral-ink:#C42E52; --teal-ink:#1D7562; --orange-ink:#A4520C; --blue-ink:#2463BD; --plum-ink:#6F4CC4; --green-ink:#3B7A1F; --on-accent:#FFFFFF;
+        --coral-ink:#C42E52; --teal-ink:#1D7562; --orange-ink:#A4520C; --blue-ink:#2463BD; --plum-ink:#6F4CC4; --green-ink:#3B7A1F; --amber-ink:#8A5A00; --amber-t:#FFF3D6; --on-accent:#FFFFFF;
       }
       @media (prefers-color-scheme: dark){
         :root{
@@ -46,7 +46,7 @@
           --coral:#FF9AB0; --blue:#8DBBFF; --orange:#FFB878; --plum:#C7AEFF; --teal:#7FDCC4;
           --green:#A6DB86; --green-t:#24391B; --coral-t:#4A2C36; --blue-t:#25344D; --orange-t:#4A3526; --plum-t:#372D52; --teal-t:#1F4239;
           --gram-bg:#372D52; --shadow:0 10px 30px rgba(0,0,0,.4); --shadow-lg:0 14px 34px rgba(0,0,0,.5);
-          --coral-ink:#FF9AB0; --teal-ink:#7FDCC4; --orange-ink:#FFB878; --blue-ink:#8DBBFF; --plum-ink:#C7AEFF; --green-ink:#A6DB86; --on-accent:#1D1B26;
+          --coral-ink:#FF9AB0; --teal-ink:#7FDCC4; --orange-ink:#FFB878; --blue-ink:#8DBBFF; --plum-ink:#C7AEFF; --green-ink:#A6DB86; --amber-ink:#FFC24B; --amber-t:#45391F; --on-accent:#1D1B26;
         }
       }
       *{box-sizing:border-box}
@@ -213,6 +213,13 @@
       .panel{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:22px 20px;margin-top:18px;box-shadow:var(--shadow)}
       .panel h3{margin:0 0 4px;font-size:1.22rem;font-weight:900}
       .panel .sub{color:var(--ink2);margin:0 0 14px;font-size:.92rem}
+      .gloss-sc{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px}
+      .gloss table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
+      .gloss th,.gloss td{text-align:left;vertical-align:top;padding:9px 8px;border-bottom:1px solid var(--line)}
+      .gloss thead th{font-size:.8rem;color:var(--ink2);font-weight:800;border-bottom:2px solid var(--line)}
+      .gloss tbody th{font-weight:800;white-space:nowrap}
+      .gloss td.jp{color:var(--ink2);white-space:nowrap}
+      .gloss-w{font-weight:800;color:var(--amber-ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;padding:0;text-align:left}
       .gitem{width:100%;text-align:left;display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-radius:16px;border:2px solid var(--line);margin-bottom:10px;min-height:52px;background:var(--surface);transition:transform .15s,border-color .2s,background .2s}
       .gitem:hover{border-color:var(--plum);background:var(--plum-t);transform:translateX(3px)}
       .gitem .pat{font-weight:900;color:var(--plum-ink);white-space:nowrap}
@@ -745,7 +752,7 @@
           ["理解測驗","幾題選擇題，最後一題要把前後句連起來想。答完馬上看解說。","var(--teal-ink)"],
           ["收進單字本、隔天複習","查過的單字自動收藏，用翻卡複習，記得的字隔越久才再出現。","var(--coral-ink)"]
         ],
-        levelsTitle:"升級路線", levelsSub:"入門五十音 ▶ 初級 ▶ N5 ▶ N4 ▶ N3 ▶ N2 ▶ N1，一級一級往上。先學五十音，再從初級一站一站往上讀。",
+        levelsTitle:"升級路線", levelsSub:"入門五十音 ▶ 初級 ▶ N5 ▶ N4 ▶ N3 ▶ N2 ▶ N1 ▶ 特別篇，一級一級往上。先學五十音，再從初級一站一站往上讀。",
         soon:"準備中", live:"已開放", articlesUnit:"篇",
         soonTitle:"這個級別還在準備中", soonBody:"這個級別的文章還在寫，先讀已經開放的級別吧。", soonBack:"回到你現在的級別",
         startRead:"上車閱讀", readAgain:"再搭一次", doneBadge:"已完成",
@@ -764,12 +771,13 @@
         mkSkipped:"沒作答", mkPass:"答對六成以上，這一級的讀解沒問題。", mkLow:"還差一點。看完解說，回文章再讀一次會更有感覺。", mkAgain:"換一組再考", mkOpenArt:"回 {a} 重讀",
         mkAuto:"時間到了，已經自動交卷。沒作答的題目算答錯。", mkHist:"這一級最近的成績", mkHistMore:"全部紀錄在「學習紀錄」", mkAutoTag:"自動交卷",
         stMock:"模擬考成績", stMockSub:"每次交卷都會記下來。長條由舊到新，越高代表答對越多，橫線是六成。", stMockNone:"還沒考過。到「考前複習」考一組，分數就會出現在這裡。", stMockGo:"去考前複習 →", stMockLv:"考了 {n} 次 · 最近 {l} · 最佳 {b}", stMockBar:"{d}：{s} 題答對 {c} 題",
-        foot:"讀日文小工程 · 初級到 N1 共 {n} 篇 · 文章為原創內容",
+        foot:"讀日文小工程 · 初級到 N1 與特別篇共 {n} 篇 · 文章為原創內容",
         back:"← 回清單",
         furi:"ふりがな 注音", furiOn:"開", furiOff:"關", furiHint:"讀音先藏起來了，不會唸的字點一下就會顯示。",
         legendV:"單字（點了查解釋）", legendG:"文法亮點（點了看說明）",
         psRead:"① 讀短文", psVocab:"② 查單字", psGrammar:"③ 看文法", psQuiz:"④ 做測驗", psBook:"⑤ 收單字",
         grammarTitle:"本篇文法亮點", grammarSub:"點任一個文法點，看白話說明。",
+        glossTitle:"本篇用語表", glossSub:"日文、讀音、中文、英文對照。現場常常中、日、英混著講，三種都記起來最好用。", glossTerm:"日文", glossRead:"讀音", glossZh:"中文", glossEn:"英文",
         quizTitle:"理解測驗", quizSub:"選完馬上知道對不對。最後一題要想一下原因。",
         qRight:"答對了！", qWrong:"答錯了。",
         resultPerfect:"全部答對，這篇真的讀懂了。", resultGood:"答對 {n} 題，可以回頭看看解說再往下走。", resultLow:"答對 {n} 題，建議重讀一次短文再試。",
@@ -835,7 +843,7 @@
           ["Comprehension quiz","A few questions — the last one asks you to connect the sentences. Explanations right away.","var(--teal-ink)"],
           ["Auto-saved wordbook","Every word you look up is collected for you to review later.","var(--coral-ink)"]
         ],
-        levelsTitle:"The road up", levelsSub:"Intro Kana ▶ Beginner ▶ N5 ▶ N4 ▶ N3 ▶ N2 ▶ N1, one level at a time. Learn the kana first, then ride up from Beginner one station at a time.",
+        levelsTitle:"The road up", levelsSub:"Intro Kana ▶ Beginner ▶ N5 ▶ N4 ▶ N3 ▶ N2 ▶ N1 ▶ Special, one level at a time. Learn the kana first, then ride up from Beginner one station at a time.",
         soon:"Coming soon", live:"Open", articlesUnit:"articles",
         soonTitle:"This level is still in the works", soonBody:"Articles for this level are still being written. Try one of the open levels in the meantime.", soonBack:"Back to your current level",
         startRead:"Board", readAgain:"Ride again", doneBadge:"Finished",
@@ -854,12 +862,13 @@
         mkSkipped:"Not answered", mkPass:"60% or better: your reading at this level is on track.", mkLow:"Not quite yet. Read the notes, then reread the articles and it will click.", mkAgain:"Try another set", mkOpenArt:"Reread {a}",
         mkAuto:"Time ran out, so your answers were handed in. Unanswered questions count as wrong.", mkHist:"Recent scores at this level", mkHistMore:"Full history is in Learning Record", mkAutoTag:"auto hand-in",
         stMock:"Exam scores", stMockSub:"Every hand-in is saved. Bars run oldest to newest; taller means more correct, and the line across marks 60%.", stMockNone:"No exams yet. Take a set in Exam Prep and your score will show here.", stMockGo:"Go to Exam Prep →", stMockLv:"{n} taken · latest {l} · best {b}", stMockBar:"{d}: {c} of {s} correct",
-        foot:"Reading Japanese Project · {n} articles from Beginner to N1 · All passages are original",
+        foot:"Reading Japanese Project · {n} articles from Beginner to N1, plus a special edition · All passages are original",
         back:"← Back to list",
         furi:"Furigana", furiOn:"On", furiOff:"Off", furiHint:"Readings are hidden. Tap a word to show its reading.",
         legendV:"Word (tap for meaning)", legendG:"Grammar highlight (tap for note)",
         psRead:"1. Read", psVocab:"2. Words looked up", psGrammar:"3. Grammar viewed", psQuiz:"4. Quiz", psBook:"5. Wordbook",
         grammarTitle:"Grammar highlights", grammarSub:"Tap any point for a plain explanation.",
+        glossTitle:"Glossary", glossSub:"Japanese, reading, Chinese and English side by side. On the floor people mix all three, so it helps to know each one.", glossTerm:"Japanese", glossRead:"Reading", glossZh:"Chinese", glossEn:"English",
         quizTitle:"Comprehension quiz", quizSub:"You see the result right away. The last question asks why.",
         qRight:"Correct!", qWrong:"Not quite.",
         resultPerfect:"All correct — you really got this one.", resultGood:"You got {n} right. Check the explanations, then move on.", resultLow:"You got {n} right. Try reading the passage once more.",
@@ -1052,7 +1061,19 @@
       nishite:{pattern:"〜に して",t_zh:"到了〜才〜；就連〜",t_en:"Only at (a stage)",b_zh:"「名詞＋に して」強調到了某個年齡、次數或階段：四十歳に して 初めて 海外へ 行った＝到了四十歲才第一次出國。也可以表示「正因為是〜才能〜」：この 人に して はじめて できる 仕事。",b_en:"Noun + に して stresses an age, a count or a stage: 四十歳に して 初めて 海外へ 行った = 'only at forty did he go abroad for the first time'. It can also mean 'only someone like this could…': この 人に して はじめて できる 仕事.",exJp:"三回目に して、やっと 試験に 合格した。",ex_zh:"考到第三次才終於及格。",ex_en:"I finally passed the exam on my third try."},
       wohete:{pattern:"〜を 経て",t_zh:"經過〜；歷經〜",t_en:"After going through",b_zh:"「名詞＋を 経て」表示經過某段過程、時間或地點之後才到達結果：三年の 工事を 経て、橋が 完成した＝歷經三年的工程，橋完工了。經過地點時：香港を 経て 台北に 着く＝經香港抵達台北。",b_en:"Noun + を 経て means 'after going through' a process, a period or a place: 三年の 工事を 経て、橋が 完成した = 'after three years of work, the bridge was finished'. With a place it means 'via': 香港を 経て 台北に 着く.",exJp:"長い 話し合いを 経て、計画が 決まった。",ex_zh:"經過長時間的討論，計畫終於定案。",ex_en:"After long discussions, the plan was settled."},
       toaimatte:{pattern:"〜と 相まって",t_zh:"和〜相互作用；加上〜",t_en:"Combined with",b_zh:"「名詞＋と 相まって」表示兩個因素互相配合，產生更強的效果：音楽が 映像と 相まって、感動的な 場面に なった＝音樂加上影像，成了感人的一幕。也可以說「AとBが 相まって」。",b_en:"Noun + と 相まって means two things work together for a stronger effect: 音楽が 映像と 相まって、感動的な 場面に なった = 'the music, together with the pictures, made a moving scene'. You can also say AとBが 相まって.",exJp:"好天気と 相まって、祭りは 大勢の 人で にぎわった。",ex_zh:"加上好天氣，祭典擠滿了人。",ex_en:"Helped by the fine weather, the festival was packed."},
-      teyamanai:{pattern:"〜て やまない",t_zh:"衷心〜；一直〜",t_en:"Never stop (hoping)",b_zh:"「動詞て形＋やまない」表示某種心情一直持續、非常強烈：皆様の ご健康を 願って やまない＝衷心祝福大家健康。常接「願う」「祈る」「愛する」「期待する」等表示心情的動詞，是很正式的說法。",b_en:"Te-form + やまない means a feeling that never stops and runs deep: 皆様の ご健康を 願って やまない = 'I sincerely wish you all good health'. It goes with verbs of feeling such as 願う, 祈る, 愛する and 期待する, and is very formal.",exJp:"子どもたちの 成長を 願って やまない。",ex_zh:"衷心期盼孩子們的成長。",ex_en:"I sincerely hope the children grow and flourish."}
+      teyamanai:{pattern:"〜て やまない",t_zh:"衷心〜；一直〜",t_en:"Never stop (hoping)",b_zh:"「動詞て形＋やまない」表示某種心情一直持續、非常強烈：皆様の ご健康を 願って やまない＝衷心祝福大家健康。常接「願う」「祈る」「愛する」「期待する」等表示心情的動詞，是很正式的說法。",b_en:"Te-form + やまない means a feeling that never stops and runs deep: 皆様の ご健康を 願って やまない = 'I sincerely wish you all good health'. It goes with verbs of feeling such as 願う, 祈る, 愛する and 期待する, and is very formal.",exJp:"子どもたちの 成長を 願って やまない。",ex_zh:"衷心期盼孩子們的成長。",ex_en:"I sincerely hope the children grow and flourish."},
+      kotoninatteiru:{pattern:"〜ことに なって いる",t_zh:"規定要〜；按規定〜",t_en:"Is the rule",b_zh:"「動詞辭書形／ない形＋ことに なって いる」表示公司、學校或社會已經定好的規則、慣例，不是說話人自己決定的：この 部屋では 靴を 脱ぐ ことに なって いる＝這個房間規定要脫鞋。和「〜ことに なりました（決定了〜）」不同，這個說的是一直存在的規定。",b_en:"Dictionary or ない-form + ことに なって いる describes a rule or custom already set by a company, school or society, not something the speaker decided: この 部屋では 靴を 脱ぐ ことに なって いる = 'the rule is that you take your shoes off in this room'. Unlike 〜ことに なりました ('it was decided'), it describes a rule that is already in place.",exJp:"工場では、毎朝 八時に 朝礼を する ことに なって いる。",ex_zh:"工廠規定每天早上八點開朝會。",ex_en:"At the plant, there's a morning meeting at eight every day."},
+      nisakidatte:{pattern:"〜に 先立って",t_zh:"在〜之前（先）",t_en:"Before; prior to",b_zh:"「名詞／動詞辭書形＋に 先立って」表示在某件正式的事開始之前，先做好準備的動作：工事に 先立って、説明会が 開かれた＝在施工之前先開了說明會。比「〜前に」正式，常用在公告、新聞和工作場合。",b_en:"Noun or dictionary form + に 先立って means doing something first, ahead of a formal event: 工事に 先立って、説明会が 開かれた = 'a briefing was held before the construction started'. It is more formal than 〜前に and is common in notices, news and at work.",exJp:"新しい 装置の 導入に 先立って、操作の 研修が 行われた。",ex_zh:"在導入新機台之前，先辦了操作訓練。",ex_en:"Operator training was held before the new tool was brought in."},
+      kagiri:{pattern:"〜限り",t_zh:"只要〜（就〜）",t_en:"As long as",b_zh:"「動詞普通形／名詞＋である＋限り」表示「只要這個狀態持續，後面的情況就一直成立」：ここに いる 限り、安全だ＝只要待在這裡就安全。前面也常接「ている」：働いて いる 限り＝只要還在工作。",b_en:"Plain form + 限り means 'as long as this holds, so does what follows': ここに いる 限り、安全だ = 'as long as you stay here, you're safe'. It often follows a ている form: 働いて いる 限り = 'as long as I'm working'.",exJp:"ルールを 守って いる 限り、事故は 起きない はずだ。",ex_zh:"只要遵守規則，應該就不會出事。",ex_en:"As long as the rules are followed, there shouldn't be any accidents."},
+      kanenai:{pattern:"〜かねない",t_zh:"很可能會〜；說不定會〜",t_en:"Could well",b_zh:"「動詞ます形去掉ます＋かねない」表示有可能造成不好的結果，帶有擔心、警告的語氣：このままでは 事故に なりかねない＝再這樣下去很可能出事。只用在壞的結果，不能說「合格しかねない」。",b_en:"Verb stem + かねない means something bad could well happen, with a note of worry or warning: このままでは 事故に なりかねない = 'at this rate it could end in an accident'. It is only used for bad outcomes.",exJp:"寝不足で 運転すると、事故を 起こしかねない。",ex_zh:"睡眠不足開車，很可能會出車禍。",ex_en:"Driving without enough sleep could well cause an accident."},
+      shidai:{pattern:"〜次第",t_zh:"一〜就馬上〜",t_en:"As soon as",b_zh:"「動詞ます形去掉ます，或「する」動詞的名詞＋次第」表示前面的事一完成，就馬上做後面的事：届き次第、連絡します＝一送到就馬上聯絡您。後面接說話人的行動或請求，不接過去式。常見於商務、工作場合。",b_en:"Verb stem (or a する-noun) + 次第 means 'as soon as this happens, the next thing will be done': 届き次第、連絡します = 'I'll contact you as soon as it arrives'. What follows is an action or request, not a past event. It is common at work and in business.",exJp:"結果が わかり次第、お知らせします。",ex_zh:"結果一出來，就馬上通知您。",ex_en:"I'll let you know as soon as I have the results."},
+      nisotte:{pattern:"〜に 沿って",t_zh:"按照〜；沿著〜",t_en:"In line with; following",b_zh:"「名詞＋に 沿って」表示照著規則、計畫、方針去做，也可以指沿著河流、道路：手順書に 沿って 作業する＝按照作業手冊作業。修飾名詞時用「〜に 沿った」：計画に 沿った 進め方。",b_en:"Noun + に 沿って means doing something in line with a rule, plan or policy, or running along a river or road: 手順書に 沿って 作業する = 'work following the procedure'. Before a noun it becomes 〜に 沿った.",exJp:"川に 沿って、桜の 木が 並んで いる。",ex_zh:"沿著河岸種著一排櫻花樹。",ex_en:"Cherry trees line the river."},
+      nitomonatte:{pattern:"〜に 伴って",t_zh:"隨著〜",t_en:"Along with; as",b_zh:"「名詞／動詞辭書形＋に 伴って」表示一件事改變，另一件事也跟著改變：人口の 増加に 伴って、交通量も 増えた＝隨著人口增加，交通量也變多了。比「〜に つれて」正式，多用在書面和新聞。",b_en:"Noun or dictionary form + に 伴って means that as one thing changes, another changes with it: 人口の 増加に 伴って、交通量も 増えた = 'traffic grew along with the population'. It is more formal than 〜に つれて and common in writing and the news.",exJp:"工場の 建設に 伴って、町の 人口が 増えた。",ex_zh:"隨著工廠的興建，鎮上的人口增加了。",ex_en:"The town's population grew as the plant was built."},
+      wotowazu:{pattern:"〜を 問わず",t_zh:"不論〜；不管〜",t_en:"Regardless of",b_zh:"「名詞＋を 問わず」表示不管前面的條件怎樣都一樣，前面常接成對或範圍的詞：年齢を 問わず＝不論年齡，昼夜を 問わず＝不分晝夜，経験の 有無を 問わず＝不論有無經驗。常見於徵人廣告。",b_en:"Noun + を 問わず means 'regardless of', and often follows a pair or a range: 年齢を 問わず = 'regardless of age', 昼夜を 問わず = 'day and night', 経験の 有無を 問わず = 'with or without experience'. It is common in job ads.",exJp:"この 仕事は 経験の 有無を 問わず、だれでも 応募できる。",ex_zh:"這份工作不論有無經驗，誰都可以應徵。",ex_en:"Anyone can apply for this job, with or without experience."},
+      osoregaaru:{pattern:"〜おそれが ある",t_zh:"恐怕會〜；有〜的危險",t_en:"There's a risk that",b_zh:"「動詞辭書形／名詞＋の＋おそれが ある」表示有發生壞事的可能，語氣客觀、正式，常見於新聞、警告和說明書：大雨の おそれが ある＝恐怕會下大雨。和「〜かねない」相比，比較像公告或報導的說法。",b_en:"Dictionary form or noun + の + おそれが ある means there's a risk something bad will happen. It sounds objective and formal, and is common in news, warnings and manuals: 大雨の おそれが ある = 'heavy rain is possible'. Compared with 〜かねない, it sounds more like a notice or report.",exJp:"この 薬は 眠く なる おそれが ある ので、運転前は 飲まないで ください。",ex_zh:"這種藥可能會讓人想睡，開車前請不要服用。",ex_en:"This medicine may make you drowsy, so don't take it before driving."},
+      nisaishite:{pattern:"〜に 際して",t_zh:"在〜之際；〜的時候",t_en:"When; on the occasion of",b_zh:"「名詞／動詞辭書形＋に 際して」表示在做某件特別、正式的事的時候：入社に 際して、書類を 提出した＝進公司的時候交了文件。比「〜とき」正式，常和「は」連用說「〜に 際しては」。",b_en:"Noun or dictionary form + に 際して means 'when doing (something special or formal)': 入社に 際して、書類を 提出した = 'I handed in documents when I joined the company'. It is more formal than 〜とき and often appears as 〜に 際しては.",exJp:"ご利用に 際しては、注意事項を よく お読み ください。",ex_zh:"使用時請仔細閱讀注意事項。",ex_en:"Please read the precautions carefully before use."},
+      nikakawaru:{pattern:"〜に かかわる",t_zh:"關係到〜；攸關〜",t_en:"Affecting; a matter of",b_zh:"「名詞＋に かかわる」表示和某件重要的事直接有關，常接「命」「名誉」「将来」等很重的詞：命に かかわる 病気＝攸關性命的病。接在名詞前修飾，也可以放在句尾：会社の 信用に かかわる＝關係到公司的信譽。",b_en:"Noun + に かかわる means something bears directly on a serious matter, often 命 (life), 名誉 (honour) or 将来 (future): 命に かかわる 病気 = 'a life-threatening illness'. It can come before a noun or end a sentence: 会社の 信用に かかわる = 'it affects the company's reputation'.",exJp:"小さな ミスでも、会社の 信用に かかわる ことが ある。",ex_zh:"就算是小錯，也可能關係到公司的信譽。",ex_en:"Even a small mistake can affect the company's reputation."},
+      tekaradenaito:{pattern:"〜て からでないと",t_zh:"不先〜的話，就不能〜",t_en:"Not until",b_zh:"「動詞て形＋からでないと」後面接否定或「不可能」的意思，表示一定要先完成前面的事，後面才能做：確認して からでないと、始められない＝不先確認就不能開始。也說「〜て からでなければ」。",b_en:"Verb te-form + からでないと, followed by a negative, means you can't do the second thing until the first is done: 確認して からでないと、始められない = 'we can't start until we've checked'. 〜て からでなければ means the same.",exJp:"お金を 払って からでないと、商品は 受け取れない。",ex_zh:"不先付錢的話，就不能領取商品。",ex_en:"You can't collect the item until you've paid."}
     };
 
     /* ============ Articles (N5 pilot, original) ============ */
@@ -1063,7 +1084,8 @@
       {id:"n4", zh:"N4", en:"N4", live:true},
       {id:"n3", zh:"N3", en:"N3", live:true},
       {id:"n2", zh:"N2", en:"N2", live:true},
-      {id:"n1", zh:"N1", en:"N1", live:true}
+      {id:"n1", zh:"N1", en:"N1", live:true},
+      {id:"sp", zh:"特別篇", en:"Special", live:true}
     ];
     var ARTICLES = [
       {
@@ -2408,6 +2430,115 @@
           {q:"去年、筆者は どんな 仕事を したか。",opts:["工場で 働く 台湾人の 家族と 地元の 小学校の 先生を つないだ", "台湾から 来た 団体ツアーを 案内した", "小学校で 中国語を 教えた"],ans:0,why_zh:"第三段寫去年做了把菊陽工廠的台灣家庭和當地小學老師「つなぐ 仕事」。",why_en:"The third paragraph says last year she connected a Taiwanese family working at the Kikuyō plant with a local primary-school teacher."},
           {q:"「今の 私には 故郷が 二つ ある」とは どういう 意味か。",opts:["台湾には もう 帰る つもりが ない", "台湾だけで なく、熊本も 自分の 大切な 場所に なった", "熊本に 家を 二つ 持って いる"],ans:1,why_zh:"第四段先說住熊本八年，台灣是故鄉這件事也不會變；接著說現在有兩個故鄉，意思是熊本也成了重要的地方，並不是不回台灣。",why_en:"The fourth paragraph says Taiwan is still home after eight years, then that she now has two homes: Kumamoto has become just as dear, not that she won't go back."}
         ]
+      },
+      {
+        id:"sp1", level:"sp", img:"assets/sp-1.webp", accent:"var(--amber-ink)", accentT:"var(--amber-t)",
+        titleJp:"クリーンルームの 入り口で", t_zh:"無塵室的入口", t_en:"At the Cleanroom Door",
+        theme_zh:"特別篇 · 半導體現場", theme_en:"Special · On the fab floor",
+        intro_zh:"琳到半導體工廠當口譯的第一天，最先上的不是工作說明，而是安全講習。這篇學「規定要〜」「在〜之前」「只要〜」和「很可能會〜」，還有進無塵室前要知道的用語。",
+        intro_en:"On Lin's first day as an interpreter at a semiconductor plant, the first thing she gets is not a briefing on the job but a safety course. Learn ことに なって いる, に 先立って, 限り and かねない, plus the words you need before entering a cleanroom.",
+        glossary:true, minutes:6, grammarIds:["kotoninatteiru", "nisakidatte", "kagiri", "kanenai"],
+        vocab:{
+          sp1_koushuu:{w:"安全講習",r:"あんぜんこうしゅう",pos:"名詞 noun",zh:"安全講習；安全教育訓練",en:"safety training",exJp:"入社した 日に 安全講習を 受けた。",ex_zh:"進公司那天上了安全講習。",ex_en:"I had safety training on the day I joined."},
+          sp1_genba:{w:"現場",r:"げんば",pos:"名詞 noun",zh:"現場；工作現場",en:"site; shop floor",exJp:"午後は 現場を 見学する。",ex_zh:"下午去參觀現場。",ex_en:"We'll tour the shop floor this afternoon."},
+          sp1_kurin:{w:"クリーンルーム",r:"クリーンルーム",pos:"名詞 noun",zh:"無塵室",en:"cleanroom",exJp:"クリーンルームに 入る 前に 着替える。",ex_zh:"進無塵室之前要換衣服。",ex_en:"You change before entering the cleanroom."},
+          sp1_mochikomu:{w:"持ち込む",r:"もちこむ",pos:"動詞 verb",zh:"帶進（某處）",en:"to bring in",exJp:"飲み物を 会議室に 持ち込まないで ください。",ex_zh:"請不要把飲料帶進會議室。",ex_en:"Please don't bring drinks into the meeting room."},
+          sp1_paatikuru:{w:"パーティクル",r:"パーティクル",pos:"名詞 noun",zh:"微粒子；微塵",en:"particle (contamination)",exJp:"ウェーハに パーティクルが 付いて いた。",ex_zh:"晶圓上沾到了微粒子。",ex_en:"There were particles on the wafer."},
+          sp1_furyou:{w:"不良",r:"ふりょう",pos:"名詞 noun",zh:"不良；瑕疵品",en:"defect; reject",exJp:"不良の 原因を 調べる。",ex_zh:"調查不良的原因。",ex_en:"We look into what caused the defects."},
+          sp1_anki:{w:"暗記する",r:"あんきする",pos:"動詞 verb",zh:"背；記熟",en:"to memorize",exJp:"単語を 百個 暗記した。",ex_zh:"背了一百個單字。",ex_en:"I memorized a hundred words."},
+          sp1_kakidasu:{w:"書き出す",r:"かきだす",pos:"動詞 verb",zh:"寫出來；列出來",en:"to write down; to list",exJp:"覚えて いる ことを 紙に 書き出した。",ex_zh:"把記得的事寫在紙上。",ex_en:"I wrote down everything I remembered."},
+          sp1_boujinfuku:{w:"防塵服",r:"ぼうじんふく",pos:"名詞 noun",zh:"無塵衣",en:"cleanroom suit; bunny suit",exJp:"防塵服は 頭から 足まで 全部 覆う。",ex_zh:"無塵衣從頭到腳全部包住。",ex_en:"A cleanroom suit covers you from head to toe."},
+          sp1_eashawaa:{w:"エアシャワー",r:"エアシャワー",pos:"名詞 noun",zh:"風淋室",en:"air shower",exJp:"エアシャワーで ほこりを 落とす。",ex_zh:"在風淋室把灰塵吹掉。",ex_en:"The air shower blows the dust off."},
+          sp1_hogogu:{w:"保護具",r:"ほごぐ",pos:"名詞 noun",zh:"防護具；個人防護裝備",en:"protective equipment (PPE)",exJp:"薬品を 使う ときは 保護具を つける。",ex_zh:"使用化學品時要穿戴防護具。",ex_en:"Wear protective equipment when you handle chemicals."},
+          sp1_shisakoshou:{w:"指差呼称",r:"しさこしょう",pos:"名詞 noun",zh:"指差呼喚（手指口述）",en:"pointing and calling",exJp:"指差呼称で 安全を 確かめる。",ex_zh:"用指差呼喚確認安全。",ex_en:"Point and call to check that it's safe."},
+          sp1_hiyarihatto:{w:"ヒヤリハット",r:"ヒヤリハット",pos:"名詞 noun",zh:"虛驚事件；險些出事",en:"near miss",exJp:"小さな ヒヤリハットも 報告する。",ex_zh:"連小小的虛驚事件也要回報。",ex_en:"Report even small near misses."},
+          sp1_yudan:{w:"油断",r:"ゆだん",pos:"名詞 noun",zh:"疏忽；大意",en:"carelessness; letting one's guard down",exJp:"慣れた ころが 一番 油断しやすい。",ex_zh:"剛習慣的時候最容易大意。",ex_en:"You're most likely to get careless once you're used to it."}
+        },
+        paragraphs:[
+          [T("通訳","つうやく"),T("として"),T("半導体工場","はんどうたいこうじょう"),T("で"),T("働き始めた","はたらきはじめた"),T("日","ひ"),T("、"),T("私","わたし"),T("が"),T("最初に","さいしょに"),T("受けた","うけた"),T("の"),T("は"),T("、"),T("仕事","しごと"),T("の"),T("説明","せつめい"),T("で"),T("は"),T("なく"),T("安全講習","あんぜんこうしゅう","sp1_koushuu"),T("だった"),T("。"),T("工場","こうじょう"),T("で"),T("は"),T("、"),T("新しく","あたらしく"),T("来た","きた"),T("人","ひと"),T("は"),T("現場","げんば","sp1_genba"),T("に"),T("入る","はいる"),T("に 先立って","に さきだって","","nisakidatte"),T("、"),T("半日","はんにち"),T("の"),T("安全講習","あんぜんこうしゅう"),T("を"),T("受ける","うける"),T("ことに なって いる","","","kotoninatteiru"),T("。")],
+          [T("講習","こうしゅう"),T("で"),T("まず"),T("驚いた","おどろいた"),T("の"),T("は"),T("、"),T("工場","こうじょう"),T("の"),T("決まり","きまり"),T("で"),T("、"),T("クリーンルーム","","sp1_kurin"),T("に"),T("は"),T("紙","かみ"),T("も"),T("ペン"),T("も"),T("録音機","ろくおんき"),T("も"),T("持ち込めない","もちこめない","sp1_mochikomu"),T("こと"),T("だった"),T("。"),T("普通","ふつう"),T("の"),T("紙","かみ"),T("から"),T("は"),T("細かい","こまかい"),T("ほこり"),T("が"),T("出る","でる"),T("し"),T("、"),T("録音","ろくおん"),T("は"),T("情報","じょうほう"),T("を"),T("守る","まもる"),T("ため"),T("に"),T("禁止されて いる","きんしされて いる"),T("。"),T("目","め"),T("に"),T("見えない","みえない"),T("ほど"),T("小さな","ちいさな"),T("パーティクル","","sp1_paatikuru"),T("で"),T("も"),T("、"),T("ウェーハ"),T("に"),T("付けば","つけば"),T("不良","ふりょう","sp1_furyou"),T("に"),T("なりかねない","","","kanenai"),T("の"),T("だ"),T("。")],
+          [T("つまり、"),T("現場","げんば"),T("に"),T("いる"),T("限り","かぎり","","kagiri"),T("、"),T("頼れる","たよれる"),T("の"),T("は"),T("自分","じぶん"),T("の"),T("記憶","きおく"),T("だけ"),T("だ"),T("。"),T("そこで、"),T("私","わたし"),T("は"),T("聞いた","きいた"),T("用語","ようご"),T("を"),T("その場","そのば"),T("で"),T("暗記し","あんきし","sp1_anki"),T("、"),T("クリーンルーム"),T("を"),T("出て から","でて から"),T("すぐ"),T("に"),T("ノート"),T("に"),T("書き出す","かきだす","sp1_kakidasu"),T("こと"),T("に"),T("した"),T("。"),T("入室","にゅうしつ"),T("の"),T("手順","てじゅん"),T("も"),T("体","からだ"),T("で"),T("覚えた","おぼえた"),T("。"),T("防塵服","ぼうじんふく","sp1_boujinfuku"),T("に"),T("着替え","きがえ"),T("、"),T("マスク"),T("と"),T("手袋","てぶくろ"),T("を"),T("つけ"),T("、"),T("最後","さいご"),T("に"),T("エアシャワー","","sp1_eashawaa"),T("で"),T("全身","ぜんしん"),T("の"),T("ほこり"),T("を"),T("落とす","おとす"),T("。"),T("薬品","やくひん"),T("を"),T("扱う","あつかう"),T("場所","ばしょ"),T("で"),T("は"),T("、"),T("さらに"),T("保護具","ほごぐ","sp1_hogogu"),T("を"),T("重ねる","かさねる"),T("。"),T("着替え","きがえ"),T("に"),T("慣れる","なれる"),T("まで"),T("、"),T("一か月","いっかげつ"),T("は"),T("かかった"),T("。")],
+          [T("現場","げんば"),T("の"),T("人たち","ひとたち"),T("は"),T("、"),T("通路","つうろ"),T("の"),T("角","かど"),T("を"),T("曲がる","まがる"),T("とき"),T("に"),T("も"),T("、"),T("指","ゆび"),T("を"),T("さして"),T("「"),T("よし"),T("」"),T("と"),T("声","こえ"),T("を"),T("出す","だす"),T("。"),T("指差呼称","しさこしょう","sp1_shisakoshou"),T("だ"),T("。"),T("初め","はじめ"),T("は"),T("少し","すこし"),T("恥ずかしかった","はずかしかった"),T("が"),T("、"),T("今","いま"),T("で"),T("は"),T("私","わたし"),T("も"),T("自然","しぜん"),T("に"),T("指","ゆび"),T("が"),T("出る","でる"),T("。"),T("また、"),T("ぶつかりそうに なった"),T("、"),T("滑りそうに なった","すべりそうに なった"),T("と"),T("いう"),T("小さな","ちいさな"),T("ヒヤリハット","","sp1_hiyarihatto"),T("も"),T("、"),T("必ず","かならず"),T("報告する","ほうこくする"),T("。"),T("大きな","おおきな"),T("事故","じこ"),T("は"),T("、"),T("小さな","ちいさな"),T("油断","ゆだん","sp1_yudan"),T("の"),T("積み重ね","つみかさね"),T("から"),T("起こる","おこる"),T("から"),T("だ"),T("。")]
+        ],
+        quiz:[
+          {q:"新しく 来た 人は、現場に 入る 前に 何を する ことに なって いるか。",opts:["先輩の 仕事を 一日 見学する", "用語の テストを 受ける", "半日の 安全講習を 受ける"],ans:2,why_zh:"第一段：新來的人進現場之前，規定要先上半天的安全講習（現場に 入るに 先立って、半日の 安全講習を 受ける ことに なって いる）。",why_en:"The first paragraph: before going onto the floor, newcomers must take a half-day safety course."},
+          {q:"普通の 紙を クリーンルームに 持ち込めない のは なぜか。",opts:["細かい ほこりが 出るから", "ノートを なくしやすいから", "書く 時間が ないから"],ans:0,why_zh:"第二段：「普通の 紙からは 細かい ほこりが 出る」，就算是看不見的微粒子，沾到晶圓上也可能變成不良品。錄音機則是為了保護資訊才禁止的。",why_en:"The second paragraph: ordinary paper sheds fine dust, and even invisible particles can ruin a wafer. Recorders are banned for a different reason: to protect information."},
+          {q:"筆者は 現場で 聞いた 用語を どう やって 覚えたか。",opts:["手袋に 小さく 書いて おいた", "その場で 暗記して、外に 出てから ノートに 書いた", "録音して、家で 聞き直した"],ans:1,why_zh:"第三段：在現場只能靠自己的記憶，所以她當場背下來，出了無塵室再馬上寫到筆記本上。",why_en:"The third paragraph: on the floor she can only rely on memory, so she memorizes terms and writes them in her notebook as soon as she leaves the cleanroom."},
+          {q:"小さな ヒヤリハットも 報告する のは なぜか。",opts:["報告すると 評価が 上がるから", "大きな 事故は 小さな 油断が 重なって 起こるから", "通訳の 練習に なるから"],ans:1,why_zh:"第四段最後：「大きな 事故は、小さな 油断の 積み重ねから 起こる」，大事故是小疏忽累積出來的。",why_en:"The end of the fourth paragraph: big accidents grow out of small lapses piling up."}
+        ]
+      },
+      {
+        id:"sp2", level:"sp", img:"assets/sp-2.webp", accent:"var(--amber-ink)", accentT:"var(--amber-t)",
+        titleJp:"ウェーハの 旅", t_zh:"晶圓的旅程", t_en:"A Wafer's Journey",
+        theme_zh:"特別篇 · 半導體現場", theme_en:"Special · On the fab floor",
+        intro_zh:"工廠的會議裡，日本工程師的日文、台灣工程師的中文和英文縮寫全混在一起。這篇學「一〜就馬上〜」「按照〜」「隨著〜」和「不論〜」，還有製程和機台的用語。",
+        intro_en:"At plant meetings, Japanese engineers, Taiwanese engineers and English abbreviations all mix together. Learn 次第, に 沿って, に 伴って and を 問わず, plus the words for process steps and tools.",
+        glossary:true, minutes:7, grammarIds:["shidai", "nisotte", "nitomonatte", "wotowazu"],
+        vocab:{
+          sp2_koutei:{w:"工程",r:"こうてい",pos:"名詞 noun",zh:"製程；工序",en:"process; process step",exJp:"この 工程は 二時間 かかる。",ex_zh:"這道製程要兩個小時。",ex_en:"This process step takes two hours."},
+          sp2_maekoutei:{w:"前工程",r:"まえこうてい",pos:"名詞 noun",zh:"前段製程（晶圓製造）",en:"front-end process (wafer fabrication)",exJp:"前工程では ウェーハの 上に 回路を 作る。",ex_zh:"前段製程是在晶圓上做出電路。",ex_en:"In the front end, circuits are built on the wafer."},
+          sp2_atokoutei:{w:"後工程",r:"あとこうてい",pos:"名詞 noun",zh:"後段製程（封裝、測試）",en:"back-end process (assembly and test)",exJp:"後工程では チップを パッケージに 収める。",ex_zh:"後段製程會把晶片放進封裝裡。",ex_en:"In the back end, chips are put into packages."},
+          sp2_wehaa:{w:"ウェーハ",r:"ウェーハ",pos:"名詞 noun",zh:"晶圓",en:"wafer",exJp:"ウェーハは 直径 三百ミリの 円い 板だ。",ex_zh:"晶圓是直徑三百毫米的圓板。",ex_en:"A wafer is a round disc 300 mm across."},
+          sp2_kensa:{w:"検査",r:"けんさ",pos:"名詞 noun",zh:"檢查；檢測",en:"inspection",exJp:"出荷の 前に 製品を 検査する。",ex_zh:"出貨前要檢查產品。",ex_en:"Products are inspected before shipping."},
+          sp2_seimaku:{w:"成膜",r:"せいまく",pos:"名詞 noun",zh:"成膜；薄膜沉積",en:"film deposition",exJp:"成膜の 装置で 薄い 膜を 作る。",ex_zh:"用成膜機台長出薄膜。",ex_en:"The deposition tool lays down a thin film."},
+          sp2_rokou:{w:"露光",r:"ろこう",pos:"名詞 noun",zh:"曝光（廠內常稱「黃光」）",en:"exposure (lithography)",exJp:"露光で 回路の 形を 写す。",ex_zh:"用曝光把電路圖形轉印上去。",ex_en:"Exposure transfers the circuit pattern."},
+          sp2_etchingu:{w:"エッチング",r:"エッチング",pos:"名詞 noun",zh:"蝕刻",en:"etching",exJp:"エッチングで 不要な 膜を 取る。",ex_zh:"用蝕刻去掉不需要的膜。",ex_en:"Etching removes the film that isn't needed."},
+          sp2_senjou:{w:"洗浄",r:"せんじょう",pos:"名詞 noun",zh:"清洗",en:"cleaning",exJp:"工程の 間に 何度も 洗浄する。",ex_zh:"製程之間要清洗好幾次。",ex_en:"Wafers are cleaned many times between steps."},
+          sp2_souchi:{w:"装置",r:"そうち",pos:"名詞 noun",zh:"機台；設備",en:"equipment; tool",exJp:"新しい 装置が 工場に 届いた。",ex_zh:"新機台送到工廠了。",ex_en:"A new tool arrived at the plant."},
+          sp2_ryakugo:{w:"略語",r:"りゃくご",pos:"名詞 noun",zh:"縮寫；簡稱",en:"abbreviation",exJp:"会議は 略語が 多くて わかりにくい。",ex_zh:"會議中縮寫很多，不好懂。",ex_en:"Meetings are full of abbreviations and hard to follow."},
+          sp2_mazaru:{w:"混ざる",r:"まざる",pos:"動詞 verb",zh:"混雜；混在一起",en:"to be mixed",exJp:"会議では 三つの 言葉が 混ざる。",ex_zh:"會議中三種語言混在一起。",ex_en:"Three languages get mixed together in meetings."},
+          sp2_tachiage:{w:"立ち上げ",r:"たちあげ",pos:"名詞 noun",zh:"啟用；建置（讓新機台、產線開始運作）",en:"start-up; bring-up (of a tool or line)",exJp:"装置の 立ち上げに 一か月 かかった。",ex_zh:"機台的建置花了一個月。",ex_en:"Bringing the tool up took a month."},
+          sp2_tejunsho:{w:"手順書",r:"てじゅんしょ",pos:"名詞 noun",zh:"作業手冊；標準作業程序",en:"procedure manual; work instructions",exJp:"手順書を 見ながら 作業する。",ex_zh:"一邊看作業手冊一邊作業。",ex_en:"Work while following the procedure manual."},
+          sp2_budomari:{w:"歩留まり",r:"ぶどまり",pos:"名詞 noun",zh:"良率",en:"yield",exJp:"歩留まりが 一パーセント 上がった。",ex_zh:"良率提高了一個百分點。",ex_en:"Yield went up by one percentage point."}
+        },
+        paragraphs:[
+          [T("工場","こうじょう"),T("の"),T("会議","かいぎ"),T("で"),T("一番","いちばん"),T("よく"),T("聞く","きく"),T("言葉","ことば"),T("は"),T("「"),T("工程","こうてい","sp2_koutei"),T("」"),T("だ"),T("。"),T("半導体づくり","はんどうたいづくり"),T("は"),T("、"),T("大きく","おおきく"),T("前工程","まえこうてい","sp2_maekoutei"),T("と"),T("後工程","あとこうてい","sp2_atokoutei"),T("に"),T("分かれる","わかれる"),T("。"),T("前工程","まえこうてい"),T("で"),T("は"),T("ウェーハ","","sp2_wehaa"),T("の"),T("上","うえ"),T("に"),T("回路","かいろ"),T("を"),T("作り","つくり"),T("、"),T("後工程","あとこうてい"),T("で"),T("は"),T("それ"),T("を"),T("チップ"),T("に"),T("切り分けて","きりわけて"),T("パッケージ"),T("に"),T("収め","おさめ"),T("、"),T("最後","さいご"),T("に"),T("検査する","けんさする","sp2_kensa"),T("。"),T("私","わたし"),T("が"),T("通訳した","つうやくした"),T("の"),T("は"),T("、"),T("主に","おもに"),T("前工程","まえこうてい"),T("の"),T("会議","かいぎ"),T("だった"),T("。")],
+          [T("前工程","まえこうてい"),T("で"),T("は"),T("、"),T("成膜","せいまく","sp2_seimaku"),T("、"),T("露光","ろこう","sp2_rokou"),T("、"),T("エッチング","","sp2_etchingu"),T("、"),T("洗浄","せんじょう","sp2_senjou"),T("など"),T("の"),T("工程","こうてい"),T("を"),T("何十回","なんじゅっかい"),T("も"),T("繰り返す","くりかえす"),T("。"),T("回路","かいろ"),T("は"),T("何十","なんじゅう"),T("も"),T("の"),T("層","そう"),T("で"),T("できて いて"),T("、"),T("層ごと","そうごと"),T("に"),T("同じような","おなじような"),T("流れ","ながれ"),T("を"),T("たどる"),T("から"),T("だ"),T("。"),T("工程","こうてい"),T("の"),T("数","かず"),T("は"),T("、"),T("合わせる","あわせる"),T("と"),T("数百","すうひゃく"),T("から"),T("千","せん"),T("を"),T("超える","こえる"),T("。"),T("ウェーハ"),T("は"),T("二か月","にかげつ"),T("から"),T("三か月","さんかげつ"),T("も"),T("かけて"),T("、"),T("工場","こうじょう"),T("の"),T("中","なか"),T("で"),T("長い","ながい"),T("旅","たび"),T("を"),T("する"),T("の"),T("だ"),T("。")],
+          [T("言葉","ことば"),T("の"),T("壁","かべ"),T("も"),T("あった"),T("。"),T("日本人","にほんじん"),T("の"),T("技術者","ぎじゅつしゃ"),T("は"),T("「"),T("露光","ろこう"),T("」"),T("と"),T("言う","いう"),T("が"),T("、"),T("台湾","たいわん"),T("から"),T("来た","きた"),T("技術者","ぎじゅつしゃ"),T("は"),T("中国語","ちゅうごくご"),T("で"),T("「"),T("黄光","ホワングワン"),T("」"),T("と"),T("呼ぶ","よぶ"),T("こと"),T("が"),T("多い","おおい"),T("。"),T("露光","ろこう"),T("の"),T("エリア"),T("は"),T("、"),T("光","ひかり"),T("に"),T("反応する","はんのうする"),T("薬品","やくひん"),T("を"),T("守る","まもる"),T("ため"),T("、"),T("黄色い","きいろい"),T("照明","しょうめい"),T("に"),T("なって いる"),T("から"),T("だ"),T("。"),T("「"),T("装置","そうち","sp2_souchi"),T("」"),T("も"),T("、"),T("台湾","たいわん"),T("の"),T("人","ひと"),T("は"),T("「"),T("機台","ジータイ"),T("」"),T("と"),T("言う","いう"),T("。"),T("さらに、"),T("会議","かいぎ"),T("で"),T("は"),T("日本語","にほんご"),T("と"),T("中国語","ちゅうごくご"),T("に"),T("英語","えいご"),T("の"),T("略語","りゃくご","sp2_ryakugo"),T("が"),T("混ざる","まざる","sp2_mazaru"),T("。"),T("「"),T("CVD"),T("」"),T("や"),T("「"),T("ETCH"),T("」"),T("は"),T("、"),T("国籍","こくせき"),T("を 問わず","を とわず","","wotowazu"),T("、"),T("だれもが"),T("使う","つかう"),T("共通語","きょうつうご"),T("だ"),T("。")],
+          [T("新しい","あたらしい"),T("装置","そうち"),T("が"),T("届く","とどく"),T("と"),T("、"),T("すぐ"),T("に"),T("立ち上げ","たちあげ","sp2_tachiage"),T("が"),T("始まる","はじまる"),T("。"),T("装置","そうち"),T("メーカー"),T("の"),T("技術者","ぎじゅつしゃ"),T("と"),T("台湾","たいわん"),T("の"),T("技術者","ぎじゅつしゃ"),T("が"),T("、"),T("手順書","てじゅんしょ","sp2_tejunsho"),T("に 沿って","に そって","","nisotte"),T("一つ一つ","ひとつひとつ"),T("確認して いく","かくにんして いく"),T("。"),T("「"),T("部品","ぶひん"),T("が"),T("届き次第","とどきしだい","","shidai"),T("、"),T("作業","さぎょう"),T("を"),T("再開します","さいかいします"),T("」"),T("と"),T("いう"),T("言葉","ことば"),T("を"),T("、"),T("私","わたし"),T("は"),T("何度","なんど"),T("通訳した","つうやくした"),T("だろう"),T("。"),T("やがて、"),T("生産量","せいさんりょう"),T("が"),T("増える","ふえる"),T("に 伴って","に ともなって","","nitomonatte"),T("、"),T("会議","かいぎ"),T("の"),T("話題","わだい"),T("は"),T("歩留まり","ぶどまり","sp2_budomari"),T("に"),T("変わって いった","かわって いった"),T("。"),T("歩留まり","ぶどまり"),T("と"),T("は"),T("、"),T("作った","つくった"),T("チップ"),T("の"),T("うち"),T("、"),T("良品","りょうひん"),T("が"),T("どれだけ"),T("ある"),T("か"),T("の"),T("割合","わりあい"),T("だ"),T("。"),T("たった"),T("一パーセント","いちパーセント"),T("の"),T("違い","ちがい"),T("が"),T("、"),T("大きな","おおきな"),T("利益","りえき"),T("の"),T("差","さ"),T("に"),T("なる"),T("。")]
+        ],
+        quiz:[
+          {q:"後工程では 何を するか。",opts:["ウェーハの 上に 回路を 作る", "新しい 装置を 工場に 運ぶ", "ウェーハを チップに 切り分け、パッケージに 収めて 検査する"],ans:2,why_zh:"第一段：前段製程在晶圓上做電路，後段製程把晶圓切成晶片、放進封裝，最後檢測。",why_en:"The first paragraph: the front end builds circuits on the wafer; the back end cuts it into chips, packages them and tests them."},
+          {q:"台湾の 技術者が 露光を 「黄光」と 呼ぶ のは なぜか。",opts:["露光の エリアの 照明が 黄色いから", "黄色い 薬品を 使うから", "装置の 色が 黄色いから"],ans:0,why_zh:"第三段：為了保護對光有反應的藥劑（光阻），曝光區用的是黃色照明，所以台灣叫「黃光」。",why_en:"The third paragraph: the lithography area has yellow lighting to protect the light-sensitive chemical, so Taiwanese engineers call it 'yellow light'."},
+          {q:"「CVD」のような 英語の 略語に ついて、本文に 合う ものは どれか。",opts:["国籍に 関係なく みんなが 使う", "日本人の 技術者だけが 使う", "会議では 使わない ことに なって いる"],ans:0,why_zh:"第三段最後：「国籍を 問わず、だれもが 使う 共通語」，不論國籍大家都在用。",why_en:"The end of the third paragraph: everyone uses them as a common language, whatever their nationality."},
+          {q:"生産量が 増えると、会議では 何の 話が 多く なったか。",opts:["新しい 装置の 値段", "日本と 台湾の 言葉の 違い", "良品の 割合を 表す 歩留まり"],ans:2,why_zh:"第四段：隨著產量增加，會議的話題變成良率，也就是做出來的晶片裡良品所占的比例。",why_en:"The fourth paragraph: as output grew, meetings turned to yield, the share of good chips among all those made."}
+        ]
+      },
+      {
+        id:"sp3", level:"sp", img:"assets/sp-3.webp", accent:"var(--amber-ink)", accentT:"var(--amber-t)",
+        titleJp:"突然の 薬品名", t_zh:"突然冒出來的化學品名", t_en:"Chemical Names Out of Nowhere",
+        theme_zh:"特別篇 · 半導體現場", theme_en:"Special · On the fab floor",
+        intro_zh:"在工廠當口譯最怕的，是對話裡突然冒出來的化學品名稱。這篇學「恐怕會〜」「在〜之際」「攸關〜」和「不先〜就不能〜」，還有現場常用的化學品名。",
+        intro_en:"What an interpreter at a plant dreads most is a chemical name that pops up mid-conversation. Learn おそれが ある, に 際して, に かかわる and て からでないと, plus the chemicals you hear on the floor.",
+        glossary:true, minutes:7, grammarIds:["osoregaaru", "nisaishite", "nikakawaru", "tekaradenaito"],
+        vocab:{
+          sp3_yakuhin:{w:"薬品",r:"やくひん",pos:"名詞 noun",zh:"化學品；藥劑",en:"chemical",exJp:"薬品の 名前を 確かめる。",ex_zh:"確認化學品的名稱。",ex_en:"Check the name of the chemical."},
+          sp3_kikikaesu:{w:"聞き返す",r:"ききかえす",pos:"動詞 verb",zh:"反問；再問一次",en:"to ask again",exJp:"聞き取れなかったので、聞き返した。",ex_zh:"沒聽清楚，所以又問了一次。",ex_en:"I didn't catch it, so I asked again."},
+          sp3_ryuusan:{w:"硫酸",r:"りゅうさん",pos:"名詞 noun",zh:"硫酸",en:"sulfuric acid",exJp:"硫酸は 強い 酸だ。",ex_zh:"硫酸是強酸。",ex_en:"Sulfuric acid is a strong acid."},
+          sp3_kasanka:{w:"過酸化水素水",r:"かさんかすいそすい",pos:"名詞 noun",zh:"雙氧水（過氧化氫水溶液）",en:"hydrogen peroxide (solution)",exJp:"過酸化水素水は 消毒にも 使われる。",ex_zh:"雙氧水也用來消毒。",ex_en:"Hydrogen peroxide is also used as a disinfectant."},
+          sp3_anmonia:{w:"アンモニア水",r:"アンモニアすい",pos:"名詞 noun",zh:"氨水",en:"ammonia solution; ammonium hydroxide",exJp:"アンモニア水は 強い においが する。",ex_zh:"氨水有很重的味道。",ex_en:"Ammonia solution has a strong smell."},
+          sp3_fussan:{w:"フッ酸",r:"フッさん",pos:"名詞 noun",zh:"氫氟酸",en:"hydrofluoric acid (HF)",exJp:"フッ酸は ガラスも 溶かす。",ex_zh:"氫氟酸連玻璃都能溶解。",ex_en:"Hydrofluoric acid even dissolves glass."},
+          sp3_ipa:{w:"イソプロピルアルコール",r:"イソプロピルアルコール",pos:"名詞 noun",zh:"異丙醇（IPA）",en:"isopropyl alcohol (IPA)",exJp:"イソプロピルアルコールで ふいて 乾かす。",ex_zh:"用異丙醇擦拭再晾乾。",ex_en:"Wipe it with isopropyl alcohol and let it dry."},
+          sp3_choujunsui:{w:"超純水",r:"ちょうじゅんすい",pos:"名詞 noun",zh:"超純水",en:"ultrapure water (UPW)",exJp:"工場は 毎日 大量の 超純水を 使う。",ex_zh:"工廠每天使用大量超純水。",ex_en:"The plant uses huge amounts of ultrapure water every day."},
+          sp3_chisso:{w:"窒素",r:"ちっそ",pos:"名詞 noun",zh:"氮；氮氣",en:"nitrogen (N2)",exJp:"空気の 約 八割は 窒素だ。",ex_zh:"空氣約有八成是氮氣。",ex_en:"About 80% of air is nitrogen."},
+          sp3_kagakushiki:{w:"化学式",r:"かがくしき",pos:"名詞 noun",zh:"化學式",en:"chemical formula",exJp:"水の 化学式は H2Oだ。",ex_zh:"水的化學式是 H2O。",ex_en:"The chemical formula for water is H2O."},
+          sp3_rouei:{w:"漏洩",r:"ろうえい",pos:"名詞 noun",zh:"洩漏",en:"leak; leakage",exJp:"ガスの 漏洩を センサーで 見つける。",ex_zh:"用感測器偵測氣體洩漏。",ex_en:"Sensors detect gas leaks."},
+          sp3_kinkyuushawaa:{w:"緊急シャワー",r:"きんきゅうシャワー",pos:"名詞 noun",zh:"緊急沖淋（緊急淋浴）",en:"emergency shower; safety shower",exJp:"薬品が かかったら、緊急シャワーで 洗い流す。",ex_zh:"被化學品潑到的話，要用緊急沖淋沖洗。",ex_en:"If a chemical splashes on you, rinse it off in the emergency shower."},
+          sp3_yubisasu:{w:"指さす",r:"ゆびさす",pos:"動詞 verb",zh:"用手指著",en:"to point at",exJp:"地図を 指さして 道を 聞いた。",ex_zh:"指著地圖問路。",ex_en:"I pointed at the map and asked the way."},
+          sp3_anzendeeta:{w:"安全データシート",r:"あんぜんデータシート",pos:"名詞 noun",zh:"安全資料表（SDS）",en:"safety data sheet (SDS)",exJp:"新しい 薬品は 安全データシートを 必ず 読む。",ex_zh:"新的化學品一定要讀安全資料表。",ex_en:"Always read the safety data sheet for a new chemical."}
+        },
+        paragraphs:[
+          [T("工場","こうじょう"),T("の"),T("通訳","つうやく"),T("で"),T("私","わたし"),T("が"),T("一番","いちばん"),T("苦労した","くろうした"),T("の"),T("は"),T("、"),T("専門用語","せんもんようご"),T("そのもの"),T("より"),T("、"),T("会話","かいわ"),T("の"),T("中","なか"),T("に"),T("突然","とつぜん"),T("出て くる","でて くる"),T("薬品","やくひん","sp3_yakuhin"),T("の"),T("名前","なまえ"),T("だった"),T("。"),T("前","まえ"),T("の"),T("晩","ばん"),T("に"),T("一覧表","いちらんひょう"),T("で"),T("予習して いても","よしゅうして いても"),T("、"),T("「"),T("カサンカスイソスイ"),T("」"),T("と"),T("早口","はやくち"),T("で"),T("言われる","いわれる"),T("と"),T("、"),T("頭","あたま"),T("の"),T("中","なか"),T("で"),T("漢字","かんじ"),T("に"),T("ならない"),T("。"),T("結局","けっきょく"),T("、"),T("何度も","なんども"),T("聞き返す","ききかえす","sp3_kikikaesu"),T("こと"),T("に"),T("なった"),T("。")],
+          [T("現場","げんば"),T("で"),T("よく"),T("使われる","つかわれる"),T("薬品","やくひん"),T("は"),T("、"),T("実は","じつは"),T("それほど"),T("多くない","おおくない"),T("。"),T("ウェーハ"),T("の"),T("洗浄","せんじょう"),T("に"),T("使う","つかう"),T("硫酸","りゅうさん","sp3_ryuusan"),T("、"),T("過酸化水素水","かさんかすいそすい","sp3_kasanka"),T("、"),T("アンモニア水","アンモニアすい","sp3_anmonia"),T("、"),T("酸化膜","さんかまく"),T("を"),T("溶かす","とかす"),T("フッ酸","フッさん","sp3_fussan"),T("、"),T("乾燥","かんそう"),T("に"),T("使う","つかう"),T("イソプロピルアルコール","","sp3_ipa"),T("、"),T("そして"),T("大量","たいりょう"),T("の"),T("超純水","ちょうじゅんすい","sp3_choujunsui"),T("と"),T("窒素","ちっそ","sp3_chisso"),T("だ"),T("。"),T("ただ、"),T("現場","げんば"),T("で"),T("は"),T("「"),T("IPA"),T("」"),T("「"),T("HF"),T("」"),T("の"),T("ように"),T("略称","りゃくしょう"),T("や"),T("化学式","かがくしき","sp3_kagakushiki"),T("で"),T("呼ぶ","よぶ"),T("こと"),T("も"),T("多く","おおく"),T("、"),T("一つ","ひとつ"),T("の"),T("薬品","やくひん"),T("に"),T("名前","なまえ"),T("が"),T("三つ","みっつ"),T("も"),T("四つ","よっつ"),T("も"),T("ある"),T("。")],
+          [T("中でも","なかでも"),T("フッ酸","フッさん"),T("は"),T("特に","とくに"),T("注意","ちゅうい"),T("が"),T("必要","ひつよう"),T("だ"),T("。"),T("皮膚","ひふ"),T("に"),T("付く","つく"),T("と"),T("体","からだ"),T("の"),T("奥","おく"),T("まで"),T("しみこみ"),T("、"),T("痛み","いたみ"),T("が"),T("後","あと"),T("から"),T("出る","でる"),T("こと"),T("も"),T("ある"),T("。"),T("命","いのち"),T("に 関わる","に かかわる","","nikakawaru"),T("薬品","やくひん"),T("なので"),T("、"),T("扱う","あつかう"),T("作業","さぎょう"),T("に 際して","に さいして","","nisaishite"),T("は"),T("専用","せんよう"),T("の"),T("保護具","ほごぐ"),T("を"),T("つけ"),T("、"),T("二人","ふたり"),T("で"),T("確認しながら","かくにんしながら"),T("進める","すすめる"),T("。"),T("配管","はいかん"),T("に"),T("は"),T("センサー"),T("が"),T("あり"),T("、"),T("漏洩","ろうえい","sp3_rouei"),T("が"),T("あれば"),T("すぐ"),T("に"),T("警報","けいほう"),T("が"),T("鳴る","なる"),T("。"),T("体","からだ"),T("に"),T("付いた","ついた"),T("おそれが ある","","","osoregaaru"),T("とき"),T("は"),T("、"),T("迷わず","まよわず"),T("緊急シャワー","きんきゅうシャワー","sp3_kinkyuushawaa"),T("で"),T("洗い流す","あらいながす"),T("。")],
+          [T("聞き取れない","ききとれない"),T("薬品名","やくひんめい"),T("に"),T("出会った","であった"),T("とき"),T("、"),T("私","わたし"),T("は"),T("問い方","といかた"),T("を"),T("変える","かえる"),T("ように"),T("なった"),T("。"),T("「"),T("それ"),T("は"),T("酸ですか","さんですか"),T("、"),T("アルカリですか"),T("」"),T("「"),T("どの"),T("工程","こうてい"),T("で"),T("使いますか","つかいますか"),T("」"),T("と"),T("、"),T("外側","そとがわ"),T("から"),T("少しずつ","すこしずつ"),T("絞って いく","しぼって いく"),T("。"),T("それでも"),T("わからなければ"),T("、"),T("ボトル"),T("の"),T("ラベル"),T("や"),T("配管","はいかん"),T("の"),T("表示","ひょうじ"),T("を"),T("指さして もらう","ゆびさして もらう","sp3_yubisasu"),T("。"),T("現物","げんぶつ"),T("を"),T("見れば","みれば"),T("、"),T("一秒","いちびょう"),T("で"),T("済む","すむ"),T("。"),T("そして、"),T("仕事","しごと"),T("の"),T("後","あと"),T("で"),T("安全データシート","あんぜんデータシート","sp3_anzendeeta"),T("で"),T("確かめて からでないと","たしかめて からでないと","","tekaradenaito"),T("、"),T("新しい","あたらしい"),T("訳語","やくご"),T("は"),T("ノート"),T("に"),T("書かない","かかない"),T("。")]
+        ],
+        quiz:[
+          {q:"筆者が 工場の 通訳で 一番 苦労したのは 何か。",opts:["長い 会議で 集中を 続ける こと", "会話に 突然 出て くる 薬品の 名前", "専門用語の 多い 資料を 読む こと"],ans:1,why_zh:"第一段：最辛苦的不是專業術語本身，而是對話中突然冒出來的化學品名稱。",why_en:"The first paragraph: the hardest part wasn't the jargon itself but chemical names popping up mid-conversation."},
+          {q:"現場で 一つの 薬品に 名前が いくつも ある のは なぜか。",opts:["会社ごとに 名前が 違うから", "毎年 名前が 変わるから", "略称や 化学式でも 呼ぶから"],ans:2,why_zh:"第二段最後：現場常用「IPA」「HF」這種簡稱或化學式來叫，所以一種化學品會有三、四個名字。",why_en:"The end of the second paragraph: people also use short names and formulas such as IPA and HF, so one chemical can have three or four names."},
+          {q:"フッ酸に ついて、本文に 合う ものは どれか。",opts:["乾燥に 使う 安全な 薬品だ", "皮膚から しみこみ、痛みが 後から 出る ことも ある", "においが 強いので すぐ わかる"],ans:1,why_zh:"第三段：氫氟酸沾到皮膚會滲到身體深處，疼痛有時會晚一點才出現，是攸關性命的化學品。",why_en:"The third paragraph: hydrofluoric acid soaks deep into the body through the skin, and the pain can come later. It can be life-threatening."},
+          {q:"薬品名が 聞き取れない とき、筆者は まず どう するか。",opts:["問い方を 変えて、外側から 少しずつ 絞る", "すぐに 翻訳アプリを 使う", "安全データシートを その場で 読む"],ans:0,why_zh:"第四段：她會換個問法，問「是酸還是鹼」「用在哪道製程」，從外圍一步步縮小範圍；還不懂再請對方指標籤。安全資料表是下班後才查的。",why_en:"The fourth paragraph: she changes the question ('acid or alkali?', 'which step is it used in?') and narrows it down from the outside, then asks people to point at the label. She checks the safety data sheet after work, not on the spot."}
+        ]
       }
     ];
     </script>
@@ -2478,7 +2609,9 @@
       return runs.map(function(x){ return x.lit ? esc(x.t) : rubyRaw(x.t, mm[k++]); }).join("");
     }
     /* readings for running Japanese text (quiz, examples): built from the articles + a few extra words */
-    var FURI_EXTRA = {"学生":"がくせい","学校":"がっこう","飲みます":"のみます","近い":"ちかい","公園":"こうえん","安くて":"やすくて","安い":"やすい",
+    var FURI_EXTRA = {
+      /* special edition */ "三百":"さんびゃく","不要":"ふよう","乾かす":"かわかす","注意事項":"ちゅういじこう","交通量":"こうつうりょう","付いて":"ついて","説明会":"せつめいかい","伴って":"ともなって","信用":"しんよう","先立って":"さきだって","入社した":"にゅうしゃした","入社":"にゅうしゃ","八割":"はちわり","円い":"まるい","写す":"うつす","出荷":"しゅっか","切り分け":"きりわけ","利用":"りよう","運転前":"うんてんまえ","商品":"しょうひん","問わず":"とわず","増加":"ぞうか","変えて":"かえて","会議室":"かいぎしつ","寝不足":"ねぶそく","導入":"どうにゅう","年齢":"ねんれい","建設":"けんせつ","応募":"おうぼ","慣れた":"なれた","提出":"ていしゅつ","操作":"そうさ","昼夜":"ちゅうや","有無":"うむ","朝礼":"ちょうれい","板":"いた","桜":"さくら","沿った":"そった","沿って":"そって","消毒":"しょうどく","病気":"びょうき","百個":"ひゃっこ","聞き直した":"ききなおした","直径":"ちょっけい","眠く":"ねむく","研修":"けんしゅう","約":"やく","絞る":"しぼる","脱ぐ":"ぬぐ","膜":"まく","薄い":"うすい","表す":"あらわす","製品":"せいひん","覆う":"おおう","評価":"ひょうか","起きない":"おきない","起こし":"おこし","足まで":"あしまで","連絡":"れんらく","運ぶ":"はこぶ","酸":"さん","際して":"さいして","際しては":"さいしては","集中":"しゅうちゅう",
+     "学生":"がくせい","学校":"がっこう","飲みます":"のみます","近い":"ちかい","公園":"こうえん","安くて":"やすくて","安い":"やすい",
       "本":"ほん","忙しい":"いそがしい","田中":"たなか","先生":"せんせい","静かに":"しずかに","休み":"やすみ","休みます":"やすみます","九州":"きゅうしゅう",
       "東京":"とうきょう","映画":"えいが","見ます":"みます","三人":"さんにん","遠い":"とおい","遅れました":"おくれました","待って":"まって","赤ちゃん":"あかちゃん",
       "笑いました":"わらいました","図書館":"としょかん","開けます":"あけます","寒い":"さむい","高い":"たかい","雨":"あめ","散歩":"さんぽ","全部":"ぜんぶ",
@@ -2615,12 +2748,12 @@
     /* ---------- Home: the route map ---------- */
     var reducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     var TRAIN = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="2" width="22" height="23" rx="7" fill="currentColor"/><rect x="9" y="6" width="14" height="8" rx="2.5" fill="var(--bg)"/><circle cx="11" cy="19.5" r="2.2" fill="var(--board-amber)"/><circle cx="21" cy="19.5" r="2.2" fill="var(--board-amber)"/><path d="M10 30l3-4.5M22 30l-3-4.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
-    var LINE_COLOR = {gojuon:"var(--coral-ink)", beginner:"var(--orange-ink)", n5:"var(--teal-ink)", n4:"var(--blue-ink)", n3:"var(--plum-ink)", n2:"var(--green-ink)", n1:"var(--ink)"};
+    var LINE_COLOR = {gojuon:"var(--coral-ink)", beginner:"var(--orange-ink)", n5:"var(--teal-ink)", n4:"var(--blue-ink)", n3:"var(--plum-ink)", n2:"var(--green-ink)", n1:"var(--ink)", sp:"var(--amber-ink)"};
     var flapPlayed = false, branchTarget = 0, branchEnd = 0;
     function nextArticle(){ for(var i = 0; i < ARTICLES.length; i++) if(!isDone(ARTICLES[i].id)) return ARTICLES[i]; return null; }
     function levelArticles(lid){ return ARTICLES.filter(function(a){ return a.level === lid; }); }
     function homeLevel(){ var n = nextArticle(); return n ? n.level : ARTICLES[ARTICLES.length - 1].level; }
-    var LEVEL_CODE = {beginner:{zh:"初級", en:"BEG"}, n5:{zh:"N5", en:"N5"}, n4:{zh:"N4", en:"N4"}, n3:{zh:"N3", en:"N3"}, n2:{zh:"N2", en:"N2"}, n1:{zh:"N1", en:"N1"}};
+    var LEVEL_CODE = {beginner:{zh:"初級", en:"BEG"}, n5:{zh:"N5", en:"N5"}, n4:{zh:"N4", en:"N4"}, n3:{zh:"N3", en:"N3"}, n2:{zh:"N2", en:"N2"}, n1:{zh:"N1", en:"N1"}, sp:{zh:"特別", en:"SP"}};
     function levelCode(lid){ var c = LEVEL_CODE[lid]; return c ? c[lang] : lid.toUpperCase(); }
     function stationNo(a){ var i = levelArticles(a.level).indexOf(a) + 1; return (i < 10 ? "0" : "") + i; }
     function chars(str){ return Array.from ? Array.from(str) : str.split(""); }
@@ -2806,6 +2939,17 @@
       }
       return '<span class="tok jp">' + inner + "</span>";
     }
+    /* 用語表 (special edition): every word of the article with its reading, Chinese and English side by side */
+    function glossaryHtml(a){
+      var s = S();
+      var h = '<section class="panel gloss"><h3 class="maru">' + esc(s.glossTitle) + '</h3><p class="sub">' + esc(s.glossSub) + "</p>";
+      h += '<div class="gloss-sc"><table><thead><tr><th scope="col">' + esc(s.glossTerm) + '</th><th scope="col">' + esc(s.glossRead) + '</th><th scope="col">' + esc(s.glossZh) + '</th><th scope="col">' + esc(s.glossEn) + "</th></tr></thead><tbody>";
+      Object.keys(a.vocab).forEach(function(k){
+        var e = a.vocab[k];
+        h += '<tr><th scope="row" class="jp"><button type="button" class="gloss-w" data-gv="' + k + '">' + esc(e.w) + '</button></th><td class="jp">' + esc(e.r === e.w ? "" : e.r) + "</td><td>" + esc(e.zh) + '</td><td lang="en">' + esc(e.en) + "</td></tr>";
+      });
+      return h + "</tbody></table></div></section>";
+    }
     function renderReader(){
       var a = curArticle, s = S(), fOn = furiFor(a);
       setFuri(fOn);
@@ -2842,6 +2986,7 @@
       });
       h += "</section>";
 
+      if(a.glossary) h += glossaryHtml(a);
       h += '<section class="panel"><h3 class="maru">' + esc(s.quizTitle) + '</h3><p class="sub">' + esc(s.quizSub) + "</p>";
       a.quiz.forEach(function(q, qi){
         var chosen = quizAns[a.id][qi];
@@ -2914,6 +3059,9 @@
       });
       Array.prototype.forEach.call(document.querySelectorAll("[data-grammar]"), function(b){
         b.addEventListener("click", function(){ openGrammar(b.getAttribute("data-grammar")); });
+      });
+      Array.prototype.forEach.call(document.querySelectorAll("#view-reader [data-gv]"), function(b){
+        b.addEventListener("click", function(){ openVocab(a, b.getAttribute("data-gv")); });
       });
       Array.prototype.forEach.call(document.querySelectorAll("[data-q]"), function(b){
         b.addEventListener("click", function(){
