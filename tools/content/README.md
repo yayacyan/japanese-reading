@@ -14,6 +14,7 @@
 | `grammar_more2.py`、`more2.py`（N2 05–06、N1 03–04） | `gen_more2.py` | `out_more2.json` |
 | `grammar_sp.py`、`special.py`（特別篇 01–03：半導體現場） | `gen_sp.py` | `out_sp.json` |
 | `grammar_sp2.py`、`special2.py`（特別篇 04–07：化學品、建築工地） | `gen_sp2.py` | `out_sp2.json` |
+| `grammar_ul.py`、`ultimate.py`（終極篇 01–04：新幹線） | `gen_ul.py` | `out_ul.json` |
 
 N5 01–03 是早期直接寫在 `index.html` 裡的，沒有原稿。
 
@@ -36,3 +37,5 @@ N5 01–03 是早期直接寫在 `index.html` 裡的，沒有原稿。
 3. 執行 `python3 tools/build-fonts.py`。字型只收網站用到的字，新文章有新字時一定要重做。
 4. 新文章要有站牌圖：在 `tools/make-placeholders.py` 的 `CARDS` 加一筆，再執行它。只想產生某幾張就把名字接在後面，例如 `python3 tools/make-placeholders.py n4-6 n4-7`。站號是依級別內的順序算的，插隊的文章會讓後面幾站的號碼跟著變，記得重做那幾張。
 5. 跑 `tools/tests/` 的測試。
+
+終極篇（級別 `ul`）接在特別篇後面，比 N1 更難，用報紙專欄和隨筆的書面語寫。讀音和 N2、N1 一樣預設隱藏（`FURI_HI`）。首頁選到終極篇時，路線上的小火車會換成新幹線（`SHINKANSEN`）。站牌圖的吉祥物是 `assets/shinkansen.webp`，用 `tools/make-shinkansen.py` 畫，再跑 `python3 tools/make-placeholders.py ul-1 ul-2 ul-3 ul-4`。
