@@ -61,6 +61,10 @@ CARDS = [
     ("sp-5", "特別", "05", "廃液と 中和", "#8A5A00", "pH・排水・希釈"),
     ("sp-6", "特別", "06", "朝礼と KY活動", "#8A5A00", "足場・フルハーネス・ヨシ！"),
     ("sp-7", "特別", "07", "コンクリートを 打つ 日", "#8A5A00", "墨出し・配筋・打設"),
+    ("ul-1", "終極", "01", "全線開業の 朝", "#8F2D1F", "一番列車・沿線・手を 振る"),
+    ("ul-2", "終極", "02", "七分間の 舞台", "#8F2D1F", "清掃・お辞儀・安全"),
+    ("ul-3", "終極", "03", "つながらない 線路", "#8F2D1F", "対面乗り換え・在来線"),
+    ("ul-4", "終極", "04", "終点の 先へ", "#8F2D1F", "車窓・菜の花・始発駅"),
 ]
 
 
@@ -97,11 +101,13 @@ def card(name, code, no, title, colour, scene):
     d.text((bx + 192, by + 130), scene, font=fs, fill=INK2, anchor="lm")
     # rail along the bottom of the plate
     fr = ImageFont.truetype(FONT_B, 30)
-    d.text(((x0 + x1) // 2, y1 - 48), "熊本線  くまもとせん", font=fr, fill="#FFFFFF", anchor="mm")
-    # the tram mascot standing on the platform edge
-    m = Image.open(os.path.join(ROOT, "assets", "tram.webp")).convert("RGBA")
-    m = m.resize((180, int(180 * m.height / m.width)), Image.LANCZOS)
-    im.paste(m, (x1 - 200, y1 - 96 - m.height + 30), m)
+    ul = code == "終極"   # the Ultimate line is the Kyushu Shinkansen, with the bullet-train mascot
+    d.text(((x0 + x1) // 2, y1 - 48), "九州新幹線  きゅうしゅうしんかんせん" if ul else "熊本線  くまもとせん", font=fr, fill="#FFFFFF", anchor="mm")
+    # the mascot standing on the platform edge (draw the bullet train first with tools/make-shinkansen.py)
+    m = Image.open(os.path.join(ROOT, "assets", "shinkansen.webp" if ul else "tram.webp")).convert("RGBA")
+    mw = 300 if ul else 180
+    m = m.resize((mw, int(mw * m.height / m.width)), Image.LANCZOS)
+    im.paste(m, (x1 - mw - 20, y1 - 96 - m.height + 30), m)
     # track under the plate
     d.rectangle((0, H - 92, W, H - 80), fill=colour)
     for x in range(20, W, 70):
